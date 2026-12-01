@@ -1,0 +1,21 @@
+##[group]Run python -m pip install --upgrade pip
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+  Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+  Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+ERROR: Could not find a version that satisfies the requirement torch==2.1.0+cu121 (from versions: 1.13.0, 1.13.1, 2.0.0, 2.0.1, 2.1.0, 2.1.1, 2.1.2, 2.2.0, 2.2.1, 2.2.2, 2.3.0, 2.3.1, 2.4.0, 2.4.1, 2.5.0, 2.5.1, 2.6.0, 2.7.0, 2.7.1, 2.8.0, 2.9.0, 2.9.1, 2.10.0, 2.11.0, 2.12.0, 2.12.1, 2.13.0, 2.14.0, 2.14.1, 2.15.0)
+ERROR: No matching distribution found for torch==2.1.0+cu121
+##[error]Process completed with exit code 1.

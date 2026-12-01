@@ -1,0 +1,18 @@
+##[group]Run python -m pip install --upgrade pip
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+ERROR: Invalid requirement: '"requests": "2.31.0"': Expected package name at the start of dependency specifier
+    "requests": "2.31.0"
+    ^ (from line 4 of requirements.txt)
+##[error]Process completed with exit code 1.

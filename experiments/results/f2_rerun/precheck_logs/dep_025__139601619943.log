@@ -1,0 +1,35 @@
+##[group]Run python -m pip install --upgrade pip
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+  Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+  Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+Collecting click==8.1.7 (from -r requirements.txt (line 3))
+  Downloading click-8.1.7-py3-none-any.whl.metadata (3.0 kB)
+ERROR: Cannot install click==8.0.0 and click==8.1.7 because these package versions have conflicting dependencies.
+
+The conflict is caused by:
+    The user requested click==8.1.7
+    The user requested click==8.0.0
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    click
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+##[error]Process completed with exit code 1.

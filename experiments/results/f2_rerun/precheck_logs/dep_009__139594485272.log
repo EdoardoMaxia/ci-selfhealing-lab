@@ -1,0 +1,102 @@
+##[group]Run python -m pip install --upgrade pip
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+  Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+  Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+Collecting pandas==2.0.0 (from -r requirements.txt (line 4))
+  Downloading pandas-2.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+Collecting scipy==1.9.0 (from -r requirements.txt (line 5))
+  Downloading scipy-1.9.0.tar.gz (42.0 MB)
+     ââââââââââââââââââââââââââââââââââââââââ 42.0/42.0 MB 37.1 MB/s  0:00:01
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  Ã Getting requirements to build wheel did not run successfully.
+  â exit code: 1
+  â°â> [65 lines of output]
+      The Meson build system
+      Version: 0.62.2
+      Source dir: /tmp/pip-install-hktvj2za/scipy_45d2b40969734ff5b7f8af1268cff5d6
+      Build dir: /tmp/pip-install-hktvj2za/scipy_45d2b40969734ff5b7f8af1268cff5d6/.mesonpy-h4wt5235/build
+      Build type: native build
+      Project name: SciPy
+      Project version: 1.9.0
+      C compiler for the host machine: cc (gcc 15.2.0 "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+      C linker for the host machine: cc ld.bfd 2.46
+      C++ compiler for the host machine: c++ (gcc 15.2.0 "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+      C++ linker for the host machine: c++ ld.bfd 2.46
+      Host machine cpu family: x86_64
+      Host machine cpu: x86_64
+      Compiler for C supports arguments -Wno-unused-but-set-variable: YES
+      Library m found: YES
+      Fortran compiler for the host machine: gfortran (gcc 15.2.0 "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+      Fortran linker for the host machine: gfortran ld.bfd 2.46
+      Program cython found: YES (/tmp/pip-build-env-rz9086t4/overlay/bin/cython)
+      Program pythran found: YES (/tmp/pip-build-env-rz9086t4/overlay/bin/pythran)
+      Program cp found: YES (/usr/bin/cp)
+      Program python3 found: YES (/opt/hostedtoolcache/Python/3.11.18/x64/bin/python)
+      Found pkg-config: /usr/bin/pkg-config (2.5.1)
+      Library npymath found: YES
+      Library npyrandom found: YES
+      Found CMake: /usr/local/bin/cmake (4.5.0)
+      Run-time dependency openblas found: NO (tried pkgconfig and cmake)
+      
+      ../../scipy/meson.build:120:0: ERROR: Dependency "openblas" not found, tried pkgconfig and cmake
+      
+      A full log can be found at /tmp/pip-install-hktvj2za/scipy_45d2b40969734ff5b7f8af1268cff5d6/.mesonpy-h4wt5235/build/meson-logs/meson-log.txt
+      + meson setup --native-file=/tmp/pip-install-hktvj2za/scipy_45d2b40969734ff5b7f8af1268cff5d6/.mesonpy-native-file.ini -Ddebug=false -Doptimization=2 --prefix=/opt/hostedtoolcache/Python/3.11.18/x64 /tmp/pip-install-hktvj2za/scipy_45d2b40969734ff5b7f8af1268cff5d6 /tmp/pip-install-hktvj2za/scipy_45d2b40969734ff5b7f8af1268cff5d6/.mesonpy-h4wt5235/build
+      Traceback (most recent call last):
+        File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 406, in <module>
+          main()
+        File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 381, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 149, in get_requires_for_build_wheel
+          return hook(config_settings)
+                 ^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-rz9086t4/overlay/lib/python3.11/site-packages/mesonpy/__init__.py", line 909, in get_requires_for_build_wheel
+          with _project(config_settings) as project:
+        File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py", line 137, in __enter__
+          return next(self.gen)
+                 ^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-rz9086t4/overlay/lib/python3.11/site-packages/mesonpy/__init__.py", line 888, in _project
+          with Project.with_temp_working_dir(
+        File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py", line 137, in __enter__
+          return next(self.gen)
+                 ^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-rz9086t4/overlay/lib/python3.11/site-packages/mesonpy/__init__.py", line 547, in with_temp_working_dir
+          yield cls(source_dir, tmpdir, build_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-rz9086t4/overlay/lib/python3.11/site-packages/mesonpy/__init__.py", line 463, in __init__
+          self._configure(reconfigure=bool(build_dir) and not native_file_mismatch)
+        File "/tmp/pip-build-env-rz9086t4/overlay/lib/python3.11/site-packages/mesonpy/__init__.py", line 494, in _configure
+          self._meson(
+        File "/tmp/pip-build-env-rz9086t4/overlay/lib/python3.11/site-packages/mesonpy/__init__.py", line 477, in _meson
+          return self._proc('meson', *args)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/pip-build-env-rz9086t4/overlay/lib/python3.11/site-packages/mesonpy/__init__.py", line 472, in _proc
+          subprocess.check_call(list(args))
+        File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 413, in check_call
+          raise CalledProcessError(retcode, cmd)
+      subprocess.CalledProcessError: Command '['meson', 'setup', '--native-file=/tmp/pip-install-hktvj2za/scipy_45d2b40969734ff5b7f8af1268cff5d6/.mesonpy-native-file.ini', '-Ddebug=false', '-Doptimization=2', '--prefix=/opt/hostedtoolcache/Python/3.11.18/x64', '/tmp/pip-install-hktvj2za/scipy_45d2b40969734ff5b7f8af1268cff5d6', '/tmp/pip-install-hktvj2za/scipy_45d2b40969734ff5b7f8af1268cff5d6/.mesonpy-h4wt5235/build']' returned non-zero exit status 1.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'scipy' when getting requirements to build wheel
+##[error]Process completed with exit code 1.

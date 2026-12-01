@@ -1,0 +1,19 @@
+##[group]Run python -m pip install --upgrade pip
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+ERROR: Invalid requirement: 'pyyaml=6.0.1': Expected semicolon (after name with no version specifier) or end
+    pyyaml=6.0.1
+          ^ (from line 4 of requirements.txt)
+Hint: = is not a valid operator. Did you mean == ?
+##[error]Process completed with exit code 1.

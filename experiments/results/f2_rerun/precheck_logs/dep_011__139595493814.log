@@ -1,0 +1,21 @@
+##[group]Run python -m pip install --upgrade pip
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+  Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+  Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+ERROR: Could not find a version that satisfies the requirement my-internal-lib==1.2.3 (from versions: 9.1.0)
+ERROR: No matching distribution found for my-internal-lib==1.2.3
+##[error]Process completed with exit code 1.

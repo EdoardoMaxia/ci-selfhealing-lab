@@ -1,0 +1,81 @@
+##[group]Run pytest tests/ -v --cov=src --cov-report=term-missing
+pytest tests/ -v --cov=src --cov-report=term-missing
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-7.4.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+plugins: cov-4.1.0
+collecting ... collected 59 items / 1 error
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_payment.py ____________________
+ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_payment.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_payment.py:1: in <module>
+    from app.services.payment import process_payment
+E   ModuleNotFoundError: No module named 'app.services'
+
+---------- coverage: platform linux, python 3.11.18-final-0 ----------
+Name                    Stmts   Miss  Cover   Missing
+-----------------------------------------------------
+src/__init__.py             0      0   100%
+src/api.py                  2      1    50%   3
+src/auth.py                 9      4    56%   7, 12-14
+src/billing_cycle.py        7      7     0%   1-12
+src/cache.py               15     11    27%   5-7, 10, 13-19
+src/calculator.py          14     10    29%   3, 7-9, 13-17, 21
+src/config.py               2      1    50%   3
+src/counter.py             10      6    40%   5, 8-9, 14-16
+src/db.py                   6      3    50%   5, 8-9
+src/dedup.py                3      2    33%   3-4
+src/exporter.py             7      5    29%   6-10
+src/fetcher.py              4      2    50%   6-7
+src/image_cache.py         10      5    50%   3, 6-7, 10, 13
+src/importer.py             5      5     0%   1-8
+src/integration_db.py       6      4    33%   6-9
+src/legacy.py               2      1    50%   3
+src/loader.py               4      4     0%   1-7
+src/logger.py               4      3    25%   3-5
+src/mailer.py               2      1    50%   3
+src/metrics.py              8      4    50%   5-6, 10, 14
+src/models.py               3      1    67%   5
+src/orders.py               4      3    25%   3-9
+src/parser.py               4      3    25%   3-5
+src/pipeline.py             3      2    33%   3-4
+src/recommender.py          2      1    50%   4
+src/registry.py             5      4    20%   10-13
+src/reports.py             12      6    50%   3, 6, 11, 14-16
+src/sampler.py              3      1    67%   6
+src/scheduler.py            3      1    67%   6
+src/serializer.py           2      1    50%   3
+src/services.py             5      2    60%   5, 8
+src/settings.py             1      0   100%
+src/stats.py                3      2    33%   2-3
+src/summary.py              2      1    50%   2
+src/upload.py               6      3    50%   3, 6-7
+src/utils.py                2      1    50%   3
+src/validation.py           6      3    50%   7-9
+src/validator.py            9      6    33%   7-12
+src/weather.py              5      3    40%   2, 6-7
+src/worker.py               5      4    20%   3-6
+-----------------------------------------------------
+TOTAL                     205    127    38%
+
+=========================== short test summary info ============================
+ERROR tests/test_payment.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.43s ===============================
+##[error]Process completed with exit code 2.

@@ -1,0 +1,27 @@
+##[group]Run python -m pip install --upgrade pip
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+Collecting git+https://github.com/myorg/internal-tool.git@v1.2.0 (from -r requirements.txt (line 4))
+  Cloning https://github.com/myorg/internal-tool.git (to revision v1.2.0) to /tmp/pip-req-build-lrn48ydp
+  Running command git clone --filter=blob:none --quiet https://github.com/myorg/internal-tool.git /tmp/pip-req-build-lrn48ydp
+  fatal: could not read Username for 'https://github.com': No such device or address
+  error: subprocess-exited-with-error
+  
+  Ã git clone --filter=blob:none --quiet https://github.com/myorg/internal-tool.git /tmp/pip-req-build-lrn48ydp did not run successfully.
+  â exit code: 128
+  â°â> No available output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'git+https://github.com/myorg/internal-tool.git@v1.2.0' when git clone --filter=blob:none --quiet https://github.com/myorg/internal-tool.git /tmp/pip-req-build-lrn48ydp
+##[error]Process completed with exit code 1.
