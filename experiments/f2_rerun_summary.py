@@ -7,7 +7,8 @@ Arms (files written by experiments/run_f2_rerun.sh, --failing-state):
             the "test" baseline comes from A2 (--a2-dir: benchmark_*_nomemory_protob.csv, 39 cases)
   memory    benchmark_*_memory_failstate.csv    all 78 cases (Haiku = calibration run)
 
-Only the cases NOT in experiments/excluded_cases.json count. A case counts as valid when its
+Only the 78 cases F2 ran on count: experiments/excluded_cases.json minus the exclusions of phase F6,
+which came after the run (experiments/f6_analysis.py applies them). A case counts as valid when its
 row has valid_case = 1 (red pre-check, agent run); an included case that is skipped (not red
 pre-check, not injectable) or missing is reported under "skipped by reason". Timeouts and
 errors after a red pre-check are failures, reported separately.
@@ -43,8 +44,15 @@ MODEL_ORDER = ["anthropic_haiku", "openai_gpt4o", "ollama_qwen38_27b",
 FILE_RE = re.compile(r"benchmark_(\d{8}_\d{6})_(.+)_(nomemory|memory)_(failstate|protob)\.csv$")
 
 
-def included_cases():
-    return {e["id"]: e["category"] for e in DATASET if e["id"] not in EXCLUDED_CASES}
+def included_cases(excluded=None):
+    """case_id -> category of the cases not in `excluded` (default: experiments/excluded_cases.json)."""
+    excluded = EXCLUDED_CASES if excluded is None else excluded
+    return {e["id"]: e["category"] for e in DATASET if e["id"] not in excluded}
+
+
+def f2_cases():
+    """The 78 cases F2 ran on: only the exclusions of phase F1 (the F6 exclusions came after the run)."""
+    return included_cases({c: v for c, v in EXCLUDED_CASES.items() if v.get("phase", "F1") == "F1"})
 
 
 def load_rows(directory: Path, suffix: str):
@@ -87,9 +95,10 @@ def load_corrections(path: Path):
     return items
 
 
-def build(f2_dir: Path, a2_dir: Path = None, corrections: Path = None) -> dict:
-    """Merged rows {arm: {model: {case: row}}} with the corrections applied (also used by f6_analysis.py)."""
-    cases = included_cases()
+def build(f2_dir: Path, a2_dir: Path = None, corrections: Path = None, cases: dict = None) -> dict:
+    """Merged rows {arm: {model: {case: row}}} with the corrections applied (also used by f6_analysis.py).
+    `cases` (case_id -> category) defaults to f2_cases(); corrections on other cases are ignored."""
+    cases = f2_cases() if cases is None else cases
     fixes = load_corrections(corrections)
     expected = {"baseline": {c for c, cat in cases.items() if cat != "test"}, "memory": set(cases)}
     f2, f2_files = load_rows(f2_dir, "failstate")
@@ -111,6 +120,8 @@ def build(f2_dir: Path, a2_dir: Path = None, corrections: Path = None) -> dict:
     dropped = set()                                   # (model, case): out of both arms
     applied = []
     for c in fixes:
+        if c["case_id"] not in cases and any(e["id"] == c["case_id"] for e in DATASET):
+            continue                                  # known case outside this set: nothing to correct
         arms = ("baseline", "memory") if c["arm"] == "both" else (c["arm"],)
         if c["action"] == "drop":
             dropped.add((c["model_id"], c["case_id"]))
@@ -145,7 +156,8 @@ def summarize(f2_dir: Path, a2_dir: Path = None, steps: Path = None, corrections
     n_cat = Counter(cases.values())
     lines = ["# F2 rerun — corrected benchmark (78 cases, --failing-state)", ""]
     lines.append(f"Included cases: {len(cases)} (" + ", ".join(f"{c} {n_cat[c]}" for c in CATEGORIES)
-                 + f"); excluded: {len(EXCLUDED_CASES)} (experiments/excluded_cases.json).")
+                 + f"); excluded: {len(DATASET) - len(cases)} (experiments/excluded_cases.json, phase F1; "
+                 + f"{sum(1 for v in EXCLUDED_CASES.values() if v.get('phase') == 'F6')} more in F6, after the run).")
     lines.append(f"F2 files: {len(f2_files)}; A2 files (test baseline): {len(a2_files)}"
                  + ("" if a2_files else " — **missing: the baseline lacks the test category**") + ".")
     lines.append("")

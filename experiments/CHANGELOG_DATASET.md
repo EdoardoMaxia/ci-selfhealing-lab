@@ -395,3 +395,35 @@ dependency/config case (39), the clean file its specialist repairs
 `conf_006`: 35/35 dependency and 5/5 config injected states fail the CI (4
 `failure` + `conf_006` `no_run`); both control runs green; the 4 "clean state +
 context" controls green. Results: branch `results-verify-dep-config-v2`.
+
+### 8.6 F6 — exclusions checked on the pre-check logs (1 Dec 2026): 66 cases kept
+
+A case stays only if (a) the CI of its failing state fails for the reason its `ci_logs`
+describe, checked on the job log of the F2 pre-check (not deduced; the same cause with a
+different message is accepted, e.g. dep_025; for test cases the error type is compared),
+and (b) for dependency cases, its `expected_fix` can be done by changing the repository
+without external context (private registries, credentials, `ci.yml`). Logs: branch
+`results-f2-rerun`, `experiments/results/f2_rerun/precheck_logs/` (downloaded read-only
+with `experiments/fetch_precheck_logs.py`, `index.json` lists run, job and failed step).
+
+- 12 cases excluded, `phase: "F6"` in `excluded_cases.json` (the F1 entries now carry
+  `phase: "F1"`):
+  - `failure_mismatch` (11): dep_009 (scipy 1.9.0 source build fails, not a resolver
+    conflict), dep_014, dep_036, dep_042 (packages absent from PyPI), dep_037, dep_044,
+    dep_049 (the injected pyproject/YAML line is an invalid requirement), dep_050
+    (`mypackage` on PyPI only has 0.1), test_025 (AttributeError, not FileNotFoundError),
+    test_031 (AssertionError, not a DeprecationWarning: `ci.yml` has no `-W error`),
+    test_045 (ScopeMismatch, not a closed database). dep_036, dep_037, dep_044 and dep_049
+    also fail (b).
+  - `external_context` (1): dep_038 (credentials for a private Git repository).
+- Kept, same cause with a different message: dep_011 (`my-internal-lib` exists on PyPI
+  only as 9.1.0), dep_012 (only pydantic 2.0 needs typing-extensions >= 4.6.1), dep_018
+  (the protobuf conflict comes from grpcio-tools), dep_025, dep_031, dep_045 ("constraint
+  file" instead of "requirements file"); config: all 4 (`setup-python` cannot find the
+  version; conf_013 `pytest: command not found`); tests: the other 36 have the error type
+  of their `ci_logs` (test_035: AssertionError on unseeded values instead of the threshold
+  of the log).
+- Benchmark after F6: 26 dependency + 4 config + 36 test = **66 cases**;
+  `reference_states.json` regenerated (30 entries). F2 itself ran on 78 cases:
+  `f2_rerun_summary.py` keeps summarising those (`f2_cases()`), `f6_analysis.py` reports
+  on the 66 and keeps 78/71 as sensitivity variants.

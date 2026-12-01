@@ -109,16 +109,24 @@ def test_run_model_skips_excluded_cases(repo_cwd, monkeypatch):
 def test_excluded_cases_file():
     data = json.loads(benchmark.EXCLUDED_CASES_FILE.read_text(encoding="utf-8"))
     cases = data["cases"]
-    assert len(cases) == len({c["case_id"] for c in cases}) == 72
-    assert data["counts"] == {"dependency": 15, "test": 11, "config": 46}
+    assert len(cases) == len({c["case_id"] for c in cases}) == 84
+    assert data["counts"] == {"dependency": 24, "test": 14, "config": 46}
+    assert data["counts_by_phase"] == {"F1": {"dependency": 15, "test": 11, "config": 46},
+                                       "F6": {"dependency": 9, "test": 3}}
     for c in cases:
         assert BY_ID[c["case_id"]]["category"] == c["category"]
         assert c["group"] and c["reason"] and "\n" not in c["reason"]
-    # the 11 test cases are exactly the A2 exclusions of protocol B
-    assert {c["case_id"] for c in cases if c["category"] == "test"} == set(benchmark.EXCLUDED_TEST_CASES)
-    included = [e for e in DATASET if e["id"] not in benchmark.EXCLUDED_CASES]
-    assert {cat: sum(e["category"] == cat for e in included) for cat in ("dependency", "test", "config")} \
-        == {"dependency": 35, "test": 39, "config": 4}
+        assert c["phase"] in ("F1", "F6")
+        if c["phase"] == "F6":     # F6 (1 Dec 2026): pre-check log vs ci_logs, expected_fix without external context
+            assert c["group"] in ("failure_mismatch", "external_context")
+    # the 11 test cases of F1 are exactly the A2 exclusions of protocol B
+    assert {c["case_id"] for c in cases if c["category"] == "test" and c["phase"] == "F1"} \
+        == set(benchmark.EXCLUDED_TEST_CASES)
+    count = lambda ids: {cat: sum(e["category"] == cat for e in DATASET if e["id"] not in ids)
+                         for cat in ("dependency", "test", "config")}
+    f1 = {c["case_id"] for c in cases if c["phase"] == "F1"}
+    assert count(f1) == {"dependency": 35, "test": 39, "config": 4}                       # the 78 cases of F2
+    assert count(benchmark.EXCLUDED_CASES) == {"dependency": 26, "test": 36, "config": 4}  # the benchmark after F6
 
 
 # ── 1.3 dependency context (D1) ───────────────────────────────
@@ -178,7 +186,7 @@ def test_repair_matches_reference_normalization():
 def test_reference_states_json_is_up_to_date():
     stored = json.loads((REPO_ROOT / "experiments" / "reference_states.json").read_text(encoding="utf-8"))
     assert stored == benchmark.export_reference_states(DATASET)
-    assert len(stored) == 39 and all(cid not in benchmark.EXCLUDED_CASES for cid in stored)
+    assert len(stored) == 30 and all(cid not in benchmark.EXCLUDED_CASES for cid in stored)   # 26 dep + 4 config
 
 
 # ── 1.5 protocol B for every category ─────────────────────────

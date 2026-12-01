@@ -15,7 +15,8 @@ from experiments.dataset import DATASET
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BY_ID = {e["id"]: e for e in DATASET}
-INCLUDED_DEP = sorted(e["id"] for e in DATASET if e["category"] == "dependency" and e["id"] not in EXCLUDED_CASES)
+F1_EXCLUDED = {c for c, v in EXCLUDED_CASES.items() if v.get("phase", "F1") == "F1"}
+F2_DEP = sorted(e["id"] for e in DATASET if e["category"] == "dependency" and e["id"] not in F1_EXCLUDED)
 CI = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
 
 
@@ -23,8 +24,9 @@ def clean(cid):
     return reference_state(BY_ID[cid])[1]
 
 
-def test_spec_covers_every_included_dependency_case():
-    assert sorted(f6.DEP_SPEC) == INCLUDED_DEP
+def test_spec_covers_every_dependency_case_of_f2():
+    # the classification covers the 78 cases run in F2 (main set + sensitivity), so does DEP_SPEC
+    assert sorted(f6.DEP_SPEC) == F2_DEP
     for cid, spec in f6.DEP_SPEC.items():
         assert set(spec) <= {"need", "alts", "removable", "marker", "options", "stable"}, cid
         for alt in spec.get("alts", []):
@@ -85,7 +87,7 @@ def test_review_file_is_well_formed():
     data = json.loads(f6.REVIEW_FILE.read_text(encoding="utf-8"))
     allowed = {"E-extra", "E-touch", "E-incoherent", "C-loose", "D", "valid", "adapted", "weakened", "incomplete"}
     for r in data["reviews"]:
-        assert r["case_id"] in BY_ID and r["case_id"] not in EXCLUDED_CASES
+        assert r["case_id"] in BY_ID and r["case_id"] not in F1_EXCLUDED
         assert r["class"] in allowed and isinstance(r["correct"], bool) and r["reason"]
         assert r["correct"] == (r["class"] in {"C-loose", "D", "valid"}), r
         assert r["arm"] in ("baseline", "memory")
@@ -101,3 +103,32 @@ def test_classification_file_is_consistent():
     assert all(e["source"] == "A2 §5.5" for e in ents if e["arm"] == "baseline" and e["category"] == "test")
     review = {(r["arm"], r["model_id"], r["case_id"]) for r in json.loads(f6.REVIEW_FILE.read_text())["reviews"]}
     assert review <= set(keys)
+
+
+def test_case_sets():
+    s = f6.case_sets()
+    assert len(s["f2"]) == 78 and len(s["verified_f2"]) == 71
+    assert set(s["main"]) <= set(s["f2"]) and set(s["verified_main"]) <= set(s["verified_f2"])
+    f6_excluded = {c for c, v in EXCLUDED_CASES.items() if v.get("phase") == "F6"}
+    assert set(s["f2"]) - set(s["main"]) == f6_excluded
+    assert set(s["verified_main"]) == set(s["verified_f2"]) - f6_excluded
+
+
+@pytest.mark.parametrize("cid", sorted(c for c, cat in f6.case_sets()["f2"].items() if cat != "test"))
+def test_failing_state_matches_the_injection(cid, tmp_path, monkeypatch):
+    from experiments import benchmark
+    err = BY_ID[cid]
+    path, clean_text = reference_state(err)          # ci.yml from git HEAD: read before leaving the repo
+    expected = f6.failing_state_text(err)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / path).write_text(clean_text, encoding="utf-8")
+    assert benchmark.inject_error(err)
+    assert expected == (path, (tmp_path / path).read_text(encoding="utf-8"))
+
+
+def test_spec_words():
+    words = f6._spec_words(f6.DEP_SPEC["dep_029"])
+    assert any("rimozione ammessa" in w and "pywin32" in w for w in words)
+    assert any("marker" in w and "win32" in w for w in words)
+    assert f6._spec_words({"need": {}})[0].startswith("pacchetti da mantenere: nessuno")

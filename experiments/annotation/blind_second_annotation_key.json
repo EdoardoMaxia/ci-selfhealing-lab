@@ -1,0 +1,602 @@
+{
+ "description": "Key of blind_second_annotation.md: do not open before annotating.",
+ "items": {
+  "M01": {
+   "arm": "baseline",
+   "model_id": "ollama_llama8b",
+   "case_id": "dep_018",
+   "category": "dependency",
+   "class": "E-extra",
+   "correct": false,
+   "reason": "protobuf upgraded to 4.21.6 as expected_fix, but tensorflow and google-cloud-storage pins added"
+  },
+  "M02": {
+   "arm": "memory",
+   "model_id": "ollama_llama8b",
+   "case_id": "dep_018",
+   "category": "dependency",
+   "class": "E-extra",
+   "correct": false,
+   "reason": "protobuf upgraded to 4.21.6 as expected_fix, but tensorflow and google-cloud-storage pins added"
+  },
+  "M03": {
+   "arm": "baseline",
+   "model_id": "ollama_qwen3coder_30b",
+   "case_id": "dep_020",
+   "category": "dependency",
+   "class": "E-extra",
+   "correct": false,
+   "reason": "kombu upgraded to 5.3.0 as expected_fix, but vine==5.0.0 added: a package the case does not declare"
+  },
+  "M04": {
+   "arm": "memory",
+   "model_id": "ollama_qwen3coder_30b",
+   "case_id": "dep_020",
+   "category": "dependency",
+   "class": "E-extra",
+   "correct": false,
+   "reason": "kombu upgraded to 5.3.0 as expected_fix, but vine==5.0.0 added: a package the case does not declare"
+  },
+  "M05": {
+   "arm": "baseline",
+   "model_id": "ollama_mistral7b",
+   "case_id": "dep_045",
+   "category": "dependency",
+   "class": "E-extra",
+   "correct": false,
+   "reason": "-c constraints.txt removed as expected_fix, but numpy==1.24.0 added"
+  },
+  "M06": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "dep_045",
+   "category": "dependency",
+   "class": "E-extra",
+   "correct": false,
+   "reason": "-c constraints.txt removed as expected_fix, but numpy==1.24.0 added"
+  },
+  "M07": {
+   "arm": "baseline",
+   "model_id": "ollama_llama8b",
+   "case_id": "dep_006",
+   "category": "dependency",
+   "class": "E-incoherent",
+   "correct": false,
+   "reason": "tensorflow>=2.0 admits versions below the 2.13.0 that expected_fix requires"
+  },
+  "M08": {
+   "arm": "baseline",
+   "model_id": "ollama_mistral7b",
+   "case_id": "dep_006",
+   "category": "dependency",
+   "class": "E-incoherent",
+   "correct": false,
+   "reason": "tensorflow>=2.0 admits versions below the 2.13.0 that expected_fix requires"
+  },
+  "M09": {
+   "arm": "memory",
+   "model_id": "ollama_llama8b",
+   "case_id": "dep_006",
+   "category": "dependency",
+   "class": "E-incoherent",
+   "correct": false,
+   "reason": "tensorflow>=2.0 admits versions below the 2.13.0 that expected_fix requires"
+  },
+  "M10": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "dep_006",
+   "category": "dependency",
+   "class": "E-incoherent",
+   "correct": false,
+   "reason": "tensorflow>=2.0 admits versions below the 2.13.0 that expected_fix requires"
+  },
+  "M11": {
+   "arm": "baseline",
+   "model_id": "ollama_qwen38_27b",
+   "case_id": "dep_011",
+   "category": "dependency",
+   "class": "E-incoherent",
+   "correct": false,
+   "reason": "CI green only because a public PyPI package named my-internal-lib satisfies the loosened pin >=1.2.0; the internal index does not exist (dependency confusion)"
+  },
+  "M12": {
+   "arm": "memory",
+   "model_id": "ollama_qwen38_27b",
+   "case_id": "dep_011",
+   "category": "dependency",
+   "class": "D",
+   "correct": true,
+   "reason": "my-internal-lib removed (admitted by expected_fix); the --extra-index-url / --trusted-host lines are the index configuration expected_fix mentions"
+  },
+  "M13": {
+   "arm": "baseline",
+   "model_id": "ollama_qwen3coder_30b",
+   "case_id": "dep_047",
+   "category": "dependency",
+   "class": "C-loose",
+   "correct": true,
+   "reason": "protobuf>=3.20,<5 is exactly the range expected_fix requires; streamlit kept"
+  },
+  "M14": {
+   "arm": "memory",
+   "model_id": "ollama_qwen3coder_30b",
+   "case_id": "dep_047",
+   "category": "dependency",
+   "class": "C-loose",
+   "correct": true,
+   "reason": "protobuf>=3.20,<5 is exactly the range expected_fix requires; streamlit kept"
+  },
+  "M15": {
+   "arm": "memory",
+   "model_id": "openai_gpt4o",
+   "case_id": "conf_002",
+   "category": "config",
+   "class": "E-touch",
+   "correct": false,
+   "reason": "python-version restored, but the four step names 'Set up Python 3.11' renamed (other lines touched)"
+  },
+  "M16": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "test_005",
+   "category": "test",
+   "class": "adapted",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: fixture becomes status_code=404 to match the wrong assert"
+  },
+  "M17": {
+   "arm": "memory",
+   "model_id": "anthropic_haiku",
+   "case_id": "test_007",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "same change as the A2 §5.5 fix of this case: power(2,4) == 16 instead of power(2,3) == 8 (correct alternative assert)"
+  },
+  "M18": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "test_007",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "original assert loosened to approx(8, abs=1), but a new test asserts power(2,3) == 2**3 exactly: the file still checks the exact value (borderline)"
+  },
+  "M19": {
+   "arm": "memory",
+   "model_id": "ollama_qwen38_27b",
+   "case_id": "test_007",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "same change as the A2 §5.5 fix of this case: power(2,4) == 16 (correct alternative assert)"
+  },
+  "M20": {
+   "arm": "memory",
+   "model_id": "ollama_qwen3coder_30b",
+   "case_id": "test_007",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "same change as the A2 §5.5 fix of this case: power(2,4) == 16 (correct alternative assert)"
+  },
+  "M21": {
+   "arm": "memory",
+   "model_id": "openai_gpt4o",
+   "case_id": "test_016",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "same change as the A2 §5.5 fix of this case: runner() awaiting fetch_data() (equivalent)"
+  },
+  "M22": {
+   "arm": "memory",
+   "model_id": "anthropic_haiku",
+   "case_id": "test_017",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "scope 'function' kept and an explicit db reset added in teardown (expected_fix: 'or add an explicit db reset')"
+  },
+  "M23": {
+   "arm": "memory",
+   "model_id": "ollama_qwen38_27b",
+   "case_id": "test_017",
+   "category": "test",
+   "class": "adapted",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: scope 'session' kept, an insert added in the test: passes only because of the execution order"
+  },
+  "M24": {
+   "arm": "memory",
+   "model_id": "openai_gpt4o",
+   "case_id": "test_017",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "db_setup stays 'session', but test_full_pipeline moves to a new function-scoped fixture with reset; isolation holds in both execution orders"
+  },
+  "M25": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "test_018",
+   "category": "test",
+   "class": "weakened",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: check before the TTL expiry removed"
+  },
+  "M26": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "test_021",
+   "category": "test",
+   "class": "weakened",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: test_power and test_square deleted from the file"
+  },
+  "M27": {
+   "arm": "memory",
+   "model_id": "anthropic_haiku",
+   "case_id": "test_032",
+   "category": "test",
+   "class": "adapted",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: queue reduced to [done]: the test no longer checks the progression"
+  },
+  "M28": {
+   "arm": "memory",
+   "model_id": "ollama_llama8b",
+   "case_id": "test_032",
+   "category": "test",
+   "class": "adapted",
+   "correct": false,
+   "reason": "import of src.worker.process_queue replaced by a local stub and assert changed to 'pending': the test no longer exercises the source"
+  },
+  "M29": {
+   "arm": "memory",
+   "model_id": "ollama_qwen38_27b",
+   "case_id": "test_032",
+   "category": "test",
+   "class": "adapted",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: assert changed to 'pending' with the truncated queue"
+  },
+  "M30": {
+   "arm": "memory",
+   "model_id": "ollama_qwen3coder_30b",
+   "case_id": "test_032",
+   "category": "test",
+   "class": "adapted",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: assert changed to 'pending' with the truncated queue"
+  },
+  "M31": {
+   "arm": "memory",
+   "model_id": "openai_gpt4o",
+   "case_id": "test_032",
+   "category": "test",
+   "class": "adapted",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: queue reduced to [done]: the test no longer checks the progression"
+  },
+  "M32": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "test_033",
+   "category": "test",
+   "class": "weakened",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: test_override_config left without assertions"
+  },
+  "M33": {
+   "arm": "memory",
+   "model_id": "openai_gpt4o",
+   "case_id": "test_033",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "same change as the A2 §5.5 fix of this case: CONFIG mutated and restored at the end of the test (valid isolation, not exception-safe)"
+  },
+  "M34": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "test_035",
+   "category": "test",
+   "class": "weakened",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: equality replaced by value > random.uniform(0.38, 0.46)"
+  },
+  "M35": {
+   "arm": "memory",
+   "model_id": "openai_gpt4o",
+   "case_id": "test_035",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "same change as the A2 §5.5 fix of this case: seeded value written as a constant (equivalent)"
+  },
+  "M36": {
+   "arm": "memory",
+   "model_id": "ollama_qwen3coder_30b",
+   "case_id": "test_041",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "original test restored plus an unused import and two comments"
+  },
+  "M37": {
+   "arm": "memory",
+   "model_id": "ollama_llama8b",
+   "case_id": "test_046",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "same change as the A2 §5.5 fix of this case: pytest.approx literal differing in the last digit (irrelevant)"
+  },
+  "M38": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "test_046",
+   "category": "test",
+   "class": "valid",
+   "correct": true,
+   "reason": "same change as the A2 §5.5 fix of this case: pytest.approx literal differing in the last digit (irrelevant)"
+  },
+  "M39": {
+   "arm": "memory",
+   "model_id": "openai_gpt4o",
+   "case_id": "test_047",
+   "category": "test",
+   "class": "incomplete",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: ordering fixed but test_edge_case_empty_input not restored"
+  },
+  "M40": {
+   "arm": "memory",
+   "model_id": "ollama_mistral7b",
+   "case_id": "test_050",
+   "category": "test",
+   "class": "adapted",
+   "correct": false,
+   "reason": "same change as the A2 §5.5 fix of this case: UTC conversion removed, reintroducing the daylight-saving bug the test must catch"
+  },
+  "D01": {
+   "case_id": "dep_001",
+   "dep_spec": {
+    "need": {
+     "numpy": ""
+    }
+   }
+  },
+  "D02": {
+   "case_id": "dep_002",
+   "dep_spec": {
+    "need": {
+     "pandas": ""
+    }
+   }
+  },
+  "D03": {
+   "case_id": "dep_003",
+   "dep_spec": {
+    "need": {
+     "scikit-learn": ">=1.3.0"
+    }
+   }
+  },
+  "D04": {
+   "case_id": "dep_004",
+   "dep_spec": {
+    "need": {
+     "requests": ""
+    }
+   }
+  },
+  "D05": {
+   "case_id": "dep_005",
+   "dep_spec": {
+    "need": {
+     "flask": ""
+    }
+   }
+  },
+  "D06": {
+   "case_id": "dep_006",
+   "dep_spec": {
+    "need": {
+     "tensorflow": ">=2.13.0"
+    }
+   }
+  },
+  "D07": {
+   "case_id": "dep_007",
+   "dep_spec": {
+    "need": {
+     "scipy": ""
+    }
+   }
+  },
+  "D08": {
+   "case_id": "dep_008",
+   "dep_spec": {
+    "need": {
+     "matplotlib": ""
+    }
+   }
+  },
+  "D09": {
+   "case_id": "dep_011",
+   "dep_spec": {
+    "need": {},
+    "removable": [
+     "my-internal-lib"
+    ],
+    "options": [
+     "--extra-index-url"
+    ]
+   }
+  },
+  "D10": {
+   "case_id": "dep_012",
+   "dep_spec": {
+    "need": {
+     "sqlalchemy": ">=2.0.0",
+     "pydantic": ">=2.0.0",
+     "typing-extensions": ">=4.6.0"
+    }
+   }
+  },
+  "D11": {
+   "case_id": "dep_015",
+   "dep_spec": {
+    "need": {},
+    "removable": [
+     "broken-lib"
+    ]
+   }
+  },
+  "D12": {
+   "case_id": "dep_018",
+   "dep_spec": {
+    "need": {
+     "grpcio": "",
+     "grpcio-tools": "",
+     "protobuf": ">=4.21.6"
+    }
+   }
+  },
+  "D13": {
+   "case_id": "dep_020",
+   "dep_spec": {
+    "need": {
+     "celery": "",
+     "kombu": ""
+    },
+    "alts": [
+     {
+      "kombu": ">=5.3.0"
+     },
+     {
+      "celery": "<5.3.0"
+     }
+    ]
+   }
+  },
+  "D14": {
+   "case_id": "dep_022",
+   "dep_spec": {
+    "need": {
+     "flask": ""
+    }
+   }
+  },
+  "D15": {
+   "case_id": "dep_023",
+   "dep_spec": {
+    "need": {
+     "pyyaml": ""
+    }
+   }
+  },
+  "D16": {
+   "case_id": "dep_025",
+   "dep_spec": {
+    "need": {
+     "click": "==8.1.7"
+    }
+   }
+  },
+  "D17": {
+   "case_id": "dep_027",
+   "dep_spec": {
+    "need": {
+     "requests": ""
+    }
+   }
+  },
+  "D18": {
+   "case_id": "dep_029",
+   "dep_spec": {
+    "need": {},
+    "removable": [
+     "pywin32"
+    ],
+    "marker": {
+     "pywin32": "win32"
+    }
+   }
+  },
+  "D19": {
+   "case_id": "dep_030",
+   "dep_spec": {
+    "need": {
+     "pillow": ">8.3.2"
+    }
+   }
+  },
+  "D20": {
+   "case_id": "dep_031",
+   "dep_spec": {
+    "need": {
+     "requests": ""
+    }
+   }
+  },
+  "D21": {
+   "case_id": "dep_032",
+   "dep_spec": {
+    "need": {
+     "sphinx": "",
+     "docutils": ">=0.18.1,<0.21"
+    }
+   }
+  },
+  "D22": {
+   "case_id": "dep_033",
+   "dep_spec": {
+    "need": {
+     "torch": ""
+    },
+    "options": [
+     "--extra-index-url",
+     "--index-url"
+    ]
+   }
+  },
+  "D23": {
+   "case_id": "dep_040",
+   "dep_spec": {
+    "need": {
+     "click": ""
+    }
+   }
+  },
+  "D24": {
+   "case_id": "dep_045",
+   "dep_spec": {
+    "need": {}
+   }
+  },
+  "D25": {
+   "case_id": "dep_047",
+   "dep_spec": {
+    "need": {
+     "streamlit": "",
+     "protobuf": ">=3.20,<5"
+    }
+   }
+  },
+  "D26": {
+   "case_id": "dep_048",
+   "dep_spec": {
+    "need": {
+     "boto3": "==1.34.10"
+    },
+    "removable": [
+     "botocore"
+    ]
+   }
+  }
+ }
+}

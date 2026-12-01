@@ -21,7 +21,9 @@ from experiments.dataset import DATASET
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "experiments" / "run_f2_rerun.sh"
-INCLUDED = {e["id"]: e["category"] for e in DATASET if e["id"] not in EXCLUDED_CASES}
+# F2 ran on the 78 cases left after the F1 exclusions (the F6 exclusions came after the run)
+INCLUDED = {e["id"]: e["category"] for e in DATASET
+            if e["id"] not in EXCLUDED_CASES or EXCLUDED_CASES[e["id"]].get("phase") == "F6"}
 
 
 def _dry_run(tmp_path):
