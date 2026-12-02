@@ -1,6 +1,6 @@
 """
 F7 (MSR 2027 revision): do the main conclusions hold on the verified cases?
-Deterministic: no LLM, no network, no git. Markdown on stdout.
+Deterministic: no LLM, no network (git only with --git-dir, read-only). Markdown on stdout.
 
   --section escalation  successes at attempt 1/2/3 (CI-passing and correct repair), cases sent to a human
                         below the confidence threshold, cases failed after three attempts, per model and arm,
@@ -10,6 +10,10 @@ Deterministic: no LLM, no network, no git. Markdown on stdout.
                         Router macro-F1.
   --section difficulty  SR per difficulty level (Easy / Medium / Hard).
   --section selfretrieval  upper-bound estimate of self-retrieval in the September memory arm.
+  --section control     September vs November on the same 59 verified cases (A3 / A2), per category and
+                        attempt, with the cases that change outcome; with --git-dir (a clone holding the A2
+                        fix commits) also the structural problems of the failed first-attempt outputs.
+  --section latency     mean latency per model and arm from the September CSVs (Table VIII).
 
 Inputs as experiments/f6_analysis.py: --f2-dir, --a2-dir, --sept-dir; correct repair from
 experiments/repair_classification.json (written by f6_analysis.py --classify).
@@ -439,16 +443,169 @@ def selfretrieval_section(f2_dir, a2_dir, sept_dir, store_run=("memory", "anthro
     return "\n".join(L)
 
 
+# ── September vs November on the same 59 cases (control row) ──────────
+
+def _control_rows(sept, a3, a2, arm, m, c, cat, tests_from="A2"):
+    """(September outcome, November outcome, November source) on a verified case; misrouted = failure."""
+    so = outcome(sept[(arm, m)][c], verified=True)
+    if arm == "baseline" and cat == "test" and tests_from == "A2":
+        r = a2[(arm, m)].get(c)
+        no = "missing" if r is None else ("invalid" if not f2s.is_valid(r) else outcome(r))
+        return so, no, "A2"
+    return so, outcome(a3[(arm, m)][c], verified=True), "A3"
+
+
+def file_output_tags(git_dir: Path, base_sha: str, commit_sha: str, path: str) -> list:
+    """Structural problems of a file written by an agent (needs both commits in git_dir)."""
+    import ast
+    import subprocess
+
+    def show(sha):
+        r = subprocess.run(["git", "-C", str(git_dir), "show", f"{sha}:{path}"], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+
+    old, new = show(base_sha), show(commit_sha)
+    if old is None or new is None:
+        return ["n/a"]
+    tags = []
+    if path.endswith(".py"):
+        try:
+            ast.parse(new)
+        except SyntaxError:
+            tags.append("syntax")
+    if "```" in new:
+        tags.append("backtick fence")
+    imports = lambda t: {l.strip() for l in t.splitlines() if l.strip().startswith(("import ", "from "))}
+    if imports(old) - imports(new):
+        tags.append("imports dropped")
+    tests = lambda t: set(re.findall(r"^def (test_\w+)", t, re.M))
+    if tests(old) - tests(new):
+        tags.append("tests dropped")
+    if len(new.splitlines()) > 3 * len(old.splitlines()) + 20:
+        tags.append("runaway output")
+    return tags
+
+
+def control_section(f2_dir, a2_dir, sept_dir, a3_dir=None, git_dir=None,
+                    focus=("ollama_qwen3coder_30b", "ollama_llama8b")):
+    a3_dir = a3_dir or ROOT / "experiments" / "results" / "a3_rerun"
+    V = f6.case_sets()["verified_main"]
+    sept = sept_runs(sept_dir)
+    a3 = f6.load_plain_runs(a3_dir)
+    a2 = f2s.load_rows(a2_dir, "protob")[0]
+    ok = lambda o: o.startswith("T")
+    L = ["## Settembre contro novembre sugli stessi 59 casi (riga di controllo)", "",
+         "Settembre: run del paper. Novembre: A3 (14-16 nov, protocollo originale) per dependency/config e per "
+         "il braccio con memoria; A2 (19 nov, protocollo B) per i test senza memoria. Instradati male = fallimento.", ""]
+    # totals for all models
+    L += ["| Modello | braccio | settembre | novembre | Δ | solo settembre | solo novembre | McNemar p | "
+          "test: settembre / A2 / A3 |", "|---|---|---|---|---|---|---|---|---|"]
+    for m in MODELS:
+        for arm in ARMS:
+            pairs = {c: _control_rows(sept, a3, a2, arm, m, c, V[c]) for c in V}
+            s = sum(ok(p[0]) for p in pairs.values())
+            n = sum(ok(p[1]) for p in pairs.values())
+            b = sum(ok(p[0]) and not ok(p[1]) for p in pairs.values())
+            cc = sum(ok(p[1]) and not ok(p[0]) for p in pairs.values())
+            tests = [c for c in V if V[c] == "test"]
+            t_s = sum(ok(pairs[c][0]) for c in tests)
+            t_a3 = sum(ok(outcome(a3[(arm, m)][c], verified=True)) for c in tests)
+            t_a2 = sum(ok(_control_rows(sept, a3, a2, "baseline", m, c, "test")[1]) for c in tests) \
+                if arm == "baseline" else None
+            tcell = f"{t_s} / {t_a2 if t_a2 is not None else '—'} / {t_a3}"
+            L.append(f"| {LABEL[m]} | {ARM_LABEL[arm]} | {s}/{len(V)} | {n}/{len(V)} | {n - s:+d} | {b} | {cc} | "
+                     f"{f2s.mcnemar_p(b, cc):.3f} | {tcell} |")
+    for m in focus:
+        L += ["", f"### {LABEL[m]}, senza memoria", "",
+              "| categoria | n | settembre T1 / T2 / T3 (tot) | novembre T1 / T2 / T3 (tot) | novembre, test con A3 "
+              "T1 / T2 / T3 (tot) | Δ |", "|---|---|---|---|---|---|"]
+        for cat in CATS:
+            cs = [c for c in V if V[c] == cat]
+            if not cs:
+                continue
+            S = Counter(_control_rows(sept, a3, a2, "baseline", m, c, cat)[0] for c in cs)
+            N = Counter(_control_rows(sept, a3, a2, "baseline", m, c, cat)[1] for c in cs)
+            N3 = Counter(outcome(a3[("baseline", m)][c], verified=True) for c in cs)
+            cell = lambda C: f"{C['T1']} / {C['T2']} / {C['T3']} ({C['T1'] + C['T2'] + C['T3']})"
+            d = (N['T1'] + N['T2'] + N['T3']) - (S['T1'] + S['T2'] + S['T3'])
+            L.append(f"| {cat} | {len(cs)} | {cell(S)} | {cell(N)} | {cell(N3) if cat == 'test' else '—'} | {d:+d} |")
+        L += ["", "Casi che cambiano esito (settembre → novembre; per i test anche A3; tipo dell'output al T1 di A2 "
+              "dai commit di fix):", "", "| caso | livello | settembre | novembre | A3 | problemi dell'output al T1 |",
+              "|---|---|---|---|---|---|"]
+        for c in sorted(V):
+            cat = V[c]
+            so, no, src = _control_rows(sept, a3, a2, "baseline", m, c, cat)
+            a3o = outcome(a3[("baseline", m)][c], verified=True)
+            if ok(so) == ok(no) and not (cat == "test" and ok(a3o) != ok(so)):
+                continue
+            tags = "—"
+            if git_dir and src == "A2" and not ok(no):
+                att = json.loads(a2[("baseline", m)][c].get("post_ci_attempts") or "[]")
+                if att:
+                    tags = ", ".join(file_output_tags(git_dir, att[0]["base_sha"], att[0]["commit_sha"],
+                                                      att[0]["file"])) or "nessuno"
+            r = a2[("baseline", m)].get(c) if src == "A2" else a3[("baseline", m)][c]
+            rc = r.get("router_category") if r else ""
+            no_cell = no + (f" (Router: {rc})" if rc and rc != cat else "")
+            L.append(f"| {c} | {BY_ID[c]['difficulty']} | {so} | {no_cell} | {a3o if cat == 'test' else '—'} | {tags} |")
+        if git_dir:
+            tagc, nfail = Counter(), 0
+            for c in V:
+                if V[c] != "test":
+                    continue
+                r = a2[("baseline", m)][c]
+                att = json.loads(r.get("post_ci_attempts") or "[]")
+                if att and att[0]["conclusion"] != "success":
+                    nfail += 1
+                    t = file_output_tags(git_dir, att[0]["base_sha"], att[0]["commit_sha"], att[0]["file"])
+                    tagc[" + ".join(t) if t else "nessun problema strutturale"] += 1
+            L += ["", f"Tentativi 1 falliti sui 36 test in A2: {nfail}; problemi strutturali del file scritto: "
+                  + ", ".join(f"{k} {v}" for k, v in tagc.most_common())]
+    return "\n".join(L) + "\n"
+
+
+# ── Table VIII: mean latency ─────────────────────────────────────────
+
+PAPER_TABLE_VIII = {"anthropic_haiku": 57.96, "openai_gpt4o": 68.28, "ollama_qwen38_27b": 101.98,
+                    "ollama_qwen3coder_30b": 69.91, "ollama_llama8b": 112.63, "ollama_mistral7b": 92.32}
+
+
+def latency_section(f2_dir, a2_dir, sept_dir):
+    """Table VIII: mean latency per model, from the September CSVs (no-memory arm, all 150 cases)."""
+    import statistics
+    sept = sept_runs(sept_dir)
+    L = ["## Latenza media (Tabella VIII) dai CSV di settembre", "",
+         "Media di `latency_sec` sui 150 casi del braccio senza memoria, tutti gli esiti, come nel paper; "
+         "accanto la media dei soli casi risolti al primo tentativo e il numero totale di tentativi.", "",
+         "| Modello | paper (s) | CSV senza memoria (s) | CSV con memoria (s) | solo riusciti al T1: media (n) | "
+         "falliti/escalation: media (n) | tentativi totali |", "|---|---|---|---|---|---|---|"]
+    for m in MODELS:
+        rows = list(sept[("baseline", m)].values())
+        mem = list(sept[("memory", m)].values())
+        lat = lambda rs: [float(r["latency_sec"]) for r in rs]
+        t1 = [r for r in rows if outcome(r) == "T1"]
+        ko = [r for r in rows if not f2s.is_success(r)]
+        L.append(f"| {LABEL[m]} | {PAPER_TABLE_VIII[m]:.2f} | {statistics.mean(lat(rows)):.2f} | "
+                 f"{statistics.mean(lat(mem)):.2f} | {statistics.mean(lat(t1)):.1f} ({len(t1)}) | "
+                 f"{statistics.mean(lat(ko)):.1f} ({len(ko)}) | "
+                 f"{sum(int(float(r['attempts_count'] or 0)) for r in rows)} |")
+    return "\n".join(L) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--f2-dir", type=Path, default=ROOT / "experiments" / "results" / "f2_rerun")
     ap.add_argument("--a2-dir", type=Path, default=ROOT / "experiments" / "results" / "a2_test_rerun")
     ap.add_argument("--sept-dir", type=Path, default=ROOT / "experiments" / "results" / "sept_paper")
+    ap.add_argument("--a3-dir", type=Path, default=ROOT / "experiments" / "results" / "a3_rerun")
+    ap.add_argument("--git-dir", type=Path, default=None,
+                    help="git repository holding the A2 fix commits (control section: type of the failed outputs)")
     ap.add_argument("--section", nargs="+", default=["escalation", "models", "difficulty", "selfretrieval"],
-                    choices=["escalation", "models", "difficulty", "selfretrieval"])
+                    choices=["escalation", "models", "difficulty", "selfretrieval", "control", "latency"])
     args = ap.parse_args()
     fn = {"escalation": escalation_section, "models": models_section, "difficulty": difficulty_section,
-          "selfretrieval": selfretrieval_section}
+          "selfretrieval": selfretrieval_section, "latency": latency_section,
+          "control": lambda f2, a2, se: control_section(f2, a2, se, args.a3_dir, args.git_dir)}
     print("\n".join(fn[s](args.f2_dir, args.a2_dir, args.sept_dir) for s in args.section))
 
 
