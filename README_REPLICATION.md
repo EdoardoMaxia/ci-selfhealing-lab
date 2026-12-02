@@ -15,7 +15,7 @@ their runner logs.
 
 | Run | What | Code | Results branch |
 |---|---|---|---|
-| Submitted paper (8–10 Sep 2026) | 150 cases, 6 models, with and without memory | `68a3924` plus the local changes of the evaluation machine, committed later as `41254b7` (read-only memory flag `--readonly-memory` / `skip_memory_save`, 4k-context Ollama tags); `requirements.txt` of `41254b7` holds residue of an interrupted run and is not part of the evaluated state | **[TODO]** `results-sept-paper` |
+| Submitted paper (8–10 Sep 2026) | 150 cases, 6 models, with and without memory | `68a3924` plus the local changes of the evaluation machine, committed later as `41254b7` (read-only memory flag `--readonly-memory` / `skip_memory_save`, 4k-context Ollama tags); `requirements.txt` of `41254b7` holds residue of an interrupted run and is not part of the evaluated state | `results-sept-paper` @ `a86ef57` (result files only; the branch starts from `d03d996`, so check out the code revision separately) |
 | Router dry-run (12 Nov) | leakage control, Router only | `e75dd89` | `results-router-dryrun` |
 | A3 (14–16 Nov) | memory ablation, old protocol, opaque commit id, case_id filter, English prompts | `427511a` | `results-a3-rerun` |
 | A2 (19 Nov) | test category, protocol B (red pre-check, fix on top of the failing state) | `ab49660` | `results-a2-test-rerun` |
@@ -38,6 +38,7 @@ benchmark/
   CHANGELOG_DATASET.md     every change to the cases since the submission
 results/
   sept_paper/              the 12 CSV + 12 JSON of the submitted run
+  sept_paper/unused/       an earlier complete Claude Haiku memory run (9 Sep, 13:20), not used in the paper
   router_dryrun/  a3_rerun/  a2_test_rerun/  verify_dep_config/  verify_dep_config_v2/
   f2_rerun/                per-model/arm CSV + JSON, runner logs, steps.tsv, code_fingerprint.txt,
                            store_after_calibration.tgz, precheck_logs/ (78 pre-check job logs + index.json)
@@ -155,7 +156,9 @@ The JSON next to each CSV has the same rows.
   **[TODO]** a script that, for each read-only row with `memory_hits > 0`, lists the retrievable
   episodes from the snapshot and checks that none has the row's `case_id`.
 - Submitted run (September): the store is lost; the paper's memory arm allowed self-retrieval
-  (no `case_id`), estimated in the response from the CSVs.
+  (no `case_id`), estimated in the response from the CSVs. The two Claude Haiku memory runs of
+  9 Sep (`sept_paper/unused/` and the one in the paper) route all 150 cases identically and differ
+  in outcome only on test_013, so the estimate does not depend on which of them filled the store.
 
 ## 8. Known limitations of the package
 
