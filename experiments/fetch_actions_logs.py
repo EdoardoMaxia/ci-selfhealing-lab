@@ -26,7 +26,10 @@ Output (--out DIR):
                                     head_sha, conclusion, created_at, run_attempt, html_url),
                                     target metadata (case, model, kind, attempt), log files and
                                     status: ok | expired (HTTP 410) | not_found | error
-The script resumes: runs already "ok" or "expired" in index.jsonl are skipped.
+The script resumes: runs already "ok", "expired" or "not_found" in index.jsonl are skipped
+(--retry-not-found retries the 404s); runs recorded as "error" are retried. Network errors are
+retried in place (8 tries); a run that still fails is recorded as "error" and the script goes on.
+Exit code 0 when no run of this launch ended in "error".
 
 The token is read from --env (default .env in the current directory, key GITHUB_TOKEN; repo
 from GITHUB_REPO or --repo) and never written anywhere. Standalone (requests + python-dotenv).
@@ -137,8 +140,21 @@ class Client:
         self.requests = 0
 
     def get(self, url, **kw):
+        """GET with retries: rate limits, 5xx, and network errors (e.g. a log archive cut off while it
+        downloads from the storage GitHub redirects to). After 8 failed tries the last error is raised."""
+        import requests
+        r = None
         for attempt in range(8):
-            r = self.s.get(url, timeout=120, **kw)
+            try:
+                r = self.s.get(url, timeout=120, **kw)
+            except requests.exceptions.RequestException as e:
+                self.requests += 1
+                wait = 10 * (attempt + 1)
+                print(f"  network error ({type(e).__name__}): retry {attempt + 1}/8 in {wait} s", flush=True)
+                if attempt == 7:
+                    raise
+                time.sleep(wait)
+                continue
             self.requests += 1
             remaining = r.headers.get("X-RateLimit-Remaining")
             reset = int(r.headers.get("X-RateLimit-Reset", "0") or 0)
@@ -199,6 +215,8 @@ def main(argv=None) -> int:
     ap.add_argument("--env", default=".env")
     ap.add_argument("--repo", default=None, help="owner/name (default: GITHUB_REPO in --env)")
     ap.add_argument("--list-only", action="store_true", help="list and count the runs, download nothing")
+    ap.add_argument("--retry-not-found", action="store_true",
+                    help="retry the runs recorded as not_found (HTTP 404 on the log archive); by default a 404 is final")
     args = ap.parse_args(argv)
     if not args.created and not args.targets:
         ap.error("give --created and/or --targets")
@@ -244,7 +262,8 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     index_path = out / "index.jsonl"
     done = load_index(index_path)
-    todo = [r for r in selected if done.get(r, {}).get("status") not in ("ok", "expired")]
+    final = ("ok", "expired") if args.retry_not_found else ("ok", "expired", "not_found")
+    todo = [r for r in selected if done.get(r, {}).get("status") not in final]
     print(f"already done: {len(selected) - len(todo)}; to download: {len(todo)}", flush=True)
     if args.list_only:
         by_day = {}
@@ -260,15 +279,24 @@ def main(argv=None) -> int:
     t0 = time.time()
     with open(index_path, "a", encoding="utf-8") as idx:
         for i, run_id in enumerate(todo, 1):
-            meta = listed.get(run_id) or gh.run(run_id)
+            try:
+                meta = listed.get(run_id) or gh.run(run_id)
+            except Exception as e:                      # network still failing after the retries
+                meta = {"id": int(run_id), "_status": 0, "_error": f"{type(e).__name__}: {e}"[:300]}
             entry = {"run_id": int(run_id), **{k: meta.get(k) for k in RUN_FIELDS if k != "id"},
                      "targets": targets.get(run_id, []), "logs": [], "status": "ok", "http": []}
-            if meta.get("_status"):
+            if meta.get("_error"):
+                entry["status"], entry["error"] = "error", meta["_error"]
+            elif meta.get("_status"):
                 entry["status"] = "not_found" if meta["_status"] == 404 else "error"
                 entry["http"].append(meta["_status"])
             else:
                 for attempt in range(1, int(meta.get("run_attempt") or 1) + 1):
-                    r = gh.run_logs(run_id, attempt)
+                    try:
+                        r = gh.run_logs(run_id, attempt)
+                    except Exception as e:              # recorded as error and retried on the next launch
+                        entry["status"], entry["error"] = "error", f"{type(e).__name__}: {e}"[:300]
+                        continue
                     entry["http"].append(r.status_code)
                     if r.status_code == 410:
                         entry["status"] = "expired"
@@ -299,7 +327,7 @@ def main(argv=None) -> int:
                 print(f"{i}/{len(todo)} runs  {counts}  ~{int(rate)} runs/h  API requests {gh.requests}",
                       flush=True)
     print(f"done -> {out}: {counts}")
-    return 0 if counts["error"] == 0 and counts["not_found"] == 0 else 1
+    return 0 if counts["error"] == 0 else 1
 
 
 if __name__ == "__main__":

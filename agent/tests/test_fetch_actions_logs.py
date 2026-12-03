@@ -80,3 +80,24 @@ def test_list_runs_splits_until_complete():
     gh = fa.Client(_Session(a, b), "owner/repo")
     runs = gh.list_runs(a, b)
     assert sorted(r["id"] for r in runs) == list(range(2500))
+
+
+class _Flaky:
+    """Fails with a network error twice, then answers."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def get(self, url, params=None, timeout=None):
+        import requests
+        self.calls += 1
+        if self.calls <= 2:
+            raise requests.exceptions.ChunkedEncodingError("Response ended prematurely")
+        return _Resp({"ok": True})
+
+
+def test_get_retries_network_errors(monkeypatch):
+    monkeypatch.setattr(fa.time, "sleep", lambda s: None)
+    s = _Flaky()
+    r = fa.Client(s, "owner/repo").get("https://api.github.com/x")
+    assert r.json() == {"ok": True} and s.calls == 3
