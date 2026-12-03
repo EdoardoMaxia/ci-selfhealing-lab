@@ -1,0 +1,436 @@
+2026-09-09T12:22:40.3947310Z Current runner version: '2.337.0'
+2026-09-09T12:22:40.3972767Z ##[group]Runner Image Provisioner
+2026-09-09T12:22:40.3973702Z Hosted Compute Agent
+2026-09-09T12:22:40.3974316Z Version: 20260828.587
+2026-09-09T12:22:40.3975295Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-09T12:22:40.3976105Z Build Date: 2026-08-28T16:44:25Z
+2026-09-09T12:22:40.3976947Z Worker ID: {d811214a-2113-44a5-985c-91a2650dc8d3}
+2026-09-09T12:22:40.3977752Z Azure Region: northcentralus
+2026-09-09T12:22:40.3978394Z ##[endgroup]
+2026-09-09T12:22:40.3979858Z ##[group]Operating System
+2026-09-09T12:22:40.3980588Z Ubuntu
+2026-09-09T12:22:40.3981132Z 24.04.4
+2026-09-09T12:22:40.3981703Z LTS
+2026-09-09T12:22:40.3982267Z ##[endgroup]
+2026-09-09T12:22:40.3982888Z ##[group]Runner Image
+2026-09-09T12:22:40.3983600Z Image: ubuntu-24.04
+2026-09-09T12:22:40.3984195Z Version: 20260831.293.1
+2026-09-09T12:22:40.3985857Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+2026-09-09T12:22:40.3987850Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+2026-09-09T12:22:40.3988844Z ##[endgroup]
+2026-09-09T12:22:40.3990135Z ##[group]GITHUB_TOKEN Permissions
+2026-09-09T12:22:40.3992320Z Contents: read
+2026-09-09T12:22:40.3992927Z Metadata: read
+2026-09-09T12:22:40.3993700Z Packages: read
+2026-09-09T12:22:40.3994281Z ##[endgroup]
+2026-09-09T12:22:40.3997063Z Secret source: Actions
+2026-09-09T12:22:40.3998315Z Prepare workflow directory
+2026-09-09T12:22:40.4513210Z Prepare all required actions
+2026-09-09T12:22:40.4560609Z Getting action download info
+2026-09-09T12:22:40.6820240Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-09-09T12:22:40.7826084Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-09-09T12:22:40.9567198Z Complete job name: Run Tests
+2026-09-09T12:22:41.0239863Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T12:22:41.0248695Z ##[group]Run actions/checkout@v4
+2026-09-09T12:22:41.0249399Z with:
+2026-09-09T12:22:41.0249888Z   repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T12:22:41.0253922Z   token: ***
+2026-09-09T12:22:41.0254380Z   ssh-strict: true
+2026-09-09T12:22:41.0255006Z   ssh-user: git
+2026-09-09T12:22:41.0255463Z   persist-credentials: true
+2026-09-09T12:22:41.0255954Z   clean: true
+2026-09-09T12:22:41.0256404Z   sparse-checkout-cone-mode: true
+2026-09-09T12:22:41.0256931Z   fetch-depth: 1
+2026-09-09T12:22:41.0257378Z   fetch-tags: false
+2026-09-09T12:22:41.0257825Z   show-progress: true
+2026-09-09T12:22:41.0258261Z   lfs: false
+2026-09-09T12:22:41.0258737Z   submodules: false
+2026-09-09T12:22:41.0259190Z   set-safe-directory: true
+2026-09-09T12:22:41.0259698Z   allow-unsafe-pr-checkout: false
+2026-09-09T12:22:41.0260411Z env:
+2026-09-09T12:22:41.0260993Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T12:22:41.0261695Z ##[endgroup]
+2026-09-09T12:22:41.1283904Z Syncing repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T12:22:41.1286262Z ##[group]Getting Git version info
+2026-09-09T12:22:41.1287119Z Working directory is '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T12:22:41.1288462Z [command]/usr/bin/git version
+2026-09-09T12:22:41.1330262Z git version 2.55.0
+2026-09-09T12:22:41.1350417Z ##[endgroup]
+2026-09-09T12:22:41.1367604Z Temporarily overriding HOME='/home/runner/work/_temp/052ed69c-7834-4bc2-a023-00a16cfb9a74' before making global git config changes
+2026-09-09T12:22:41.1370025Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T12:22:41.1373124Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T12:22:41.1423997Z Deleting the contents of '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T12:22:41.1429203Z ##[group]Initializing the repository
+2026-09-09T12:22:41.1434365Z [command]/usr/bin/git init /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T12:22:41.1524148Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-09-09T12:22:41.1525455Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-09-09T12:22:41.1526482Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-09-09T12:22:41.1527355Z hint: call:
+2026-09-09T12:22:41.1527826Z hint:
+2026-09-09T12:22:41.1528404Z hint: 	git config --global init.defaultBranch <name>
+2026-09-09T12:22:41.1529109Z hint:
+2026-09-09T12:22:41.1529811Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-09-09T12:22:41.1530808Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-09-09T12:22:41.1531616Z hint:
+2026-09-09T12:22:41.1532092Z hint: 	git branch -m <name>
+2026-09-09T12:22:41.1532635Z hint:
+2026-09-09T12:22:41.1533323Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-09-09T12:22:41.1539675Z Initialized empty Git repository in /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/.git/
+2026-09-09T12:22:41.1550571Z [command]/usr/bin/git remote add origin https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T12:22:41.1595378Z ##[endgroup]
+2026-09-09T12:22:41.1596721Z ##[group]Disabling automatic garbage collection
+2026-09-09T12:22:41.1599160Z [command]/usr/bin/git config --local gc.auto 0
+2026-09-09T12:22:41.1634642Z ##[endgroup]
+2026-09-09T12:22:41.1636201Z ##[group]Setting up auth
+2026-09-09T12:22:41.1642569Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T12:22:41.1679953Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T12:22:41.2046553Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T12:22:41.2070744Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T12:22:41.2327217Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T12:22:41.2365577Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T12:22:41.2603015Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-09-09T12:22:41.2643634Z ##[endgroup]
+2026-09-09T12:22:41.2652837Z ##[group]Fetching the repository
+2026-09-09T12:22:41.2654537Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6cdd6b74c111d32653140adaccb44124ab3d3278:refs/remotes/origin/fix/ai-test-test_01-t3-142232
+2026-09-09T12:22:42.1287714Z From https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T12:22:42.1290897Z  * [new ref]         6cdd6b74c111d32653140adaccb44124ab3d3278 -> origin/fix/ai-test-test_01-t3-142232
+2026-09-09T12:22:42.1297437Z ##[endgroup]
+2026-09-09T12:22:42.1299548Z ##[group]Determining the checkout info
+2026-09-09T12:22:42.1302457Z ##[endgroup]
+2026-09-09T12:22:42.1304303Z [command]/usr/bin/git sparse-checkout disable
+2026-09-09T12:22:42.1356688Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-09-09T12:22:42.1391776Z ##[group]Checking out the ref
+2026-09-09T12:22:42.1403568Z [command]/usr/bin/git checkout --progress --force -B fix/ai-test-test_01-t3-142232 refs/remotes/origin/fix/ai-test-test_01-t3-142232
+2026-09-09T12:22:42.1855389Z Switched to a new branch 'fix/ai-test-test_01-t3-142232'
+2026-09-09T12:22:42.1859904Z branch 'fix/ai-test-test_01-t3-142232' set up to track 'origin/fix/ai-test-test_01-t3-142232'.
+2026-09-09T12:22:42.1867786Z ##[endgroup]
+2026-09-09T12:22:42.1913394Z [command]/usr/bin/git log -1 --format=%H
+2026-09-09T12:22:42.1942970Z 6cdd6b74c111d32653140adaccb44124ab3d3278
+2026-09-09T12:22:42.2322112Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T12:22:42.2328099Z ##[group]Run actions/setup-python@v5
+2026-09-09T12:22:42.2329290Z with:
+2026-09-09T12:22:42.2330191Z   python-version: 3.11
+2026-09-09T12:22:42.2331223Z   check-latest: false
+2026-09-09T12:22:42.2341115Z   token: ***
+2026-09-09T12:22:42.2342091Z   update-environment: true
+2026-09-09T12:22:42.2343210Z   allow-prereleases: false
+2026-09-09T12:22:42.2344319Z   freethreaded: false
+2026-09-09T12:22:42.2345425Z env:
+2026-09-09T12:22:42.2346690Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T12:22:42.2348307Z ##[endgroup]
+2026-09-09T12:22:42.3708011Z ##[group]Installed versions
+2026-09-09T12:22:42.3793209Z (node:2379) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T12:22:42.3797044Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T12:22:42.3799532Z Successfully set up CPython (3.11.16)
+2026-09-09T12:22:42.3802246Z ##[endgroup]
+2026-09-09T12:22:42.4043986Z ##[group]Run python -m pip install --upgrade pip
+2026-09-09T12:22:42.4046466Z [36;1mpython -m pip install --upgrade pip[0m
+2026-09-09T12:22:42.4048545Z [36;1mpip install -r requirements.txt[0m
+2026-09-09T12:22:42.4116344Z shell: /usr/bin/bash -e {0}
+2026-09-09T12:22:42.4117460Z env:
+2026-09-09T12:22:42.4118749Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T12:22:42.4120747Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T12:22:42.4122559Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-09T12:22:42.4124670Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T12:22:42.4127136Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T12:22:42.4129642Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T12:22:42.4132214Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-09T12:22:42.4134337Z ##[endgroup]
+2026-09-09T12:22:42.9520262Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages (26.2.1)
+2026-09-09T12:22:43.5160922Z Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+2026-09-09T12:22:43.5727685Z   Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+2026-09-09T12:22:43.5892122Z Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+2026-09-09T12:22:43.5942275Z   Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+2026-09-09T12:22:43.7938336Z Collecting numpy==1.23.5 (from -r requirements.txt (line 3))
+2026-09-09T12:22:43.7985271Z   Downloading numpy-1.23.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.3 kB)
+2026-09-09T12:22:43.8918939Z Collecting pandas==2.0.3 (from -r requirements.txt (line 4))
+2026-09-09T12:22:43.8961704Z   Downloading pandas-2.0.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+2026-09-09T12:22:44.0010297Z Collecting scipy==1.11.0 (from -r requirements.txt (line 5))
+2026-09-09T12:22:44.0059108Z   Downloading scipy-1.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (59 kB)
+2026-09-09T12:22:44.0298170Z Collecting iniconfig (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T12:22:44.0337524Z   Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+2026-09-09T12:22:44.0621426Z Collecting packaging (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T12:22:44.0662880Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-09-09T12:22:44.0777104Z Collecting pluggy<2.0,>=0.12 (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T12:22:44.0818643Z   Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+2026-09-09T12:22:44.4070992Z Collecting coverage>=5.2.1 (from coverage[toml]>=5.2.1->pytest-cov==4.1.0->-r requirements.txt (line 2))
+2026-09-09T12:22:44.4113744Z   Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.6 kB)
+2026-09-09T12:22:44.4245190Z Collecting python-dateutil>=2.8.2 (from pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-09T12:22:44.4281372Z   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+2026-09-09T12:22:44.4755080Z Collecting pytz>=2020.1 (from pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-09T12:22:44.4792839Z   Downloading pytz-2026.3.post1-py2.py3-none-any.whl.metadata (22 kB)
+2026-09-09T12:22:44.4927938Z Collecting tzdata>=2022.1 (from pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-09T12:22:44.4968093Z   Downloading tzdata-2026.3-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-09-09T12:22:44.5132221Z Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-09T12:22:44.5179216Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-09-09T12:22:44.5224626Z WARNING: The candidate selected for download or install is a yanked version: 'scipy' candidate (version 1.11.0 at https://files.pythonhosted.org/packages/27/10/985c0902929a424c8e0483f16ee54f92fc5e4fa07fbd83a36f3aa469b3fe/scipy-1.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from https://pypi.org/simple/scipy/) (requires-python:<3.13,>=3.9))
+2026-09-09T12:22:44.5226248Z Reason for being yanked: License Violation
+2026-09-09T12:22:44.5281771Z Downloading pytest-7.4.0-py3-none-any.whl (323 kB)
+2026-09-09T12:22:44.5448527Z Downloading pytest_cov-4.1.0-py3-none-any.whl (21 kB)
+2026-09-09T12:22:44.5532285Z Downloading numpy-1.23.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.1 MB)
+2026-09-09T12:22:44.6876478Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.1/17.1 MB 132.9 MB/s  0:00:00
+2026-09-09T12:22:44.6916426Z Downloading pandas-2.0.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
+2026-09-09T12:22:44.7337673Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.2/12.2 MB 300.8 MB/s  0:00:00
+2026-09-09T12:22:44.7382605Z Downloading scipy-1.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (36.2 MB)
+2026-09-09T12:22:44.8570694Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.2/36.2 MB 309.3 MB/s  0:00:00
+2026-09-09T12:22:44.8610079Z Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-09-09T12:22:44.8665274Z Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (255 kB)
+2026-09-09T12:22:44.8738016Z Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+2026-09-09T12:22:44.8796616Z Downloading pytz-2026.3.post1-py2.py3-none-any.whl (508 kB)
+2026-09-09T12:22:44.8862140Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-09-09T12:22:44.8919814Z Downloading tzdata-2026.3-py2.py3-none-any.whl (348 kB)
+2026-09-09T12:22:44.8986901Z Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-09-09T12:22:44.9041674Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-09-09T12:22:45.0716388Z Installing collected packages: pytz, tzdata, six, pluggy, packaging, numpy, iniconfig, coverage, scipy, python-dateutil, pytest, pytest-cov, pandas
+2026-09-09T12:22:54.4231145Z 
+2026-09-09T12:22:54.4248153Z Successfully installed coverage-7.16.0 iniconfig-2.3.0 numpy-1.23.5 packaging-26.3 pandas-2.0.3 pluggy-1.6.0 pytest-7.4.0 pytest-cov-4.1.0 python-dateutil-2.9.0.post0 pytz-2026.3.post1 scipy-1.11.0 six-1.17.0 tzdata-2026.3
+2026-09-09T12:22:54.5065849Z ##[group]Run pytest tests/ -v --cov=src --cov-report=term-missing
+2026-09-09T12:22:54.5066545Z [36;1mpytest tests/ -v --cov=src --cov-report=term-missing[0m
+2026-09-09T12:22:54.5109640Z shell: /usr/bin/bash -e {0}
+2026-09-09T12:22:54.5109900Z env:
+2026-09-09T12:22:54.5110223Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T12:22:54.5110673Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T12:22:54.5111096Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-09T12:22:54.5111514Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T12:22:54.5111897Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T12:22:54.5112275Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T12:22:54.5112648Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-09T12:22:54.5112972Z ##[endgroup]
+2026-09-09T12:22:55.2826359Z ============================= test session starts ==============================
+2026-09-09T12:22:55.2827327Z platform linux -- Python 3.11.16, pytest-7.4.0, pluggy-1.6.0 -- /opt/hostedtoolcache/Python/3.11.16/x64/bin/python
+2026-09-09T12:22:55.2828255Z cachedir: .pytest_cache
+2026-09-09T12:22:55.2828762Z rootdir: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T12:22:55.2829327Z plugins: cov-4.1.0
+2026-09-09T12:22:55.5713460Z collecting ... collected 63 items
+2026-09-09T12:22:55.5713719Z 
+2026-09-09T12:22:55.5731719Z tests/test_api.py::test_status_code PASSED                               [  1%]
+2026-09-09T12:22:55.5743221Z tests/test_api.py::test_create_item PASSED                               [  3%]
+2026-09-09T12:22:55.5765122Z tests/test_async.py::test_fetch_data PASSED                              [  4%]
+2026-09-09T12:22:55.5776815Z tests/test_auth.py::test_login PASSED                                    [  6%]
+2026-09-09T12:22:55.5852257Z tests/test_billing_cycle.py::test_hours_between PASSED                   [  7%]
+2026-09-09T12:22:55.5864245Z tests/test_cache.py::test_cache_invalidation PASSED                      [  9%]
+2026-09-09T12:22:55.5875160Z tests/test_calculator.py::test_add_positivi PASSED                       [ 11%]
+2026-09-09T12:22:55.5886463Z tests/test_calculator.py::test_add_negativi PASSED                       [ 12%]
+2026-09-09T12:22:55.5897523Z tests/test_calculator.py::test_divide_normale PASSED                     [ 14%]
+2026-09-09T12:22:55.5909234Z tests/test_calculator.py::test_divide_per_zero PASSED                    [ 15%]
+2026-09-09T12:22:55.5919919Z tests/test_calculator.py::test_factorial_minore_zero PASSED              [ 17%]
+2026-09-09T12:22:55.5930445Z tests/test_calculator.py::test_factorial_base PASSED                     [ 19%]
+2026-09-09T12:22:55.5941722Z tests/test_calculator.py::test_factorial_normale PASSED                  [ 20%]
+2026-09-09T12:22:55.5953370Z tests/test_concurrent.py::test_thread_safety PASSED                      [ 22%]
+2026-09-09T12:22:55.5966449Z tests/test_config.py::test_load_config PASSED                            [ 23%]
+2026-09-09T12:22:55.5978057Z tests/test_dates.py::test_parse_date PASSED                              [ 25%]
+2026-09-09T12:22:55.5989265Z tests/test_db.py::test_save_record PASSED                                [ 26%]
+2026-09-09T12:22:55.6000603Z tests/test_dedup.py::test_deduplicate_preserves_first PASSED             [ 28%]
+2026-09-09T12:22:55.6036431Z tests/test_export.py::test_write_csv PASSED                              [ 30%]
+2026-09-09T12:22:55.6048203Z tests/test_image_processing.py::test_resize_iterations PASSED            [ 31%]
+2026-09-09T12:22:55.6062812Z tests/test_import.py::test_parse_sample PASSED                           [ 33%]
+2026-09-09T12:22:55.6078789Z tests/test_integration.py::test_process_and_archive PASSED               [ 34%]
+2026-09-09T12:22:55.6093372Z tests/test_integration.py::test_full_pipeline PASSED                     [ 36%]
+2026-09-09T12:22:55.6105113Z tests/test_legacy.py::test_old_behavior PASSED                           [ 38%]
+2026-09-09T12:22:55.6116289Z tests/test_list.py::test_list_length PASSED                              [ 39%]
+2026-09-09T12:22:55.6128254Z tests/test_loader.py::test_load_csv PASSED                               [ 41%]
+2026-09-09T12:22:55.6139482Z tests/test_logger.py::test_second_call_has_only_its_own_entries PASSED   [ 42%]
+2026-09-09T12:22:55.6150156Z tests/test_math.py::test_power PASSED                                    [ 44%]
+2026-09-09T12:22:55.6161782Z tests/test_math.py::test_sum_floats PASSED                               [ 46%]
+2026-09-09T12:22:55.6174888Z tests/test_math.py::test_square[2-4] PASSED                              [ 47%]
+2026-09-09T12:22:55.6188941Z tests/test_math.py::test_square[3-9] PASSED                              [ 49%]
+2026-09-09T12:22:55.6204054Z tests/test_math.py::test_square[4-16] PASSED                             [ 50%]
+2026-09-09T12:22:55.6216921Z tests/test_metrics.py::test_increment_counter PASSED                     [ 52%]
+2026-09-09T12:22:55.7059217Z tests/test_mock.py::test_email_send FAILED                               [ 53%]
+2026-09-09T12:22:55.7110502Z tests/test_mock.py::test_email_send_multiple_recipients FAILED           [ 55%]
+2026-09-09T12:22:55.7661063Z tests/test_mock.py::test_email_send_with_empty_body FAILED               [ 57%]
+2026-09-09T12:22:55.8203640Z tests/test_mock.py::test_email_send_called_with_correct_args FAILED      [ 58%]
+2026-09-09T12:22:55.8215014Z tests/test_models.py::test_user_creation PASSED                          [ 60%]
+2026-09-09T12:22:55.8240148Z tests/test_notify.py::test_send_alert PASSED                             [ 61%]
+2026-09-09T12:22:55.8252300Z tests/test_orders.py::test_create_order PASSED                           [ 63%]
+2026-09-09T12:22:55.8264633Z tests/test_orders.py::test_order_status PASSED                           [ 65%]
+2026-09-09T12:22:55.8276716Z tests/test_parser.py::test_invalid_input PASSED                          [ 66%]
+2026-09-09T12:22:55.8288206Z tests/test_payment.py::test_process_payment PASSED                       [ 68%]
+2026-09-09T12:22:55.8299789Z tests/test_queue.py::test_consumer_processes_message PASSED              [ 69%]
+2026-09-09T12:22:55.8315019Z tests/test_recommender.py::test_ranking_order PASSED                     [ 71%]
+2026-09-09T12:22:55.8327121Z tests/test_recommender.py::test_edge_case_empty_input PASSED             [ 73%]
+2026-09-09T12:22:55.8339029Z tests/test_registry.py::test_registered_plugins PASSED                   [ 74%]
+2026-09-09T12:22:55.8351001Z tests/test_report.py::test_render_summary PASSED                         [ 76%]
+2026-09-09T12:22:55.8364066Z tests/test_reports.py::test_first_export PASSED                          [ 77%]
+2026-09-09T12:22:55.8378089Z tests/test_reports.py::test_final_export PASSED                          [ 79%]
+2026-09-09T12:22:55.8391965Z tests/test_sampler.py::test_sample_distribution PASSED                   [ 80%]
+2026-09-09T12:22:55.8404198Z tests/test_scheduler.py::test_format_local_time PASSED                   [ 82%]
+2026-09-09T12:22:55.8416085Z tests/test_serializer.py::test_json_serialize PASSED                     [ 84%]
+2026-09-09T12:22:55.8427701Z tests/test_service.py::test_get_user PASSED                              [ 85%]
+2026-09-09T12:22:55.8440125Z tests/test_settings.py::test_override_config PASSED                      [ 87%]
+2026-09-09T12:22:55.8451970Z tests/test_settings.py::test_default_config PASSED                       [ 88%]
+2026-09-09T12:22:55.8464131Z tests/test_stats.py::test_variance_calculation PASSED                    [ 90%]
+2026-09-09T12:22:55.8476189Z tests/test_upload.py::test_multipart_upload PASSED                       [ 92%]
+2026-09-09T12:22:55.8487996Z tests/test_utils.py::test_string_upper PASSED                            [ 93%]
+2026-09-09T12:22:55.8500095Z tests/test_validation.py::test_error_message PASSED                      [ 95%]
+2026-09-09T12:22:55.8513388Z tests/test_validator.py::test_email_validation PASSED                    [ 96%]
+2026-09-09T12:22:55.8525802Z tests/test_weather.py::test_get_forecast PASSED                          [ 98%]
+2026-09-09T12:22:55.9017407Z tests/test_worker.py::test_background_task PASSED                        [100%]
+2026-09-09T12:22:55.9018177Z 
+2026-09-09T12:22:55.9018414Z =================================== FAILURES ===================================
+2026-09-09T12:22:55.9019093Z _______________________________ test_email_send ________________________________
+2026-09-09T12:22:55.9019529Z 
+2026-09-09T12:22:55.9019693Z     def test_email_send():
+2026-09-09T12:22:55.9020094Z         mock_smtp = MagicMock()
+2026-09-09T12:22:55.9020611Z         notify_user(mock_smtp, "user@example.com", "subject", "body")
+2026-09-09T12:22:55.9021435Z >       mock_smtp.send_message.assert_called_once_with("user@example.com", "subject", "body")
+2026-09-09T12:22:55.9021980Z 
+2026-09-09T12:22:55.9022108Z tests/test_mock.py:8: 
+2026-09-09T12:22:55.9022519Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-09-09T12:22:55.9022893Z 
+2026-09-09T12:22:55.9023139Z self = <MagicMock name='mock.send_message' id='140440133908624'>
+2026-09-09T12:22:55.9023718Z args = ('user@example.com', 'subject', 'body'), kwargs = {}
+2026-09-09T12:22:55.9024302Z msg = "Expected 'send_message' to be called once. Called 0 times."
+2026-09-09T12:22:55.9024686Z 
+2026-09-09T12:22:55.9025118Z     def assert_called_once_with(self, /, *args, **kwargs):
+2026-09-09T12:22:55.9025730Z         """assert that the mock was called exactly once and that that call was
+2026-09-09T12:22:55.9026277Z         with the specified arguments."""
+2026-09-09T12:22:55.9026684Z         if not self.call_count == 1:
+2026-09-09T12:22:55.9027152Z             msg = ("Expected '%s' to be called once. Called %s times.%s"
+2026-09-09T12:22:55.9027658Z                    % (self._mock_name or 'mock',
+2026-09-09T12:22:55.9028068Z                       self.call_count,
+2026-09-09T12:22:55.9028441Z                       self._calls_repr()))
+2026-09-09T12:22:55.9028846Z >           raise AssertionError(msg)
+2026-09-09T12:22:55.9029413Z E           AssertionError: Expected 'send_message' to be called once. Called 0 times.
+2026-09-09T12:22:55.9029887Z 
+2026-09-09T12:22:55.9030268Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/unittest/mock.py:950: AssertionError
+2026-09-09T12:22:55.9031055Z _____________________ test_email_send_multiple_recipients ______________________
+2026-09-09T12:22:55.9031463Z 
+2026-09-09T12:22:55.9031623Z     def test_email_send_multiple_recipients():
+2026-09-09T12:22:55.9032035Z         mock_smtp = MagicMock()
+2026-09-09T12:22:55.9032503Z         notify_user(mock_smtp, "user1@example.com", "test", "message")
+2026-09-09T12:22:55.9033103Z         notify_user(mock_smtp, "user2@example.com", "test", "message")
+2026-09-09T12:22:55.9033637Z >       assert mock_smtp.send_message.call_count == 2
+2026-09-09T12:22:55.9034076Z E       AssertionError: assert 0 == 2
+2026-09-09T12:22:55.9034602Z E        +  where 0 = <MagicMock name='mock.send_message' id='140440134853264'>.call_count
+2026-09-09T12:22:55.9035701Z E        +    where <MagicMock name='mock.send_message' id='140440134853264'> = <MagicMock id='140440133584144'>.send_message
+2026-09-09T12:22:55.9036330Z 
+2026-09-09T12:22:55.9036471Z tests/test_mock.py:15: AssertionError
+2026-09-09T12:22:55.9036990Z _______________________ test_email_send_with_empty_body ________________________
+2026-09-09T12:22:55.9037392Z 
+2026-09-09T12:22:55.9037542Z     def test_email_send_with_empty_body():
+2026-09-09T12:22:55.9037938Z         mock_smtp = MagicMock()
+2026-09-09T12:22:55.9038449Z         notify_user(mock_smtp, "user@example.com", "subject", "")
+2026-09-09T12:22:55.9039131Z >       mock_smtp.send_message.assert_called_once_with("user@example.com", "subject", "")
+2026-09-09T12:22:55.9039602Z 
+2026-09-09T12:22:55.9039721Z tests/test_mock.py:21: 
+2026-09-09T12:22:55.9040112Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-09-09T12:22:55.9040464Z 
+2026-09-09T12:22:55.9040911Z self = <MagicMock name='mock.send_message' id='140440133717840'>
+2026-09-09T12:22:55.9041483Z args = ('user@example.com', 'subject', ''), kwargs = {}
+2026-09-09T12:22:55.9042174Z msg = "Expected 'send_message' to be called once. Called 0 times."
+2026-09-09T12:22:55.9042532Z 
+2026-09-09T12:22:55.9042726Z     def assert_called_once_with(self, /, *args, **kwargs):
+2026-09-09T12:22:55.9043307Z         """assert that the mock was called exactly once and that that call was
+2026-09-09T12:22:55.9043831Z         with the specified arguments."""
+2026-09-09T12:22:55.9044226Z         if not self.call_count == 1:
+2026-09-09T12:22:55.9044690Z             msg = ("Expected '%s' to be called once. Called %s times.%s"
+2026-09-09T12:22:55.9045374Z                    % (self._mock_name or 'mock',
+2026-09-09T12:22:55.9045792Z                       self.call_count,
+2026-09-09T12:22:55.9046176Z                       self._calls_repr()))
+2026-09-09T12:22:55.9046563Z >           raise AssertionError(msg)
+2026-09-09T12:22:55.9047129Z E           AssertionError: Expected 'send_message' to be called once. Called 0 times.
+2026-09-09T12:22:55.9047573Z 
+2026-09-09T12:22:55.9047965Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/unittest/mock.py:950: AssertionError
+2026-09-09T12:22:55.9048742Z ___________________ test_email_send_called_with_correct_args ___________________
+2026-09-09T12:22:55.9049159Z 
+2026-09-09T12:22:55.9049336Z     def test_email_send_called_with_correct_args():
+2026-09-09T12:22:55.9049774Z         mock_smtp = MagicMock()
+2026-09-09T12:22:55.9050147Z         email = "test@example.com"
+2026-09-09T12:22:55.9050509Z         subject = "Test Subject"
+2026-09-09T12:22:55.9050850Z         body = "Test Body"
+2026-09-09T12:22:55.9051251Z         notify_user(mock_smtp, email, subject, body)
+2026-09-09T12:22:55.9051826Z >       mock_smtp.send_message.assert_called_once_with(email, subject, body)
+2026-09-09T12:22:55.9052254Z 
+2026-09-09T12:22:55.9052383Z tests/test_mock.py:30: 
+2026-09-09T12:22:55.9052776Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-09-09T12:22:55.9053135Z 
+2026-09-09T12:22:55.9053369Z self = <MagicMock name='mock.send_message' id='140440139131984'>
+2026-09-09T12:22:55.9054030Z args = ('test@example.com', 'Test Subject', 'Test Body'), kwargs = {}
+2026-09-09T12:22:55.9054895Z msg = "Expected 'send_message' to be called once. Called 0 times."
+2026-09-09T12:22:55.9055268Z 
+2026-09-09T12:22:55.9055459Z     def assert_called_once_with(self, /, *args, **kwargs):
+2026-09-09T12:22:55.9056066Z         """assert that the mock was called exactly once and that that call was
+2026-09-09T12:22:55.9056622Z         with the specified arguments."""
+2026-09-09T12:22:55.9057014Z         if not self.call_count == 1:
+2026-09-09T12:22:55.9057463Z             msg = ("Expected '%s' to be called once. Called %s times.%s"
+2026-09-09T12:22:55.9057957Z                    % (self._mock_name or 'mock',
+2026-09-09T12:22:55.9058358Z                       self.call_count,
+2026-09-09T12:22:55.9058729Z                       self._calls_repr()))
+2026-09-09T12:22:55.9059135Z >           raise AssertionError(msg)
+2026-09-09T12:22:55.9059716Z E           AssertionError: Expected 'send_message' to be called once. Called 0 times.
+2026-09-09T12:22:55.9060161Z 
+2026-09-09T12:22:55.9060553Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/unittest/mock.py:950: AssertionError
+2026-09-09T12:22:55.9061083Z 
+2026-09-09T12:22:55.9061349Z ---------- coverage: platform linux, python 3.11.16-final-0 ----------
+2026-09-09T12:22:55.9061964Z Name                    Stmts   Miss  Cover   Missing
+2026-09-09T12:22:55.9062438Z -----------------------------------------------------
+2026-09-09T12:22:55.9062861Z src/__init__.py             0      0   100%
+2026-09-09T12:22:55.9063269Z src/api.py                  2      0   100%
+2026-09-09T12:22:55.9063671Z src/auth.py                 9      1    89%   14
+2026-09-09T12:22:55.9064115Z src/billing_cycle.py        7      7     0%   1-12
+2026-09-09T12:22:55.9064551Z src/cache.py               15      1    93%   14
+2026-09-09T12:22:55.9065321Z src/calculator.py          14      0   100%
+2026-09-09T12:22:55.9065716Z src/config.py               2      0   100%
+2026-09-09T12:22:55.9066319Z src/counter.py             10      0   100%
+2026-09-09T12:22:55.9066717Z src/db.py                   6      0   100%
+2026-09-09T12:22:55.9067116Z src/dedup.py                3      0   100%
+2026-09-09T12:22:55.9067515Z src/exporter.py             7      0   100%
+2026-09-09T12:22:55.9067909Z src/fetcher.py              4      0   100%
+2026-09-09T12:22:55.9068306Z src/image_cache.py         10      0   100%
+2026-09-09T12:22:55.9068719Z src/importer.py             5      5     0%   1-8
+2026-09-09T12:22:55.9069168Z src/integration_db.py       6      0   100%
+2026-09-09T12:22:55.9069575Z src/legacy.py               2      0   100%
+2026-09-09T12:22:55.9069987Z src/loader.py               4      4     0%   1-7
+2026-09-09T12:22:55.9070394Z src/logger.py               4      0   100%
+2026-09-09T12:22:55.9070786Z src/mailer.py               2      0   100%
+2026-09-09T12:22:55.9071181Z src/metrics.py              8      0   100%
+2026-09-09T12:22:55.9071579Z src/models.py               3      0   100%
+2026-09-09T12:22:55.9071966Z src/orders.py               4      0   100%
+2026-09-09T12:22:55.9072378Z src/parser.py               4      1    75%   5
+2026-09-09T12:22:55.9072788Z src/pipeline.py             3      0   100%
+2026-09-09T12:22:55.9073182Z src/recommender.py          2      0   100%
+2026-09-09T12:22:55.9073567Z src/registry.py             5      0   100%
+2026-09-09T12:22:55.9073973Z src/reports.py             12      1    92%   15
+2026-09-09T12:22:55.9074399Z src/sampler.py              3      0   100%
+2026-09-09T12:22:55.9074944Z src/scheduler.py            3      0   100%
+2026-09-09T12:22:55.9075318Z src/serializer.py           2      0   100%
+2026-09-09T12:22:55.9075711Z src/services.py             5      0   100%
+2026-09-09T12:22:55.9076111Z src/settings.py             1      0   100%
+2026-09-09T12:22:55.9076491Z src/stats.py                3      0   100%
+2026-09-09T12:22:55.9076870Z src/summary.py              2      0   100%
+2026-09-09T12:22:55.9077264Z src/upload.py               6      0   100%
+2026-09-09T12:22:55.9077659Z src/utils.py                2      0   100%
+2026-09-09T12:22:55.9078056Z src/validation.py           6      1    83%   9
+2026-09-09T12:22:55.9078498Z src/validator.py            9      2    78%   8, 12
+2026-09-09T12:22:55.9078928Z src/weather.py              5      1    80%   2
+2026-09-09T12:22:55.9079317Z src/worker.py               5      0   100%
+2026-09-09T12:22:55.9079719Z -----------------------------------------------------
+2026-09-09T12:22:55.9080153Z TOTAL                     205     24    88%
+2026-09-09T12:22:55.9080407Z 
+2026-09-09T12:22:55.9080624Z =========================== short test summary info ============================
+2026-09-09T12:22:55.9081508Z FAILED tests/test_mock.py::test_email_send - AssertionError: Expected 'send_message' to be called once. Called 0 times.
+2026-09-09T12:22:55.9082541Z FAILED tests/test_mock.py::test_email_send_multiple_recipients - AssertionError: assert 0 == 2
+2026-09-09T12:22:55.9083383Z  +  where 0 = <MagicMock name='mock.send_message' id='140440134853264'>.call_count
+2026-09-09T12:22:55.9084285Z  +    where <MagicMock name='mock.send_message' id='140440134853264'> = <MagicMock id='140440133584144'>.send_message
+2026-09-09T12:22:55.9085722Z FAILED tests/test_mock.py::test_email_send_with_empty_body - AssertionError: Expected 'send_message' to be called once. Called 0 times.
+2026-09-09T12:22:55.9087141Z FAILED tests/test_mock.py::test_email_send_called_with_correct_args - AssertionError: Expected 'send_message' to be called once. Called 0 times.
+2026-09-09T12:22:55.9088169Z ========================= 4 failed, 59 passed in 0.62s =========================
+2026-09-09T12:22:55.9405987Z ##[error]Process completed with exit code 1.
+2026-09-09T12:22:55.9550008Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T12:22:55.9551370Z Post job cleanup.
+2026-09-09T12:22:56.0443797Z [command]/usr/bin/git version
+2026-09-09T12:22:56.0484440Z git version 2.55.0
+2026-09-09T12:22:56.0523113Z Temporarily overriding HOME='/home/runner/work/_temp/d895e414-0956-4576-bb76-409058977f27' before making global git config changes
+2026-09-09T12:22:56.0524474Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T12:22:56.0529349Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T12:22:56.0568687Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T12:22:56.0604120Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T12:22:56.0869161Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T12:22:56.0897156Z http.https://github.com/.extraheader
+2026-09-09T12:22:56.0908245Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-09T12:22:56.0946288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T12:22:56.1215701Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T12:22:56.1252953Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T12:22:56.1723002Z Cleaning up orphan processes
+2026-09-09T12:22:56.2030206Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

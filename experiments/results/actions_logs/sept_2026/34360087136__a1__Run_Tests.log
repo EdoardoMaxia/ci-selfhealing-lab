@@ -1,0 +1,467 @@
+2026-09-09T13:54:17.0034097Z Current runner version: '2.337.0'
+2026-09-09T13:54:17.0070234Z ##[group]Runner Image Provisioner
+2026-09-09T13:54:17.0071538Z Hosted Compute Agent
+2026-09-09T13:54:17.0072543Z Version: 20260828.587
+2026-09-09T13:54:17.0073671Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-09T13:54:17.0074875Z Build Date: 2026-08-28T16:44:25Z
+2026-09-09T13:54:17.0076149Z Worker ID: {1f28ac87-46ce-4960-afcd-f0967244f53c}
+2026-09-09T13:54:17.0077694Z Azure Region: eastus
+2026-09-09T13:54:17.0078775Z ##[endgroup]
+2026-09-09T13:54:17.0081220Z ##[group]Operating System
+2026-09-09T13:54:17.0082257Z Ubuntu
+2026-09-09T13:54:17.0083244Z 24.04.4
+2026-09-09T13:54:17.0084107Z LTS
+2026-09-09T13:54:17.0085044Z ##[endgroup]
+2026-09-09T13:54:17.0085943Z ##[group]Runner Image
+2026-09-09T13:54:17.0087136Z Image: ubuntu-24.04
+2026-09-09T13:54:17.0088284Z Version: 20260831.293.1
+2026-09-09T13:54:17.0090357Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+2026-09-09T13:54:17.0093248Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+2026-09-09T13:54:17.0095067Z ##[endgroup]
+2026-09-09T13:54:17.0097491Z ##[group]GITHUB_TOKEN Permissions
+2026-09-09T13:54:17.0100254Z Contents: read
+2026-09-09T13:54:17.0101318Z Metadata: read
+2026-09-09T13:54:17.0102370Z Packages: read
+2026-09-09T13:54:17.0103282Z ##[endgroup]
+2026-09-09T13:54:17.0106317Z Secret source: Actions
+2026-09-09T13:54:17.0108435Z Prepare workflow directory
+2026-09-09T13:54:17.0873632Z Prepare all required actions
+2026-09-09T13:54:17.0948985Z Getting action download info
+2026-09-09T13:54:17.2948373Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-09-09T13:54:17.4647594Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-09-09T13:54:17.6694293Z Complete job name: Run Tests
+2026-09-09T13:54:17.7422435Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T13:54:17.7431738Z ##[group]Run actions/checkout@v4
+2026-09-09T13:54:17.7432497Z with:
+2026-09-09T13:54:17.7433009Z   repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T13:54:17.7436952Z   token: ***
+2026-09-09T13:54:17.7437411Z   ssh-strict: true
+2026-09-09T13:54:17.7437858Z   ssh-user: git
+2026-09-09T13:54:17.7438310Z   persist-credentials: true
+2026-09-09T13:54:17.7438808Z   clean: true
+2026-09-09T13:54:17.7439268Z   sparse-checkout-cone-mode: true
+2026-09-09T13:54:17.7439797Z   fetch-depth: 1
+2026-09-09T13:54:17.7440241Z   fetch-tags: false
+2026-09-09T13:54:17.7440689Z   show-progress: true
+2026-09-09T13:54:17.7441143Z   lfs: false
+2026-09-09T13:54:17.7441606Z   submodules: false
+2026-09-09T13:54:17.7442067Z   set-safe-directory: true
+2026-09-09T13:54:17.7442589Z   allow-unsafe-pr-checkout: false
+2026-09-09T13:54:17.7443395Z env:
+2026-09-09T13:54:17.7444004Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T13:54:17.7444723Z ##[endgroup]
+2026-09-09T13:54:17.8539519Z Syncing repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T13:54:17.8542759Z ##[group]Getting Git version info
+2026-09-09T13:54:17.8543790Z Working directory is '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T13:54:17.8545009Z [command]/usr/bin/git version
+2026-09-09T13:54:17.8649411Z git version 2.55.0
+2026-09-09T13:54:17.8675735Z ##[endgroup]
+2026-09-09T13:54:17.8695155Z Temporarily overriding HOME='/home/runner/work/_temp/c9ffc6cb-b015-4039-9ecc-601339daae6e' before making global git config changes
+2026-09-09T13:54:17.8697666Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T13:54:17.8700240Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T13:54:17.8748146Z Deleting the contents of '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T13:54:17.8752401Z ##[group]Initializing the repository
+2026-09-09T13:54:17.8758240Z [command]/usr/bin/git init /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T13:54:17.8891934Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-09-09T13:54:17.8893891Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-09-09T13:54:17.8895721Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-09-09T13:54:17.8898004Z hint: call:
+2026-09-09T13:54:17.8898796Z hint:
+2026-09-09T13:54:17.8899514Z hint: 	git config --global init.defaultBranch <name>
+2026-09-09T13:54:17.8900307Z hint:
+2026-09-09T13:54:17.8901103Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-09-09T13:54:17.8902236Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-09-09T13:54:17.8903156Z hint:
+2026-09-09T13:54:17.8903716Z hint: 	git branch -m <name>
+2026-09-09T13:54:17.8904500Z hint:
+2026-09-09T13:54:17.8905448Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-09-09T13:54:17.8907571Z Initialized empty Git repository in /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/.git/
+2026-09-09T13:54:17.8911243Z [command]/usr/bin/git remote add origin https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T13:54:17.8960411Z ##[endgroup]
+2026-09-09T13:54:17.8961247Z ##[group]Disabling automatic garbage collection
+2026-09-09T13:54:17.8965697Z [command]/usr/bin/git config --local gc.auto 0
+2026-09-09T13:54:17.9000783Z ##[endgroup]
+2026-09-09T13:54:17.9001586Z ##[group]Setting up auth
+2026-09-09T13:54:17.9009895Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T13:54:17.9049910Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T13:54:17.9448777Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T13:54:17.9503142Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T13:54:17.9760746Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T13:54:17.9804192Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T13:54:18.0075937Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-09-09T13:54:18.0123248Z ##[endgroup]
+2026-09-09T13:54:18.0124778Z ##[group]Fetching the repository
+2026-09-09T13:54:18.0136512Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ba58f2a910b0b23e6ea24694b9467a28be756c65:refs/remotes/pull/5603/merge
+2026-09-09T13:54:18.8581881Z From https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T13:54:18.8583346Z  * [new ref]         ba58f2a910b0b23e6ea24694b9467a28be756c65 -> pull/5603/merge
+2026-09-09T13:54:18.8602324Z ##[endgroup]
+2026-09-09T13:54:18.8603757Z ##[group]Determining the checkout info
+2026-09-09T13:54:18.8605330Z ##[endgroup]
+2026-09-09T13:54:18.8609144Z [command]/usr/bin/git sparse-checkout disable
+2026-09-09T13:54:18.8681771Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-09-09T13:54:18.8722078Z ##[group]Checking out the ref
+2026-09-09T13:54:18.8728040Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/5603/merge
+2026-09-09T13:54:18.9170060Z Note: switching to 'refs/remotes/pull/5603/merge'.
+2026-09-09T13:54:18.9170987Z 
+2026-09-09T13:54:18.9171587Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-09-09T13:54:18.9173207Z changes and commit them, and you can discard any commits you make in this
+2026-09-09T13:54:18.9174875Z state without impacting any branches by switching back to a branch.
+2026-09-09T13:54:18.9176151Z 
+2026-09-09T13:54:18.9177452Z If you want to create a new branch to retain commits you create, you may
+2026-09-09T13:54:18.9179538Z do so (now or later) by using -c with the switch command. Example:
+2026-09-09T13:54:18.9180723Z 
+2026-09-09T13:54:18.9181277Z   git switch -c <new-branch-name>
+2026-09-09T13:54:18.9182212Z 
+2026-09-09T13:54:18.9182803Z Or undo this operation with:
+2026-09-09T13:54:18.9183652Z 
+2026-09-09T13:54:18.9184163Z   git switch -
+2026-09-09T13:54:18.9184831Z 
+2026-09-09T13:54:18.9185880Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-09-09T13:54:18.9187681Z 
+2026-09-09T13:54:18.9189432Z HEAD is now at ba58f2a Merge c69e06c4bb6028f4271738b9a089eb918f94c66f into 68a392488038972ec84d8c7cde2e1704a6e210c7
+2026-09-09T13:54:18.9194754Z ##[endgroup]
+2026-09-09T13:54:18.9235734Z [command]/usr/bin/git log -1 --format=%H
+2026-09-09T13:54:18.9264579Z ba58f2a910b0b23e6ea24694b9467a28be756c65
+2026-09-09T13:54:18.9648415Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T13:54:18.9653579Z ##[group]Run actions/setup-python@v5
+2026-09-09T13:54:18.9654762Z with:
+2026-09-09T13:54:18.9655668Z   python-version: 3.11
+2026-09-09T13:54:18.9656686Z   check-latest: false
+2026-09-09T13:54:18.9665033Z   token: ***
+2026-09-09T13:54:18.9665984Z   update-environment: true
+2026-09-09T13:54:18.9667361Z   allow-prereleases: false
+2026-09-09T13:54:18.9668419Z   freethreaded: false
+2026-09-09T13:54:18.9669375Z env:
+2026-09-09T13:54:18.9670597Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T13:54:18.9672125Z ##[endgroup]
+2026-09-09T13:54:19.1154979Z ##[group]Installed versions
+2026-09-09T13:54:19.1257290Z (node:2262) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T13:54:19.1261497Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T13:54:19.1263850Z Successfully set up CPython (3.11.16)
+2026-09-09T13:54:19.1267156Z ##[endgroup]
+2026-09-09T13:54:19.1517133Z ##[group]Run python -m pip install --upgrade pip
+2026-09-09T13:54:19.1518447Z [36;1mpython -m pip install --upgrade pip[0m
+2026-09-09T13:54:19.1519535Z [36;1mpip install -r requirements.txt[0m
+2026-09-09T13:54:19.1627662Z shell: /usr/bin/bash -e {0}
+2026-09-09T13:54:19.1628770Z env:
+2026-09-09T13:54:19.1629761Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T13:54:19.1630925Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T13:54:19.1632097Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-09T13:54:19.1633212Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T13:54:19.1634263Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T13:54:19.1635526Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T13:54:19.1636640Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-09T13:54:19.1637752Z ##[endgroup]
+2026-09-09T13:54:21.5121008Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages (26.2.1)
+2026-09-09T13:54:22.2028201Z Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+2026-09-09T13:54:22.2563875Z   Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+2026-09-09T13:54:22.2736523Z Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+2026-09-09T13:54:22.2779883Z   Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+2026-09-09T13:54:22.3834270Z Collecting tensorflow==2.13.0 (from -r requirements.txt (line 4))
+2026-09-09T13:54:22.3889029Z   Downloading tensorflow-2.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.4 kB)
+2026-09-09T13:54:22.4027470Z Collecting iniconfig (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T13:54:22.4065572Z   Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+2026-09-09T13:54:22.4285664Z Collecting packaging (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T13:54:22.4326020Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-09-09T13:54:22.4458752Z Collecting pluggy<2.0,>=0.12 (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T13:54:22.4504176Z   Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+2026-09-09T13:54:22.8732253Z Collecting coverage>=5.2.1 (from coverage[toml]>=5.2.1->pytest-cov==4.1.0->-r requirements.txt (line 2))
+2026-09-09T13:54:22.8786290Z   Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.6 kB)
+2026-09-09T13:54:22.8948768Z Collecting absl-py>=1.0.0 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:22.8998335Z   Downloading absl_py-2.5.0-py3-none-any.whl.metadata (3.3 kB)
+2026-09-09T13:54:22.9121421Z Collecting astunparse>=1.6.0 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:22.9163918Z   Downloading astunparse-1.6.3-py2.py3-none-any.whl.metadata (4.4 kB)
+2026-09-09T13:54:22.9305950Z Collecting flatbuffers>=23.1.21 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:22.9348357Z   Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+2026-09-09T13:54:22.9483134Z Collecting gast<=0.4.0,>=0.2.1 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:22.9537721Z   Downloading gast-0.4.0-py3-none-any.whl.metadata (1.1 kB)
+2026-09-09T13:54:22.9660496Z Collecting google-pasta>=0.1.1 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:22.9709478Z   Downloading google_pasta-0.2.0-py3-none-any.whl.metadata (814 bytes)
+2026-09-09T13:54:23.4587489Z Collecting grpcio<2.0,>=1.24.3 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:23.4630908Z   Downloading grpcio-1.83.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.7 kB)
+2026-09-09T13:54:23.5073198Z Collecting h5py>=2.9.0 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:23.5117983Z   Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+2026-09-09T13:54:23.5308721Z Collecting keras<2.14,>=2.13.1 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:23.5356125Z   Downloading keras-2.13.1-py3-none-any.whl.metadata (2.4 kB)
+2026-09-09T13:54:23.5518133Z Collecting libclang>=13.0.0 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:23.5562262Z   Downloading libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl.metadata (5.2 kB)
+2026-09-09T13:54:23.7664008Z Collecting numpy<=1.24.3,>=1.22 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:23.7722482Z   Downloading numpy-1.24.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.6 kB)
+2026-09-09T13:54:23.7840262Z Collecting opt-einsum>=2.3.2 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:23.7878336Z   Downloading opt_einsum-3.4.0-py3-none-any.whl.metadata (6.3 kB)
+2026-09-09T13:54:23.9458521Z Collecting protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<5.0.0dev,>=3.20.3 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:23.9507105Z   Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl.metadata (541 bytes)
+2026-09-09T13:54:23.9543130Z Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages (from tensorflow==2.13.0->-r requirements.txt (line 4)) (79.0.1)
+2026-09-09T13:54:23.9634087Z Collecting six>=1.12.0 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:23.9672896Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-09-09T13:54:23.9848836Z Collecting tensorboard<2.14,>=2.13 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:23.9902938Z   Downloading tensorboard-2.13.0-py3-none-any.whl.metadata (1.8 kB)
+2026-09-09T13:54:24.0045634Z Collecting tensorflow-estimator<2.14,>=2.13.0 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.0096331Z   Downloading tensorflow_estimator-2.13.0-py2.py3-none-any.whl.metadata (1.3 kB)
+2026-09-09T13:54:24.0230685Z Collecting termcolor>=1.1.0 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.0274527Z   Downloading termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+2026-09-09T13:54:24.0445819Z Collecting typing-extensions<4.6.0,>=3.6.6 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.0500130Z   Downloading typing_extensions-4.5.0-py3-none-any.whl.metadata (8.5 kB)
+2026-09-09T13:54:24.3822911Z Collecting wrapt>=1.11.0 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.3863624Z   Downloading wrapt-2.4.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.4 kB)
+2026-09-09T13:54:24.4126609Z Collecting tensorflow-io-gcs-filesystem>=0.23.1 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.4180416Z   Downloading tensorflow_io_gcs_filesystem-0.37.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+2026-09-09T13:54:24.4244180Z INFO: pip is looking at multiple versions of grpcio to determine which version is compatible with other requirements. This could take a while.
+2026-09-09T13:54:24.4249538Z Collecting grpcio<2.0,>=1.24.3 (from tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.4308249Z   Downloading grpcio-1.83.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.7 kB)
+2026-09-09T13:54:24.4404357Z   Downloading grpcio-1.82.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.7 kB)
+2026-09-09T13:54:24.4494967Z   Downloading grpcio-1.82.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.7 kB)
+2026-09-09T13:54:24.4598651Z   Downloading grpcio-1.81.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.7 kB)
+2026-09-09T13:54:24.4696386Z   Downloading grpcio-1.81.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.7 kB)
+2026-09-09T13:54:24.4802366Z   Downloading grpcio-1.80.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+2026-09-09T13:54:24.4888400Z   Downloading grpcio-1.78.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+2026-09-09T13:54:24.4938041Z INFO: pip is still looking at multiple versions of grpcio to determine which version is compatible with other requirements. This could take a while.
+2026-09-09T13:54:24.4981899Z   Downloading grpcio-1.76.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.7 kB)
+2026-09-09T13:54:24.5067346Z   Downloading grpcio-1.75.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.7 kB)
+2026-09-09T13:54:24.5160472Z   Downloading grpcio-1.75.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.7 kB)
+2026-09-09T13:54:24.5245914Z   Downloading grpcio-1.74.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.8 kB)
+2026-09-09T13:54:24.7908786Z Collecting google-auth<3,>=1.6.3 (from tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.7950899Z   Downloading google_auth-2.57.1-py3-none-any.whl.metadata (6.0 kB)
+2026-09-09T13:54:24.8140941Z Collecting google-auth-oauthlib<1.1,>=0.5 (from tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.8191157Z   Downloading google_auth_oauthlib-1.0.0-py2.py3-none-any.whl.metadata (2.7 kB)
+2026-09-09T13:54:24.8601520Z Collecting markdown>=2.6.8 (from tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.8641529Z   Downloading markdown-3.10.3-py3-none-any.whl.metadata (5.1 kB)
+2026-09-09T13:54:24.9005883Z Collecting requests<3,>=2.21.0 (from tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.9047036Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-09-09T13:54:24.9175563Z Collecting tensorboard-data-server<0.8.0,>=0.7.0 (from tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.9231534Z   Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl.metadata (1.1 kB)
+2026-09-09T13:54:24.9449175Z Collecting werkzeug>=1.0.1 (from tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.9509194Z   Downloading werkzeug-3.1.8-py3-none-any.whl.metadata (4.0 kB)
+2026-09-09T13:54:24.9700333Z Collecting wheel>=0.26 (from tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:24.9756328Z   Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+2026-09-09T13:54:24.9980141Z Collecting pyasn1-modules>=0.2.1 (from google-auth<3,>=1.6.3->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.0023758Z   Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+2026-09-09T13:54:25.1841765Z Collecting cryptography>=38.0.3 (from google-auth<3,>=1.6.3->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.1886188Z   Downloading cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+2026-09-09T13:54:25.2086275Z Collecting requests-oauthlib>=0.7.0 (from google-auth-oauthlib<1.1,>=0.5->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.2124963Z   Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl.metadata (11 kB)
+2026-09-09T13:54:25.3388034Z Collecting charset_normalizer<4,>=2 (from requests<3,>=2.21.0->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.3430473Z   Downloading charset_normalizer-3.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (45 kB)
+2026-09-09T13:54:25.3607186Z Collecting idna<4,>=2.5 (from requests<3,>=2.21.0->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.3646968Z   Downloading idna-3.19-py3-none-any.whl.metadata (9.2 kB)
+2026-09-09T13:54:25.3863484Z Collecting urllib3<3,>=1.26 (from requests<3,>=2.21.0->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.3907375Z   Downloading urllib3-2.7.0-py3-none-any.whl.metadata (6.9 kB)
+2026-09-09T13:54:25.4083153Z Collecting certifi>=2023.5.7 (from requests<3,>=2.21.0->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.4125221Z   Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+2026-09-09T13:54:25.5603040Z Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth<3,>=1.6.3->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.5644300Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-09-09T13:54:25.5792973Z Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth<3,>=1.6.3->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.5837186Z   Downloading pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+2026-09-09T13:54:25.6100649Z Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth<3,>=1.6.3->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.6141702Z   Downloading pyasn1-0.6.4-py3-none-any.whl.metadata (8.4 kB)
+2026-09-09T13:54:25.6287198Z Collecting oauthlib>=3.0.0 (from requests-oauthlib>=0.7.0->google-auth-oauthlib<1.1,>=0.5->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.6325073Z   Downloading oauthlib-3.3.1-py3-none-any.whl.metadata (7.9 kB)
+2026-09-09T13:54:25.6898648Z Collecting markupsafe>=2.1.1 (from werkzeug>=1.0.1->tensorboard<2.14,>=2.13->tensorflow==2.13.0->-r requirements.txt (line 4))
+2026-09-09T13:54:25.6943056Z   Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-09-09T13:54:25.7064613Z Downloading pytest-7.4.0-py3-none-any.whl (323 kB)
+2026-09-09T13:54:25.7170939Z Downloading pytest_cov-4.1.0-py3-none-any.whl (21 kB)
+2026-09-09T13:54:25.7259938Z Downloading tensorflow-2.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (524.2 MB)
+2026-09-09T13:54:30.3455240Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 524.2/524.2 MB 83.5 MB/s  0:00:04
+2026-09-09T13:54:30.3512790Z Downloading gast-0.4.0-py3-none-any.whl (9.8 kB)
+2026-09-09T13:54:30.3615590Z Downloading grpcio-1.74.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.2 MB)
+2026-09-09T13:54:30.3975291Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 178.8 MB/s  0:00:00
+2026-09-09T13:54:30.4054596Z Downloading keras-2.13.1-py3-none-any.whl (1.7 MB)
+2026-09-09T13:54:30.4180375Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 140.9 MB/s  0:00:00
+2026-09-09T13:54:30.4222911Z Downloading numpy-1.24.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+2026-09-09T13:54:30.4762149Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 332.1 MB/s  0:00:00
+2026-09-09T13:54:30.4804343Z Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-09-09T13:54:30.4869375Z Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl (295 kB)
+2026-09-09T13:54:30.4946545Z Downloading tensorboard-2.13.0-py3-none-any.whl (5.6 MB)
+2026-09-09T13:54:30.5175537Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 262.5 MB/s  0:00:00
+2026-09-09T13:54:30.5221720Z Downloading google_auth-2.57.1-py3-none-any.whl (259 kB)
+2026-09-09T13:54:30.5302698Z Downloading google_auth_oauthlib-1.0.0-py2.py3-none-any.whl (18 kB)
+2026-09-09T13:54:30.5365155Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-09-09T13:54:30.5431649Z Downloading charset_normalizer-3.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (262 kB)
+2026-09-09T13:54:30.5494025Z Downloading idna-3.19-py3-none-any.whl (68 kB)
+2026-09-09T13:54:30.5554333Z Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+2026-09-09T13:54:30.5930430Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 185.9 MB/s  0:00:00
+2026-09-09T13:54:30.6007534Z Downloading tensorflow_estimator-2.13.0-py2.py3-none-any.whl (440 kB)
+2026-09-09T13:54:30.6083611Z Downloading typing_extensions-4.5.0-py3-none-any.whl (27 kB)
+2026-09-09T13:54:30.6151035Z Downloading urllib3-2.7.0-py3-none-any.whl (131 kB)
+2026-09-09T13:54:30.6220111Z Downloading absl_py-2.5.0-py3-none-any.whl (137 kB)
+2026-09-09T13:54:30.6285271Z Downloading astunparse-1.6.3-py2.py3-none-any.whl (12 kB)
+2026-09-09T13:54:30.6344095Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-09-09T13:54:30.6400366Z Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+2026-09-09T13:54:30.6460621Z Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+2026-09-09T13:54:30.6522371Z Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (255 kB)
+2026-09-09T13:54:30.6596669Z Downloading cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.7 MB)
+2026-09-09T13:54:30.6783682Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 291.2 MB/s  0:00:00
+2026-09-09T13:54:30.6828861Z Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-09-09T13:54:30.6894448Z Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+2026-09-09T13:54:30.6957145Z Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+2026-09-09T13:54:30.7018725Z Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl (5.0 MB)
+2026-09-09T13:54:30.7374855Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 147.8 MB/s  0:00:00
+2026-09-09T13:54:30.7418942Z Downloading libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl (24.5 MB)
+2026-09-09T13:54:30.8725268Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.5/24.5 MB 190.7 MB/s  0:00:00
+2026-09-09T13:54:30.8766700Z Downloading markdown-3.10.3-py3-none-any.whl (110 kB)
+2026-09-09T13:54:30.8829330Z Downloading opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+2026-09-09T13:54:30.8890758Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-09-09T13:54:30.8965095Z Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+2026-09-09T13:54:30.9024363Z Downloading pyasn1-0.6.4-py3-none-any.whl (84 kB)
+2026-09-09T13:54:30.9083006Z Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+2026-09-09T13:54:30.9138488Z Downloading oauthlib-3.3.1-py3-none-any.whl (160 kB)
+2026-09-09T13:54:30.9233827Z Downloading tensorflow_io_gcs_filesystem-0.37.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.1 MB)
+2026-09-09T13:54:30.9513277Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.1/5.1 MB 189.9 MB/s  0:00:00
+2026-09-09T13:54:30.9559776Z Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+2026-09-09T13:54:30.9618563Z Downloading werkzeug-3.1.8-py3-none-any.whl (226 kB)
+2026-09-09T13:54:30.9685121Z Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-09-09T13:54:30.9744819Z Downloading wrapt-2.4.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (217 kB)
+2026-09-09T13:54:30.9807334Z Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-09-09T13:54:30.9865097Z Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+2026-09-09T13:54:31.7414133Z Installing collected packages: libclang, flatbuffers, wrapt, urllib3, typing-extensions, termcolor, tensorflow-io-gcs-filesystem, tensorflow-estimator, tensorboard-data-server, six, pycparser, pyasn1, protobuf, pluggy, packaging, opt-einsum, oauthlib, numpy, markupsafe, markdown, keras, iniconfig, idna, grpcio, gast, coverage, charset_normalizer, certifi, absl-py, wheel, werkzeug, requests, pytest, pyasn1-modules, h5py, google-pasta, cffi, requests-oauthlib, pytest-cov, cryptography, astunparse, google-auth, google-auth-oauthlib, tensorboard, tensorflow
+2026-09-09T13:54:47.7662887Z 
+2026-09-09T13:54:47.7689130Z Successfully installed absl-py-2.5.0 astunparse-1.6.3 certifi-2026.7.22 cffi-2.1.1 charset_normalizer-3.5.1 coverage-7.16.0 cryptography-50.0.1 flatbuffers-25.12.19 gast-0.4.0 google-auth-2.57.1 google-auth-oauthlib-1.0.0 google-pasta-0.2.0 grpcio-1.74.0 h5py-3.16.0 idna-3.19 iniconfig-2.3.0 keras-2.13.1 libclang-18.1.1 markdown-3.10.3 markupsafe-3.0.3 numpy-1.24.3 oauthlib-3.3.1 opt-einsum-3.4.0 packaging-26.3 pluggy-1.6.0 protobuf-4.25.9 pyasn1-0.6.4 pyasn1-modules-0.4.2 pycparser-3.0 pytest-7.4.0 pytest-cov-4.1.0 requests-2.34.2 requests-oauthlib-2.0.0 six-1.17.0 tensorboard-2.13.0 tensorboard-data-server-0.7.2 tensorflow-2.13.0 tensorflow-estimator-2.13.0 tensorflow-io-gcs-filesystem-0.37.1 termcolor-3.3.0 typing-extensions-4.5.0 urllib3-2.7.0 werkzeug-3.1.8 wheel-0.48.0 wrapt-2.4.0
+2026-09-09T13:54:47.9754322Z ##[group]Run pytest tests/ -v --cov=src --cov-report=term-missing
+2026-09-09T13:54:47.9754851Z [36;1mpytest tests/ -v --cov=src --cov-report=term-missing[0m
+2026-09-09T13:54:47.9793586Z shell: /usr/bin/bash -e {0}
+2026-09-09T13:54:47.9793844Z env:
+2026-09-09T13:54:47.9794162Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T13:54:47.9794624Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T13:54:47.9795064Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-09T13:54:47.9795485Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T13:54:47.9795861Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T13:54:47.9796244Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T13:54:47.9796626Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-09T13:54:47.9797348Z ##[endgroup]
+2026-09-09T13:54:48.5989629Z ============================= test session starts ==============================
+2026-09-09T13:54:48.5991069Z platform linux -- Python 3.11.16, pytest-7.4.0, pluggy-1.6.0 -- /opt/hostedtoolcache/Python/3.11.16/x64/bin/python
+2026-09-09T13:54:48.5991853Z cachedir: .pytest_cache
+2026-09-09T13:54:48.5992337Z rootdir: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T13:54:48.5992875Z plugins: cov-4.1.0
+2026-09-09T13:54:48.9582525Z collecting ... collected 60 items
+2026-09-09T13:54:48.9582930Z 
+2026-09-09T13:54:48.9603263Z tests/test_api.py::test_status_code PASSED                               [  1%]
+2026-09-09T13:54:48.9617306Z tests/test_api.py::test_create_item PASSED                               [  3%]
+2026-09-09T13:54:48.9641778Z tests/test_async.py::test_fetch_data PASSED                              [  5%]
+2026-09-09T13:54:48.9656394Z tests/test_auth.py::test_login PASSED                                    [  6%]
+2026-09-09T13:54:48.9714041Z tests/test_billing_cycle.py::test_hours_between PASSED                   [  8%]
+2026-09-09T13:54:48.9727526Z tests/test_cache.py::test_cache_invalidation PASSED                      [ 10%]
+2026-09-09T13:54:48.9740316Z tests/test_calculator.py::test_add_positivi PASSED                       [ 11%]
+2026-09-09T13:54:48.9752758Z tests/test_calculator.py::test_add_negativi PASSED                       [ 13%]
+2026-09-09T13:54:48.9764804Z tests/test_calculator.py::test_divide_normale PASSED                     [ 15%]
+2026-09-09T13:54:48.9779056Z tests/test_calculator.py::test_divide_per_zero PASSED                    [ 16%]
+2026-09-09T13:54:48.9791570Z tests/test_calculator.py::test_factorial_minore_zero PASSED              [ 18%]
+2026-09-09T13:54:48.9803770Z tests/test_calculator.py::test_factorial_base PASSED                     [ 20%]
+2026-09-09T13:54:48.9817042Z tests/test_calculator.py::test_factorial_normale PASSED                  [ 21%]
+2026-09-09T13:54:48.9831586Z tests/test_concurrent.py::test_thread_safety PASSED                      [ 23%]
+2026-09-09T13:54:48.9846052Z tests/test_config.py::test_load_config PASSED                            [ 25%]
+2026-09-09T13:54:48.9859574Z tests/test_dates.py::test_parse_date PASSED                              [ 26%]
+2026-09-09T13:54:48.9872342Z tests/test_db.py::test_save_record PASSED                                [ 28%]
+2026-09-09T13:54:48.9885129Z tests/test_dedup.py::test_deduplicate_preserves_first PASSED             [ 30%]
+2026-09-09T13:54:48.9924880Z tests/test_export.py::test_write_csv PASSED                              [ 31%]
+2026-09-09T13:54:48.9938686Z tests/test_image_processing.py::test_resize_iterations PASSED            [ 33%]
+2026-09-09T13:54:48.9955385Z tests/test_import.py::test_parse_sample PASSED                           [ 35%]
+2026-09-09T13:54:48.9973390Z tests/test_integration.py::test_process_and_archive PASSED               [ 36%]
+2026-09-09T13:54:48.9990411Z tests/test_integration.py::test_full_pipeline PASSED                     [ 38%]
+2026-09-09T13:54:49.0003971Z tests/test_legacy.py::test_old_behavior PASSED                           [ 40%]
+2026-09-09T13:54:49.0021682Z tests/test_list.py::test_list_length PASSED                              [ 41%]
+2026-09-09T13:54:49.0036011Z tests/test_loader.py::test_load_csv PASSED                               [ 43%]
+2026-09-09T13:54:49.0049783Z tests/test_logger.py::test_second_call_has_only_its_own_entries PASSED   [ 45%]
+2026-09-09T13:54:49.0062294Z tests/test_math.py::test_power PASSED                                    [ 46%]
+2026-09-09T13:54:49.0076396Z tests/test_math.py::test_sum_floats PASSED                               [ 48%]
+2026-09-09T13:54:49.0091998Z tests/test_math.py::test_square[2-4] PASSED                              [ 50%]
+2026-09-09T13:54:49.0117687Z tests/test_math.py::test_square[3-9] PASSED                              [ 51%]
+2026-09-09T13:54:49.0121790Z tests/test_math.py::test_square[4-16] PASSED                             [ 53%]
+2026-09-09T13:54:49.0137319Z tests/test_metrics.py::test_increment_counter PASSED                     [ 55%]
+2026-09-09T13:54:49.0163114Z tests/test_mock.py::test_email_send PASSED                               [ 56%]
+2026-09-09T13:54:49.0176602Z tests/test_models.py::test_user_creation PASSED                          [ 58%]
+2026-09-09T13:54:49.0204628Z tests/test_notify.py::test_send_alert PASSED                             [ 60%]
+2026-09-09T13:54:49.0218817Z tests/test_orders.py::test_create_order PASSED                           [ 61%]
+2026-09-09T13:54:49.0232982Z tests/test_orders.py::test_order_status PASSED                           [ 63%]
+2026-09-09T13:54:49.0246603Z tests/test_parser.py::test_invalid_input PASSED                          [ 65%]
+2026-09-09T13:54:49.0260212Z tests/test_payment.py::test_process_payment PASSED                       [ 66%]
+2026-09-09T13:54:49.0273568Z tests/test_queue.py::test_consumer_processes_message PASSED              [ 68%]
+2026-09-09T13:54:49.0286497Z tests/test_recommender.py::test_ranking_order PASSED                     [ 70%]
+2026-09-09T13:54:49.0300486Z tests/test_recommender.py::test_edge_case_empty_input PASSED             [ 71%]
+2026-09-09T13:54:49.0314621Z tests/test_registry.py::test_registered_plugins PASSED                   [ 73%]
+2026-09-09T13:54:49.0328503Z tests/test_report.py::test_render_summary PASSED                         [ 75%]
+2026-09-09T13:54:49.0343496Z tests/test_reports.py::test_first_export PASSED                          [ 76%]
+2026-09-09T13:54:49.0359076Z tests/test_reports.py::test_final_export PASSED                          [ 78%]
+2026-09-09T13:54:49.0373916Z tests/test_sampler.py::test_sample_distribution PASSED                   [ 80%]
+2026-09-09T13:54:49.0387643Z tests/test_scheduler.py::test_format_local_time PASSED                   [ 81%]
+2026-09-09T13:54:49.0401132Z tests/test_serializer.py::test_json_serialize PASSED                     [ 83%]
+2026-09-09T13:54:49.0414521Z tests/test_service.py::test_get_user PASSED                              [ 85%]
+2026-09-09T13:54:49.0428710Z tests/test_settings.py::test_override_config PASSED                      [ 86%]
+2026-09-09T13:54:49.0442028Z tests/test_settings.py::test_default_config PASSED                       [ 88%]
+2026-09-09T13:54:49.0459455Z tests/test_stats.py::test_variance_calculation PASSED                    [ 90%]
+2026-09-09T13:54:49.0473914Z tests/test_upload.py::test_multipart_upload PASSED                       [ 91%]
+2026-09-09T13:54:49.0487267Z tests/test_utils.py::test_string_upper PASSED                            [ 93%]
+2026-09-09T13:54:49.0501413Z tests/test_validation.py::test_error_message PASSED                      [ 95%]
+2026-09-09T13:54:49.0516407Z tests/test_validator.py::test_email_validation PASSED                    [ 96%]
+2026-09-09T13:54:49.0530321Z tests/test_weather.py::test_get_forecast PASSED                          [ 98%]
+2026-09-09T13:54:49.1154838Z tests/test_worker.py::test_background_task PASSED                        [100%]
+2026-09-09T13:54:49.1155508Z 
+2026-09-09T13:54:49.1155918Z ---------- coverage: platform linux, python 3.11.16-final-0 ----------
+2026-09-09T13:54:49.1157371Z Name                    Stmts   Miss  Cover   Missing
+2026-09-09T13:54:49.1158003Z -----------------------------------------------------
+2026-09-09T13:54:49.1158556Z src/__init__.py             0      0   100%
+2026-09-09T13:54:49.1159026Z src/api.py                  2      0   100%
+2026-09-09T13:54:49.1159515Z src/auth.py                 9      1    89%   14
+2026-09-09T13:54:49.1160018Z src/billing_cycle.py        7      7     0%   1-12
+2026-09-09T13:54:49.1160510Z src/cache.py               15      1    93%   14
+2026-09-09T13:54:49.1160974Z src/calculator.py          14      0   100%
+2026-09-09T13:54:49.1161420Z src/config.py               2      0   100%
+2026-09-09T13:54:49.1161853Z src/counter.py             10      0   100%
+2026-09-09T13:54:49.1162271Z src/db.py                   6      0   100%
+2026-09-09T13:54:49.1162685Z src/dedup.py                3      0   100%
+2026-09-09T13:54:49.1163145Z src/exporter.py             7      0   100%
+2026-09-09T13:54:49.1163829Z src/fetcher.py              4      0   100%
+2026-09-09T13:54:49.1164288Z src/image_cache.py         10      0   100%
+2026-09-09T13:54:49.1164777Z src/importer.py             5      5     0%   1-8
+2026-09-09T13:54:49.1165265Z src/integration_db.py       6      0   100%
+2026-09-09T13:54:49.1165710Z src/legacy.py               2      0   100%
+2026-09-09T13:54:49.1166175Z src/loader.py               4      4     0%   1-7
+2026-09-09T13:54:49.1166642Z src/logger.py               4      0   100%
+2026-09-09T13:54:49.1167358Z src/mailer.py               2      0   100%
+2026-09-09T13:54:49.1167814Z src/metrics.py              8      0   100%
+2026-09-09T13:54:49.1168253Z src/models.py               3      0   100%
+2026-09-09T13:54:49.1168698Z src/orders.py               4      0   100%
+2026-09-09T13:54:49.1169146Z src/parser.py               4      1    75%   5
+2026-09-09T13:54:49.1169583Z src/pipeline.py             3      0   100%
+2026-09-09T13:54:49.1170019Z src/recommender.py          2      0   100%
+2026-09-09T13:54:49.1170450Z src/registry.py             5      0   100%
+2026-09-09T13:54:49.1170895Z src/reports.py             12      1    92%   15
+2026-09-09T13:54:49.1171346Z src/sampler.py              3      0   100%
+2026-09-09T13:54:49.1171767Z src/scheduler.py            3      0   100%
+2026-09-09T13:54:49.1172193Z src/serializer.py           2      0   100%
+2026-09-09T13:54:49.1172615Z src/services.py             5      0   100%
+2026-09-09T13:54:49.1173051Z src/settings.py             1      0   100%
+2026-09-09T13:54:49.1173483Z src/stats.py                3      0   100%
+2026-09-09T13:54:49.1173885Z src/summary.py              2      0   100%
+2026-09-09T13:54:49.1174308Z src/upload.py               6      0   100%
+2026-09-09T13:54:49.1174747Z src/utils.py                2      0   100%
+2026-09-09T13:54:49.1175197Z src/validation.py           6      1    83%   9
+2026-09-09T13:54:49.1175688Z src/validator.py            9      2    78%   8, 12
+2026-09-09T13:54:49.1176181Z src/weather.py              5      1    80%   2
+2026-09-09T13:54:49.1176632Z src/worker.py               5      0   100%
+2026-09-09T13:54:49.1177286Z -----------------------------------------------------
+2026-09-09T13:54:49.1177747Z TOTAL                     205     24    88%
+2026-09-09T13:54:49.1178032Z 
+2026-09-09T13:54:49.1178039Z 
+2026-09-09T13:54:49.1178259Z ============================== 60 passed in 0.52s ==============================
+2026-09-09T13:54:49.1599180Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T13:54:49.1600488Z Post job cleanup.
+2026-09-09T13:54:49.2833652Z (node:2337) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T13:54:49.2835019Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T13:54:49.3007570Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T13:54:49.3008824Z Post job cleanup.
+2026-09-09T13:54:49.3902784Z [command]/usr/bin/git version
+2026-09-09T13:54:49.3949088Z git version 2.55.0
+2026-09-09T13:54:49.3993937Z Temporarily overriding HOME='/home/runner/work/_temp/7a83fdc7-852e-41aa-ab3e-8d1901be67e7' before making global git config changes
+2026-09-09T13:54:49.3994998Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T13:54:49.4000506Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T13:54:49.4043134Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T13:54:49.4081654Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T13:54:49.4346091Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T13:54:49.4383555Z http.https://github.com/.extraheader
+2026-09-09T13:54:49.4398238Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-09T13:54:49.4434276Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T13:54:49.4792472Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T13:54:49.4863800Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T13:54:49.5296083Z Cleaning up orphan processes
+2026-09-09T13:54:49.5601167Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

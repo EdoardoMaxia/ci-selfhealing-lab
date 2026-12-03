@@ -1,0 +1,71 @@
+window 2026-09-07T22:00:00Z..2026-09-10T21:59:59Z: 7566 runs
+selected 7566 runs (7566 with metadata from the listing, 0 to look up one by one)
+already done: 0; to download: 7566
+50/7566 runs  {'ok': 50, 'expired': 0, 'not_found': 0, 'error': 0}  ~3007 runs/h  API requests 144
+100/7566 runs  {'ok': 100, 'expired': 0, 'not_found': 0, 'error': 0}  ~2969 runs/h  API requests 194
+150/7566 runs  {'ok': 150, 'expired': 0, 'not_found': 0, 'error': 0}  ~2938 runs/h  API requests 244
+200/7566 runs  {'ok': 200, 'expired': 0, 'not_found': 0, 'error': 0}  ~2946 runs/h  API requests 294
+250/7566 runs  {'ok': 250, 'expired': 0, 'not_found': 0, 'error': 0}  ~2863 runs/h  API requests 344
+300/7566 runs  {'ok': 300, 'expired': 0, 'not_found': 0, 'error': 0}  ~2875 runs/h  API requests 394
+350/7566 runs  {'ok': 350, 'expired': 0, 'not_found': 0, 'error': 0}  ~2878 runs/h  API requests 444
+400/7566 runs  {'ok': 400, 'expired': 0, 'not_found': 0, 'error': 0}  ~2886 runs/h  API requests 494
+450/7566 runs  {'ok': 448, 'expired': 0, 'not_found': 2, 'error': 0}  ~2901 runs/h  API requests 544
+500/7566 runs  {'ok': 492, 'expired': 0, 'not_found': 8, 'error': 0}  ~2926 runs/h  API requests 594
+550/7566 runs  {'ok': 542, 'expired': 0, 'not_found': 8, 'error': 0}  ~2931 runs/h  API requests 644
+600/7566 runs  {'ok': 592, 'expired': 0, 'not_found': 8, 'error': 0}  ~2885 runs/h  API requests 694
+650/7566 runs  {'ok': 642, 'expired': 0, 'not_found': 8, 'error': 0}  ~2883 runs/h  API requests 744
+700/7566 runs  {'ok': 692, 'expired': 0, 'not_found': 8, 'error': 0}  ~2887 runs/h  API requests 794
+750/7566 runs  {'ok': 742, 'expired': 0, 'not_found': 8, 'error': 0}  ~2829 runs/h  API requests 844
+800/7566 runs  {'ok': 792, 'expired': 0, 'not_found': 8, 'error': 0}  ~2816 runs/h  API requests 894
+850/7566 runs  {'ok': 842, 'expired': 0, 'not_found': 8, 'error': 0}  ~2762 runs/h  API requests 944
+900/7566 runs  {'ok': 892, 'expired': 0, 'not_found': 8, 'error': 0}  ~2734 runs/h  API requests 994
+950/7566 runs  {'ok': 940, 'expired': 0, 'not_found': 10, 'error': 0}  ~2718 runs/h  API requests 1044
+1000/7566 runs  {'ok': 988, 'expired': 0, 'not_found': 12, 'error': 0}  ~2729 runs/h  API requests 1094
+1050/7566 runs  {'ok': 1032, 'expired': 0, 'not_found': 18, 'error': 0}  ~2745 runs/h  API requests 1144
+1100/7566 runs  {'ok': 1082, 'expired': 0, 'not_found': 18, 'error': 0}  ~2703 runs/h  API requests 1194
+Traceback (most recent call last):
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/models.py", line 937, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1260, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1430, in read_chunked
+    self._update_chunk_length()
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1354, in _update_chunk_length
+    raise ProtocolError("Response ended prematurely") from None
+urllib3.exceptions.ProtocolError: Response ended prematurely
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 306, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 271, in main
+    r = gh.run_logs(run_id, attempt)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 187, in run_logs
+    return self.get(f"{API}/repos/{self.repo}/actions/runs/{run_id}/attempts/{attempt}/logs")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 141, in get
+    r = self.s.get(url, timeout=120, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 805, in send
+    history = [resp for resp in gen]
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 292, in resolve_redirects
+    resp = self.send(
+           ^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 827, in send
+    r.content
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/models.py", line 1042, in content
+    self._content = b"".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b""
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/models.py", line 939, in generate
+    raise ChunkedEncodingError(e)
+requests.exceptions.ChunkedEncodingError: Response ended prematurely

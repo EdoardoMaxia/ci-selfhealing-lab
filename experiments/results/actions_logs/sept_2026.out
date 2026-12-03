@@ -1,0 +1,224 @@
+window 2026-09-07T22:00:00Z..2026-09-10T21:59:59Z: 7566 runs
+selected 7566 runs (7566 with metadata from the listing, 0 to look up one by one)
+already done: 0; to download: 7566
+50/7566 runs  {'ok': 50, 'expired': 0, 'not_found': 0, 'error': 0}  ~3007 runs/h  API requests 144
+100/7566 runs  {'ok': 100, 'expired': 0, 'not_found': 0, 'error': 0}  ~2969 runs/h  API requests 194
+150/7566 runs  {'ok': 150, 'expired': 0, 'not_found': 0, 'error': 0}  ~2938 runs/h  API requests 244
+200/7566 runs  {'ok': 200, 'expired': 0, 'not_found': 0, 'error': 0}  ~2946 runs/h  API requests 294
+250/7566 runs  {'ok': 250, 'expired': 0, 'not_found': 0, 'error': 0}  ~2863 runs/h  API requests 344
+300/7566 runs  {'ok': 300, 'expired': 0, 'not_found': 0, 'error': 0}  ~2875 runs/h  API requests 394
+350/7566 runs  {'ok': 350, 'expired': 0, 'not_found': 0, 'error': 0}  ~2878 runs/h  API requests 444
+400/7566 runs  {'ok': 400, 'expired': 0, 'not_found': 0, 'error': 0}  ~2886 runs/h  API requests 494
+450/7566 runs  {'ok': 448, 'expired': 0, 'not_found': 2, 'error': 0}  ~2901 runs/h  API requests 544
+500/7566 runs  {'ok': 492, 'expired': 0, 'not_found': 8, 'error': 0}  ~2926 runs/h  API requests 594
+550/7566 runs  {'ok': 542, 'expired': 0, 'not_found': 8, 'error': 0}  ~2931 runs/h  API requests 644
+600/7566 runs  {'ok': 592, 'expired': 0, 'not_found': 8, 'error': 0}  ~2885 runs/h  API requests 694
+650/7566 runs  {'ok': 642, 'expired': 0, 'not_found': 8, 'error': 0}  ~2883 runs/h  API requests 744
+700/7566 runs  {'ok': 692, 'expired': 0, 'not_found': 8, 'error': 0}  ~2887 runs/h  API requests 794
+750/7566 runs  {'ok': 742, 'expired': 0, 'not_found': 8, 'error': 0}  ~2829 runs/h  API requests 844
+800/7566 runs  {'ok': 792, 'expired': 0, 'not_found': 8, 'error': 0}  ~2816 runs/h  API requests 894
+850/7566 runs  {'ok': 842, 'expired': 0, 'not_found': 8, 'error': 0}  ~2762 runs/h  API requests 944
+900/7566 runs  {'ok': 892, 'expired': 0, 'not_found': 8, 'error': 0}  ~2734 runs/h  API requests 994
+950/7566 runs  {'ok': 940, 'expired': 0, 'not_found': 10, 'error': 0}  ~2718 runs/h  API requests 1044
+1000/7566 runs  {'ok': 988, 'expired': 0, 'not_found': 12, 'error': 0}  ~2729 runs/h  API requests 1094
+1050/7566 runs  {'ok': 1032, 'expired': 0, 'not_found': 18, 'error': 0}  ~2745 runs/h  API requests 1144
+1100/7566 runs  {'ok': 1082, 'expired': 0, 'not_found': 18, 'error': 0}  ~2703 runs/h  API requests 1194
+Traceback (most recent call last):
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/models.py", line 937, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1260, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1430, in read_chunked
+    self._update_chunk_length()
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1354, in _update_chunk_length
+    raise ProtocolError("Response ended prematurely") from None
+urllib3.exceptions.ProtocolError: Response ended prematurely
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 306, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 271, in main
+    r = gh.run_logs(run_id, attempt)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 187, in run_logs
+    return self.get(f"{API}/repos/{self.repo}/actions/runs/{run_id}/attempts/{attempt}/logs")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 141, in get
+    r = self.s.get(url, timeout=120, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 805, in send
+    history = [resp for resp in gen]
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 292, in resolve_redirects
+    resp = self.send(
+           ^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 827, in send
+    r.content
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/models.py", line 1042, in content
+    self._content = b"".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b""
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/models.py", line 939, in generate
+    raise ChunkedEncodingError(e)
+requests.exceptions.ChunkedEncodingError: Response ended prematurely
+window 2026-09-07T22:00:00Z..2026-09-10T21:59:59Z: 7566 runs
+selected 7566 runs (7566 with metadata from the listing, 0 to look up one by one)
+already done: 1139; to download: 6427
+50/6427 runs  {'ok': 50, 'expired': 0, 'not_found': 0, 'error': 0}  ~3142 runs/h  API requests 144
+100/6427 runs  {'ok': 100, 'expired': 0, 'not_found': 0, 'error': 0}  ~3210 runs/h  API requests 194
+150/6427 runs  {'ok': 150, 'expired': 0, 'not_found': 0, 'error': 0}  ~3211 runs/h  API requests 244
+200/6427 runs  {'ok': 200, 'expired': 0, 'not_found': 0, 'error': 0}  ~2871 runs/h  API requests 294
+250/6427 runs  {'ok': 250, 'expired': 0, 'not_found': 0, 'error': 0}  ~2788 runs/h  API requests 344
+300/6427 runs  {'ok': 300, 'expired': 0, 'not_found': 0, 'error': 0}  ~2796 runs/h  API requests 394
+350/6427 runs  {'ok': 350, 'expired': 0, 'not_found': 0, 'error': 0}  ~2805 runs/h  API requests 444
+400/6427 runs  {'ok': 394, 'expired': 0, 'not_found': 6, 'error': 0}  ~2885 runs/h  API requests 494
+450/6427 runs  {'ok': 443, 'expired': 0, 'not_found': 7, 'error': 0}  ~2844 runs/h  API requests 544
+500/6427 runs  {'ok': 493, 'expired': 0, 'not_found': 7, 'error': 0}  ~2878 runs/h  API requests 594
+550/6427 runs  {'ok': 543, 'expired': 0, 'not_found': 7, 'error': 0}  ~2902 runs/h  API requests 644
+600/6427 runs  {'ok': 593, 'expired': 0, 'not_found': 7, 'error': 0}  ~2929 runs/h  API requests 694
+650/6427 runs  {'ok': 643, 'expired': 0, 'not_found': 7, 'error': 0}  ~2949 runs/h  API requests 744
+700/6427 runs  {'ok': 693, 'expired': 0, 'not_found': 7, 'error': 0}  ~2945 runs/h  API requests 794
+750/6427 runs  {'ok': 743, 'expired': 0, 'not_found': 7, 'error': 0}  ~2965 runs/h  API requests 844
+800/6427 runs  {'ok': 793, 'expired': 0, 'not_found': 7, 'error': 0}  ~2982 runs/h  API requests 894
+850/6427 runs  {'ok': 832, 'expired': 0, 'not_found': 18, 'error': 0}  ~3020 runs/h  API requests 944
+900/6427 runs  {'ok': 866, 'expired': 0, 'not_found': 34, 'error': 0}  ~3052 runs/h  API requests 994
+950/6427 runs  {'ok': 898, 'expired': 0, 'not_found': 52, 'error': 0}  ~3098 runs/h  API requests 1044
+1000/6427 runs  {'ok': 942, 'expired': 0, 'not_found': 58, 'error': 0}  ~3117 runs/h  API requests 1094
+1050/6427 runs  {'ok': 984, 'expired': 0, 'not_found': 66, 'error': 0}  ~3096 runs/h  API requests 1144
+1100/6427 runs  {'ok': 1031, 'expired': 0, 'not_found': 69, 'error': 0}  ~3086 runs/h  API requests 1194
+1150/6427 runs  {'ok': 1081, 'expired': 0, 'not_found': 69, 'error': 0}  ~3057 runs/h  API requests 1244
+1200/6427 runs  {'ok': 1131, 'expired': 0, 'not_found': 69, 'error': 0}  ~3062 runs/h  API requests 1294
+1250/6427 runs  {'ok': 1181, 'expired': 0, 'not_found': 69, 'error': 0}  ~3052 runs/h  API requests 1344
+1300/6427 runs  {'ok': 1231, 'expired': 0, 'not_found': 69, 'error': 0}  ~3056 runs/h  API requests 1394
+1350/6427 runs  {'ok': 1281, 'expired': 0, 'not_found': 69, 'error': 0}  ~3060 runs/h  API requests 1444
+1400/6427 runs  {'ok': 1331, 'expired': 0, 'not_found': 69, 'error': 0}  ~3062 runs/h  API requests 1494
+1450/6427 runs  {'ok': 1381, 'expired': 0, 'not_found': 69, 'error': 0}  ~3063 runs/h  API requests 1544
+1500/6427 runs  {'ok': 1431, 'expired': 0, 'not_found': 69, 'error': 0}  ~3064 runs/h  API requests 1594
+1550/6427 runs  {'ok': 1481, 'expired': 0, 'not_found': 69, 'error': 0}  ~3058 runs/h  API requests 1644
+1600/6427 runs  {'ok': 1531, 'expired': 0, 'not_found': 69, 'error': 0}  ~3052 runs/h  API requests 1694
+1650/6427 runs  {'ok': 1575, 'expired': 0, 'not_found': 75, 'error': 0}  ~3061 runs/h  API requests 1744
+1700/6427 runs  {'ok': 1623, 'expired': 0, 'not_found': 77, 'error': 0}  ~3066 runs/h  API requests 1794
+1750/6427 runs  {'ok': 1672, 'expired': 0, 'not_found': 78, 'error': 0}  ~3073 runs/h  API requests 1844
+1800/6427 runs  {'ok': 1722, 'expired': 0, 'not_found': 78, 'error': 0}  ~3065 runs/h  API requests 1894
+1850/6427 runs  {'ok': 1772, 'expired': 0, 'not_found': 78, 'error': 0}  ~3053 runs/h  API requests 1944
+1900/6427 runs  {'ok': 1822, 'expired': 0, 'not_found': 78, 'error': 0}  ~3053 runs/h  API requests 1994
+1950/6427 runs  {'ok': 1872, 'expired': 0, 'not_found': 78, 'error': 0}  ~3052 runs/h  API requests 2044
+2000/6427 runs  {'ok': 1922, 'expired': 0, 'not_found': 78, 'error': 0}  ~3050 runs/h  API requests 2094
+2050/6427 runs  {'ok': 1972, 'expired': 0, 'not_found': 78, 'error': 0}  ~3052 runs/h  API requests 2144
+2100/6427 runs  {'ok': 2022, 'expired': 0, 'not_found': 78, 'error': 0}  ~3052 runs/h  API requests 2194
+2150/6427 runs  {'ok': 2072, 'expired': 0, 'not_found': 78, 'error': 0}  ~3049 runs/h  API requests 2244
+2200/6427 runs  {'ok': 2122, 'expired': 0, 'not_found': 78, 'error': 0}  ~3050 runs/h  API requests 2294
+2250/6427 runs  {'ok': 2170, 'expired': 0, 'not_found': 80, 'error': 0}  ~3053 runs/h  API requests 2344
+2300/6427 runs  {'ok': 2214, 'expired': 0, 'not_found': 86, 'error': 0}  ~3059 runs/h  API requests 2394
+2350/6427 runs  {'ok': 2253, 'expired': 0, 'not_found': 97, 'error': 0}  ~3069 runs/h  API requests 2444
+2400/6427 runs  {'ok': 2299, 'expired': 0, 'not_found': 101, 'error': 0}  ~3074 runs/h  API requests 2494
+2450/6427 runs  {'ok': 2349, 'expired': 0, 'not_found': 101, 'error': 0}  ~3074 runs/h  API requests 2544
+2500/6427 runs  {'ok': 2399, 'expired': 0, 'not_found': 101, 'error': 0}  ~3076 runs/h  API requests 2594
+2550/6427 runs  {'ok': 2449, 'expired': 0, 'not_found': 101, 'error': 0}  ~3079 runs/h  API requests 2644
+2600/6427 runs  {'ok': 2499, 'expired': 0, 'not_found': 101, 'error': 0}  ~3080 runs/h  API requests 2694
+2650/6427 runs  {'ok': 2549, 'expired': 0, 'not_found': 101, 'error': 0}  ~3083 runs/h  API requests 2744
+2700/6427 runs  {'ok': 2599, 'expired': 0, 'not_found': 101, 'error': 0}  ~3084 runs/h  API requests 2794
+2750/6427 runs  {'ok': 2649, 'expired': 0, 'not_found': 101, 'error': 0}  ~3086 runs/h  API requests 2844
+2800/6427 runs  {'ok': 2699, 'expired': 0, 'not_found': 101, 'error': 0}  ~3088 runs/h  API requests 2894
+2850/6427 runs  {'ok': 2745, 'expired': 0, 'not_found': 105, 'error': 0}  ~3092 runs/h  API requests 2944
+2900/6427 runs  {'ok': 2792, 'expired': 0, 'not_found': 108, 'error': 0}  ~3090 runs/h  API requests 2994
+2950/6427 runs  {'ok': 2842, 'expired': 0, 'not_found': 108, 'error': 0}  ~3093 runs/h  API requests 3044
+3000/6427 runs  {'ok': 2892, 'expired': 0, 'not_found': 108, 'error': 0}  ~3096 runs/h  API requests 3094
+3050/6427 runs  {'ok': 2942, 'expired': 0, 'not_found': 108, 'error': 0}  ~3098 runs/h  API requests 3144
+3100/6427 runs  {'ok': 2992, 'expired': 0, 'not_found': 108, 'error': 0}  ~3100 runs/h  API requests 3194
+3150/6427 runs  {'ok': 3042, 'expired': 0, 'not_found': 108, 'error': 0}  ~3102 runs/h  API requests 3244
+3200/6427 runs  {'ok': 3092, 'expired': 0, 'not_found': 108, 'error': 0}  ~3104 runs/h  API requests 3294
+3250/6427 runs  {'ok': 3142, 'expired': 0, 'not_found': 108, 'error': 0}  ~3105 runs/h  API requests 3344
+3300/6427 runs  {'ok': 3192, 'expired': 0, 'not_found': 108, 'error': 0}  ~3108 runs/h  API requests 3394
+3350/6427 runs  {'ok': 3239, 'expired': 0, 'not_found': 111, 'error': 0}  ~3111 runs/h  API requests 3444
+3400/6427 runs  {'ok': 3285, 'expired': 0, 'not_found': 115, 'error': 0}  ~3116 runs/h  API requests 3494
+3450/6427 runs  {'ok': 3335, 'expired': 0, 'not_found': 115, 'error': 0}  ~3116 runs/h  API requests 3544
+3500/6427 runs  {'ok': 3385, 'expired': 0, 'not_found': 115, 'error': 0}  ~3116 runs/h  API requests 3594
+3550/6427 runs  {'ok': 3435, 'expired': 0, 'not_found': 115, 'error': 0}  ~3117 runs/h  API requests 3644
+3600/6427 runs  {'ok': 3485, 'expired': 0, 'not_found': 115, 'error': 0}  ~3118 runs/h  API requests 3694
+3650/6427 runs  {'ok': 3535, 'expired': 0, 'not_found': 115, 'error': 0}  ~3119 runs/h  API requests 3744
+3700/6427 runs  {'ok': 3585, 'expired': 0, 'not_found': 115, 'error': 0}  ~3119 runs/h  API requests 3794
+3750/6427 runs  {'ok': 3635, 'expired': 0, 'not_found': 115, 'error': 0}  ~3120 runs/h  API requests 3844
+3800/6427 runs  {'ok': 3684, 'expired': 0, 'not_found': 116, 'error': 0}  ~3121 runs/h  API requests 3894
+3850/6427 runs  {'ok': 3733, 'expired': 0, 'not_found': 117, 'error': 0}  ~3118 runs/h  API requests 3944
+3900/6427 runs  {'ok': 3774, 'expired': 0, 'not_found': 126, 'error': 0}  ~3124 runs/h  API requests 3994
+3950/6427 runs  {'ok': 3818, 'expired': 0, 'not_found': 132, 'error': 0}  ~3127 runs/h  API requests 4044
+4000/6427 runs  {'ok': 3868, 'expired': 0, 'not_found': 132, 'error': 0}  ~3114 runs/h  API requests 4094
+4050/6427 runs  {'ok': 3918, 'expired': 0, 'not_found': 132, 'error': 0}  ~3116 runs/h  API requests 4144
+4100/6427 runs  {'ok': 3968, 'expired': 0, 'not_found': 132, 'error': 0}  ~3115 runs/h  API requests 4194
+4150/6427 runs  {'ok': 4018, 'expired': 0, 'not_found': 132, 'error': 0}  ~3117 runs/h  API requests 4244
+4200/6427 runs  {'ok': 4068, 'expired': 0, 'not_found': 132, 'error': 0}  ~3118 runs/h  API requests 4294
+4250/6427 runs  {'ok': 4118, 'expired': 0, 'not_found': 132, 'error': 0}  ~3118 runs/h  API requests 4344
+4300/6427 runs  {'ok': 4168, 'expired': 0, 'not_found': 132, 'error': 0}  ~3119 runs/h  API requests 4394
+4350/6427 runs  {'ok': 4218, 'expired': 0, 'not_found': 132, 'error': 0}  ~3118 runs/h  API requests 4444
+4400/6427 runs  {'ok': 4268, 'expired': 0, 'not_found': 132, 'error': 0}  ~3117 runs/h  API requests 4494
+4450/6427 runs  {'ok': 4311, 'expired': 0, 'not_found': 139, 'error': 0}  ~3121 runs/h  API requests 4544
+4500/6427 runs  {'ok': 4361, 'expired': 0, 'not_found': 139, 'error': 0}  ~3120 runs/h  API requests 4594
+4550/6427 runs  {'ok': 4411, 'expired': 0, 'not_found': 139, 'error': 0}  ~3118 runs/h  API requests 4644
+4600/6427 runs  {'ok': 4461, 'expired': 0, 'not_found': 139, 'error': 0}  ~3118 runs/h  API requests 4694
+4650/6427 runs  {'ok': 4511, 'expired': 0, 'not_found': 139, 'error': 0}  ~3118 runs/h  API requests 4744
+4700/6427 runs  {'ok': 4561, 'expired': 0, 'not_found': 139, 'error': 0}  ~3119 runs/h  API requests 4794
+4750/6427 runs  {'ok': 4611, 'expired': 0, 'not_found': 139, 'error': 0}  ~3117 runs/h  API requests 4844
+4800/6427 runs  {'ok': 4661, 'expired': 0, 'not_found': 139, 'error': 0}  ~3114 runs/h  API requests 4894
+4850/6427 runs  {'ok': 4711, 'expired': 0, 'not_found': 139, 'error': 0}  ~3107 runs/h  API requests 4944
+4900/6427 runs  {'ok': 4748, 'expired': 0, 'not_found': 152, 'error': 0}  ~3112 runs/h  API requests 4994
+4950/6427 runs  {'ok': 4782, 'expired': 0, 'not_found': 168, 'error': 0}  ~3111 runs/h  API requests 5044
+5000/6427 runs  {'ok': 4815, 'expired': 0, 'not_found': 184, 'error': 1}  ~3118 runs/h  API requests 5094
+5050/6427 runs  {'ok': 4855, 'expired': 0, 'not_found': 194, 'error': 1}  ~3123 runs/h  API requests 5144
+5100/6427 runs  {'ok': 4896, 'expired': 0, 'not_found': 203, 'error': 1}  ~3123 runs/h  API requests 5194
+5150/6427 runs  {'ok': 4946, 'expired': 0, 'not_found': 203, 'error': 1}  ~3125 runs/h  API requests 5244
+5200/6427 runs  {'ok': 4996, 'expired': 0, 'not_found': 203, 'error': 1}  ~3124 runs/h  API requests 5294
+5250/6427 runs  {'ok': 5046, 'expired': 0, 'not_found': 203, 'error': 1}  ~3121 runs/h  API requests 5344
+5300/6427 runs  {'ok': 5096, 'expired': 0, 'not_found': 203, 'error': 1}  ~3121 runs/h  API requests 5394
+5350/6427 runs  {'ok': 5146, 'expired': 0, 'not_found': 203, 'error': 1}  ~3123 runs/h  API requests 5444
+5400/6427 runs  {'ok': 5196, 'expired': 0, 'not_found': 203, 'error': 1}  ~3124 runs/h  API requests 5494
+5450/6427 runs  {'ok': 5246, 'expired': 0, 'not_found': 203, 'error': 1}  ~3125 runs/h  API requests 5544
+5500/6427 runs  {'ok': 5296, 'expired': 0, 'not_found': 203, 'error': 1}  ~3125 runs/h  API requests 5594
+5550/6427 runs  {'ok': 5346, 'expired': 0, 'not_found': 203, 'error': 1}  ~3126 runs/h  API requests 5644
+5600/6427 runs  {'ok': 5396, 'expired': 0, 'not_found': 203, 'error': 1}  ~3127 runs/h  API requests 5694
+5650/6427 runs  {'ok': 5445, 'expired': 0, 'not_found': 204, 'error': 1}  ~3122 runs/h  API requests 5744
+5700/6427 runs  {'ok': 5491, 'expired': 0, 'not_found': 208, 'error': 1}  ~3119 runs/h  API requests 5794
+5750/6427 runs  {'ok': 5539, 'expired': 0, 'not_found': 210, 'error': 1}  ~3121 runs/h  API requests 5844
+5800/6427 runs  {'ok': 5589, 'expired': 0, 'not_found': 210, 'error': 1}  ~3122 runs/h  API requests 5894
+5850/6427 runs  {'ok': 5639, 'expired': 0, 'not_found': 210, 'error': 1}  ~3123 runs/h  API requests 5944
+5900/6427 runs  {'ok': 5689, 'expired': 0, 'not_found': 210, 'error': 1}  ~3124 runs/h  API requests 5994
+5950/6427 runs  {'ok': 5739, 'expired': 0, 'not_found': 210, 'error': 1}  ~3125 runs/h  API requests 6044
+6000/6427 runs  {'ok': 5789, 'expired': 0, 'not_found': 210, 'error': 1}  ~3120 runs/h  API requests 6094
+6050/6427 runs  {'ok': 5839, 'expired': 0, 'not_found': 210, 'error': 1}  ~3120 runs/h  API requests 6144
+6100/6427 runs  {'ok': 5889, 'expired': 0, 'not_found': 210, 'error': 1}  ~3122 runs/h  API requests 6194
+6150/6427 runs  {'ok': 5939, 'expired': 0, 'not_found': 210, 'error': 1}  ~3122 runs/h  API requests 6244
+6200/6427 runs  {'ok': 5989, 'expired': 0, 'not_found': 210, 'error': 1}  ~3123 runs/h  API requests 6294
+6250/6427 runs  {'ok': 6039, 'expired': 0, 'not_found': 210, 'error': 1}  ~3124 runs/h  API requests 6344
+6300/6427 runs  {'ok': 6085, 'expired': 0, 'not_found': 214, 'error': 1}  ~3125 runs/h  API requests 6394
+6350/6427 runs  {'ok': 6127, 'expired': 0, 'not_found': 222, 'error': 1}  ~3129 runs/h  API requests 6444
+6400/6427 runs  {'ok': 6166, 'expired': 0, 'not_found': 233, 'error': 1}  ~3133 runs/h  API requests 6494
+6427/6427 runs  {'ok': 6189, 'expired': 0, 'not_found': 237, 'error': 1}  ~3135 runs/h  API requests 6521
+done -> /home/aiteam/actions_logs/sept_2026: {'ok': 6189, 'expired': 0, 'not_found': 237, 'error': 1}
+window 2026-09-07T22:00:00Z..2026-09-10T21:59:59Z: 7566 runs
+selected 7566 runs (7566 with metadata from the listing, 0 to look up one by one)
+already done: 7565; to download: 1
+1/1 runs  {'ok': 0, 'expired': 0, 'not_found': 0, 'error': 1}  ~3600 runs/h  API requests 95
+done -> /home/aiteam/actions_logs/sept_2026: {'ok': 0, 'expired': 0, 'not_found': 0, 'error': 1}
+window 2026-09-07T22:00:00Z..2026-09-10T21:59:59Z: 7566 runs
+selected 7566 runs (7566 with metadata from the listing, 0 to look up one by one)
+already done: 7565; to download: 1
+1/1 runs  {'ok': 0, 'expired': 0, 'not_found': 0, 'error': 1}  ~3600 runs/h  API requests 95
+done -> /home/aiteam/actions_logs/sept_2026: {'ok': 0, 'expired': 0, 'not_found': 0, 'error': 1}
+window 2026-09-07T22:00:00Z..2026-09-10T21:59:59Z: 7566 runs
+selected 7566 runs (7566 with metadata from the listing, 0 to look up one by one)
+already done: 7565; to download: 1
+1/1 runs  {'ok': 0, 'expired': 0, 'not_found': 0, 'error': 1}  ~3600 runs/h  API requests 95
+done -> /home/aiteam/actions_logs/sept_2026: {'ok': 0, 'expired': 0, 'not_found': 0, 'error': 1}
+window 2026-09-07T22:00:00Z..2026-09-10T21:59:59Z: 7566 runs
+selected 7566 runs (7566 with metadata from the listing, 0 to look up one by one)
+already done: 7565; to download: 1
+1/1 runs  {'ok': 0, 'expired': 0, 'not_found': 0, 'error': 1}  ~615 runs/h  API requests 95
+done -> /home/aiteam/actions_logs/sept_2026: {'ok': 0, 'expired': 0, 'not_found': 0, 'error': 1}

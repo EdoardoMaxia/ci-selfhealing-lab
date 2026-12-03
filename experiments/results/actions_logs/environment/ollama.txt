@@ -1,0 +1,72 @@
+ollama version is 0.33.0
+-rwxr-xr-x 1 root root 35792232 2026-08-26 02:04:54.000000000 +0200 /usr/local/bin/ollama
+NAME                       ID              SIZE      MODIFIED     
+qwen3coder-4k:latest       da2aa8603944    18 GB     2 weeks ago     
+qwen38-4k:latest           35890e787565    17 GB     2 weeks ago     
+llama31-4k:latest          682677d374bc    4.9 GB    2 weeks ago     
+mistral-4k:latest          866b03bee6b4    4.4 GB    2 weeks ago     
+qwen3-coder:30b            06c1097efce0    18 GB     2 weeks ago     
+llama3.1:8b                46e0c10c039e    4.9 GB    2 weeks ago     
+mistral:7b                 6577803aa9a0    4.4 GB    2 weeks ago     
+embeddinggemma:latest      85462619ee72    621 MB    8 weeks ago     
+qwen-obliterated:latest    b97142e76036    29 GB     2 months ago    
+qwen3.8:27b                22130167c4c2    17 GB     3 months ago    
+gemma4:31b                 6316f0629137    19 GB     4 months ago    
+gpt-oss:20b                17052f91a42e    13 GB     5 months ago    
+== qwen38-4k
+FROM /usr/share/ollama/.ollama/models/blobs/sha256-f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d
+FROM /usr/share/ollama/.ollama/models/blobs/sha256-ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e
+PARAMETER repeat_penalty 1
+PARAMETER temperature 1
+PARAMETER top_k 20
+PARAMETER top_p 0.95
+PARAMETER draft_num_predict 4
+PARAMETER min_p 0
+PARAMETER num_ctx 4096
+PARAMETER presence_penalty 0
+== qwen3coder-4k
+FROM /usr/share/ollama/.ollama/models/blobs/sha256-1194192cf2a187eb02722edcc3f77b11d21f537048ce04b67ccf8ba78863006a
+PARAMETER top_p 0.8
+PARAMETER num_ctx 4096
+PARAMETER repeat_penalty 1.05
+PARAMETER stop <|im_start|>
+PARAMETER stop <|im_end|>
+PARAMETER stop <|endoftext|>
+PARAMETER temperature 0.7
+PARAMETER top_k 20
+== llama31-4k
+FROM /usr/share/ollama/.ollama/models/blobs/sha256-667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29
+PARAMETER num_ctx 4096
+PARAMETER stop <|start_header_id|>
+PARAMETER stop <|end_header_id|>
+PARAMETER stop <|eot_id|>
+== mistral-4k
+FROM /usr/share/ollama/.ollama/models/blobs/sha256-f5074b1221da0f5a2910d33b642efa5b9eb58cfdddca1c79e16d7ad28aa2b31f
+PARAMETER num_ctx 4096
+PARAMETER stop [INST]
+PARAMETER stop [/INST]
+== /usr/share/ollama/.ollama/models
+  registry.ollama.ai/library/embeddinggemma/latest
+     manifest 2026-10-07 08:32:15   weights 0800cbac9c20 (blob 2026-10-07 08:32:14)   params 45dc10444b87
+  registry.ollama.ai/library/gemma4/31b
+     manifest 2026-07-27 09:45:34   weights 280af6832eca (blob 2026-07-27 09:45:21)   params 56380ca2ab89
+  registry.ollama.ai/library/gpt-oss/20b
+     manifest 2026-06-08 15:52:47   weights e7b273f96360 (blob 2026-06-08 15:52:35)   params d8ba2f9a17b3
+  registry.ollama.ai/library/llama3.1/8b
+     manifest 2026-11-12 11:23:45   weights 667b0c1932bc (blob 2026-11-12 11:32:05)   params 56bb8bd477a5
+  registry.ollama.ai/library/llama31-4k/latest
+     manifest 2026-11-12 11:32:05   weights 667b0c1932bc (blob 2026-11-12 11:32:05)   params 2ddc2012d468
+  registry.ollama.ai/library/mistral-4k/latest
+     manifest 2026-11-12 11:31:55   weights f5074b1221da (blob 2026-11-12 11:31:55)   params d48c7d5a7661
+  registry.ollama.ai/library/mistral/7b
+     manifest 2026-11-12 11:22:52   weights f5074b1221da (blob 2026-11-12 11:31:55)   params ed11eda7790d
+  registry.ollama.ai/library/qwen-obliterated/latest
+     manifest 2026-09-23 12:09:45   weights afa839b2fa5b (blob 2026-09-23 12:09:43)   params 
+  registry.ollama.ai/library/qwen3-coder/30b
+     manifest 2026-11-12 11:27:01   weights 1194192cf2a1 (blob 2026-11-12 11:32:17)   params 69aa441ea44f
+  registry.ollama.ai/library/qwen3.8/27b
+     manifest 2026-08-26 21:29:27   weights f5f1dd8920d4 (blob 2026-11-12 11:32:11)   params 906ee87bde6c
+  registry.ollama.ai/library/qwen38-4k/latest
+     manifest 2026-11-12 11:32:11   weights f5f1dd8920d4 (blob 2026-11-12 11:32:11)   params d9616e4abfb6
+  registry.ollama.ai/library/qwen3coder-4k/latest
+     manifest 2026-11-12 11:32:17   weights 1194192cf2a1 (blob 2026-11-12 11:32:17)   params 3456612ca800

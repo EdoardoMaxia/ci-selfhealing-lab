@@ -1,0 +1,1646 @@
+2026-09-10T03:52:30.4125842Z Current runner version: '2.337.0'
+2026-09-10T03:52:30.4151277Z ##[group]Runner Image Provisioner
+2026-09-10T03:52:30.4152326Z Hosted Compute Agent
+2026-09-10T03:52:30.4152920Z Version: 20260828.587
+2026-09-10T03:52:30.4153547Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-10T03:52:30.4154386Z Build Date: 2026-08-28T16:44:25Z
+2026-09-10T03:52:30.4155098Z Worker ID: {e08d6d62-bb69-4146-95b6-3038904bf62c}
+2026-09-10T03:52:30.4155888Z Azure Region: westus
+2026-09-10T03:52:30.4156698Z ##[endgroup]
+2026-09-10T03:52:30.4158481Z ##[group]Operating System
+2026-09-10T03:52:30.4159306Z Ubuntu
+2026-09-10T03:52:30.4159825Z 24.04.4
+2026-09-10T03:52:30.4160374Z LTS
+2026-09-10T03:52:30.4160896Z ##[endgroup]
+2026-09-10T03:52:30.4161472Z ##[group]Runner Image
+2026-09-10T03:52:30.4162114Z Image: ubuntu-24.04
+2026-09-10T03:52:30.4162685Z Version: 20260831.293.1
+2026-09-10T03:52:30.4164008Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+2026-09-10T03:52:30.4165562Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+2026-09-10T03:52:30.4167155Z ##[endgroup]
+2026-09-10T03:52:30.4168450Z ##[group]GITHUB_TOKEN Permissions
+2026-09-10T03:52:30.4170783Z Contents: read
+2026-09-10T03:52:30.4171429Z Metadata: read
+2026-09-10T03:52:30.4172044Z Packages: read
+2026-09-10T03:52:30.4172610Z ##[endgroup]
+2026-09-10T03:52:30.4174699Z Secret source: Actions
+2026-09-10T03:52:30.4175727Z Cache mode: write
+2026-09-10T03:52:30.4176735Z Prepare workflow directory
+2026-09-10T03:52:30.4717657Z Prepare all required actions
+2026-09-10T03:52:30.4768010Z Getting action download info
+2026-09-10T03:52:30.8436572Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-09-10T03:52:30.9962320Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-09-10T03:52:31.1665483Z Complete job name: Run Tests
+2026-09-10T03:52:31.2354088Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-10T03:52:31.2363191Z ##[group]Run actions/checkout@v4
+2026-09-10T03:52:31.2363960Z with:
+2026-09-10T03:52:31.2364466Z   repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-10T03:52:31.2368296Z   token: ***
+2026-09-10T03:52:31.2368757Z   ssh-strict: true
+2026-09-10T03:52:31.2369220Z   ssh-user: git
+2026-09-10T03:52:31.2369690Z   persist-credentials: true
+2026-09-10T03:52:31.2370199Z   clean: true
+2026-09-10T03:52:31.2370664Z   sparse-checkout-cone-mode: true
+2026-09-10T03:52:31.2371210Z   fetch-depth: 1
+2026-09-10T03:52:31.2371672Z   fetch-tags: false
+2026-09-10T03:52:31.2372132Z   show-progress: true
+2026-09-10T03:52:31.2372589Z   lfs: false
+2026-09-10T03:52:31.2373058Z   submodules: false
+2026-09-10T03:52:31.2373533Z   set-safe-directory: true
+2026-09-10T03:52:31.2374050Z   allow-unsafe-pr-checkout: false
+2026-09-10T03:52:31.2374837Z env:
+2026-09-10T03:52:31.2375450Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T03:52:31.2376335Z ##[endgroup]
+2026-09-10T03:52:31.3405043Z Syncing repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-10T03:52:31.3408166Z ##[group]Getting Git version info
+2026-09-10T03:52:31.3409491Z Working directory is '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-10T03:52:31.3411534Z [command]/usr/bin/git version
+2026-09-10T03:52:31.3465924Z git version 2.55.0
+2026-09-10T03:52:31.3488284Z ##[endgroup]
+2026-09-10T03:52:31.3508092Z Temporarily overriding HOME='/home/runner/work/_temp/5b983960-4b13-4368-b5f4-d9de087a65c3' before making global git config changes
+2026-09-10T03:52:31.3510605Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-10T03:52:31.3512761Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T03:52:31.3583058Z Deleting the contents of '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-10T03:52:31.3586593Z ##[group]Initializing the repository
+2026-09-10T03:52:31.3590870Z [command]/usr/bin/git init /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T03:52:31.3708836Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-09-10T03:52:31.3710597Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-09-10T03:52:31.3712171Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-09-10T03:52:31.3713353Z hint: call:
+2026-09-10T03:52:31.3713981Z hint:
+2026-09-10T03:52:31.3714770Z hint: 	git config --global init.defaultBranch <name>
+2026-09-10T03:52:31.3715738Z hint:
+2026-09-10T03:52:31.3716956Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-09-10T03:52:31.3718490Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-09-10T03:52:31.3719705Z hint:
+2026-09-10T03:52:31.3720347Z hint: 	git branch -m <name>
+2026-09-10T03:52:31.3721087Z hint:
+2026-09-10T03:52:31.3722070Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-09-10T03:52:31.3729095Z Initialized empty Git repository in /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/.git/
+2026-09-10T03:52:31.3740849Z [command]/usr/bin/git remote add origin https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-10T03:52:31.3796818Z ##[endgroup]
+2026-09-10T03:52:31.3798489Z ##[group]Disabling automatic garbage collection
+2026-09-10T03:52:31.3801395Z [command]/usr/bin/git config --local gc.auto 0
+2026-09-10T03:52:31.3842595Z ##[endgroup]
+2026-09-10T03:52:31.3844305Z ##[group]Setting up auth
+2026-09-10T03:52:31.3850981Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-10T03:52:31.3894858Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-10T03:52:31.4311218Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-10T03:52:31.4352399Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-10T03:52:31.4591743Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-10T03:52:31.4631434Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-10T03:52:31.4887373Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-09-10T03:52:31.4931508Z ##[endgroup]
+2026-09-10T03:52:31.4932996Z ##[group]Fetching the repository
+2026-09-10T03:52:31.4945129Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a4ba70f7e48032de8accd34e78abf718ce1e32af:refs/remotes/origin/fix/ai-dependency-dep_017-t2-055222
+2026-09-10T03:52:32.4129431Z From https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-10T03:52:32.4132641Z  * [new ref]         a4ba70f7e48032de8accd34e78abf718ce1e32af -> origin/fix/ai-dependency-dep_017-t2-055222
+2026-09-10T03:52:32.4136053Z ##[endgroup]
+2026-09-10T03:52:32.4137894Z ##[group]Determining the checkout info
+2026-09-10T03:52:32.4139246Z ##[endgroup]
+2026-09-10T03:52:32.4147585Z [command]/usr/bin/git sparse-checkout disable
+2026-09-10T03:52:32.4194167Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-09-10T03:52:32.4226747Z ##[group]Checking out the ref
+2026-09-10T03:52:32.4269449Z [command]/usr/bin/git checkout --progress --force -B fix/ai-dependency-dep_017-t2-055222 refs/remotes/origin/fix/ai-dependency-dep_017-t2-055222
+2026-09-10T03:52:32.4699132Z Switched to a new branch 'fix/ai-dependency-dep_017-t2-055222'
+2026-09-10T03:52:32.4703346Z branch 'fix/ai-dependency-dep_017-t2-055222' set up to track 'origin/fix/ai-dependency-dep_017-t2-055222'.
+2026-09-10T03:52:32.4712175Z ##[endgroup]
+2026-09-10T03:52:32.4760194Z [command]/usr/bin/git log -1 --format=%H
+2026-09-10T03:52:32.4788498Z a4ba70f7e48032de8accd34e78abf718ce1e32af
+2026-09-10T03:52:32.5169005Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-10T03:52:32.5175620Z ##[group]Run actions/setup-python@v5
+2026-09-10T03:52:32.5177098Z with:
+2026-09-10T03:52:32.5178073Z   python-version: 3.11
+2026-09-10T03:52:32.5179166Z   check-latest: false
+2026-09-10T03:52:32.5189120Z   token: ***
+2026-09-10T03:52:32.5190180Z   update-environment: true
+2026-09-10T03:52:32.5191385Z   allow-prereleases: false
+2026-09-10T03:52:32.5192558Z   freethreaded: false
+2026-09-10T03:52:32.5193588Z env:
+2026-09-10T03:52:32.5194952Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T03:52:32.5196872Z ##[endgroup]
+2026-09-10T03:52:32.6550928Z ##[group]Installed versions
+2026-09-10T03:52:32.6665360Z (node:2224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-10T03:52:32.6670353Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-10T03:52:32.6673348Z Successfully set up CPython (3.11.16)
+2026-09-10T03:52:32.6676874Z ##[endgroup]
+2026-09-10T03:52:32.6849868Z ##[group]Run python -m pip install --upgrade pip
+2026-09-10T03:52:32.6851626Z [36;1mpython -m pip install --upgrade pip[0m
+2026-09-10T03:52:32.6853160Z [36;1mpip install -r requirements.txt[0m
+2026-09-10T03:52:32.6987387Z shell: /usr/bin/bash -e {0}
+2026-09-10T03:52:32.6988602Z env:
+2026-09-10T03:52:32.6989889Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T03:52:32.6991856Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T03:52:32.6993722Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-10T03:52:32.6995599Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T03:52:32.6997468Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T03:52:32.6999176Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T03:52:32.7000898Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T03:52:32.7002392Z ##[endgroup]
+2026-09-10T03:52:35.8182755Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages (26.2.1)
+2026-09-10T03:52:37.2845086Z Collecting numpy==1.20.0 (from -r requirements.txt (line 1))
+2026-09-10T03:52:37.3882805Z   Downloading numpy-1.20.0.zip (8.0 MB)
+2026-09-10T03:52:37.6154833Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 46.0 MB/s  0:00:00
+2026-09-10T03:52:37.8837975Z   Installing build dependencies: started
+2026-09-10T03:52:39.6209441Z   Installing build dependencies: finished with status 'done'
+2026-09-10T03:52:39.6219833Z   Getting requirements to build wheel: started
+2026-09-10T03:52:40.1801707Z   Getting requirements to build wheel: finished with status 'done'
+2026-09-10T03:52:40.1811415Z   Preparing metadata (pyproject.toml): started
+2026-09-10T03:52:58.0452266Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-09-10T03:52:58.0482062Z Building wheels for collected packages: numpy
+2026-09-10T03:52:58.0490521Z   Building wheel for numpy (pyproject.toml): started
+2026-09-10T03:54:18.1599716Z   Building wheel for numpy (pyproject.toml): still running...
+2026-09-10T03:54:21.3295098Z   Building wheel for numpy (pyproject.toml): finished with status 'error'
+2026-09-10T03:54:21.3872877Z   error: subprocess-exited-with-error
+2026-09-10T03:54:21.3874467Z   
+2026-09-10T03:54:21.3875719Z   × Building wheel for numpy (pyproject.toml) did not run successfully.
+2026-09-10T03:54:21.3877393Z   │ exit code: 1
+2026-09-10T03:54:21.3878152Z   ╰─> [1461 lines of output]
+2026-09-10T03:54:21.3879221Z       setup.py:66: RuntimeWarning: NumPy 1.20.0 may not yet support Python 3.11.
+2026-09-10T03:54:21.3880365Z         warnings.warn(
+2026-09-10T03:54:21.3880855Z       Running from numpy source directory.
+2026-09-10T03:54:21.3881556Z       numpy/random/_bounded_integers.pxd.in has not changed
+2026-09-10T03:54:21.3882073Z       numpy/random/_sfc64.pyx has not changed
+2026-09-10T03:54:21.3882506Z       numpy/random/_generator.pyx has not changed
+2026-09-10T03:54:21.3882961Z       numpy/random/_pcg64.pyx has not changed
+2026-09-10T03:54:21.3883363Z       numpy/random/_philox.pyx has not changed
+2026-09-10T03:54:21.3883800Z       numpy/random/bit_generator.pyx has not changed
+2026-09-10T03:54:21.3884253Z       Processing numpy/random/_bounded_integers.pyx
+2026-09-10T03:54:21.3884791Z       numpy/random/_bounded_integers.pyx.in has not changed
+2026-09-10T03:54:21.3885992Z       numpy/random/_common.pyx has not changed
+2026-09-10T03:54:21.3886613Z       numpy/random/_mt19937.pyx has not changed
+2026-09-10T03:54:21.3887230Z       numpy/random/mtrand.pyx has not changed
+2026-09-10T03:54:21.3887750Z       Cythonizing sources
+2026-09-10T03:54:21.3888162Z       blas_opt_info:
+2026-09-10T03:54:21.3888526Z       blas_mkl_info:
+2026-09-10T03:54:21.3888908Z       customize UnixCCompiler
+2026-09-10T03:54:21.3889993Z         libraries mkl_rt not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3890959Z         NOT AVAILABLE
+2026-09-10T03:54:21.3891200Z       
+2026-09-10T03:54:21.3891391Z       blis_info:
+2026-09-10T03:54:21.3891954Z         libraries blis not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3892560Z         NOT AVAILABLE
+2026-09-10T03:54:21.3892773Z       
+2026-09-10T03:54:21.3892967Z       openblas_info:
+2026-09-10T03:54:21.3893543Z         libraries openblas not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3894151Z         NOT AVAILABLE
+2026-09-10T03:54:21.3894353Z       
+2026-09-10T03:54:21.3894553Z       atlas_3_10_blas_threads_info:
+2026-09-10T03:54:21.3894822Z       Setting PTATLAS=ATLAS
+2026-09-10T03:54:21.3895431Z         libraries tatlas not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3896029Z         NOT AVAILABLE
+2026-09-10T03:54:21.3896477Z       
+2026-09-10T03:54:21.3896675Z       atlas_3_10_blas_info:
+2026-09-10T03:54:21.3897256Z         libraries satlas not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3897860Z         NOT AVAILABLE
+2026-09-10T03:54:21.3898060Z       
+2026-09-10T03:54:21.3898252Z       atlas_blas_threads_info:
+2026-09-10T03:54:21.3898511Z       Setting PTATLAS=ATLAS
+2026-09-10T03:54:21.3899512Z         libraries ptf77blas,ptcblas,atlas not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3900518Z         NOT AVAILABLE
+2026-09-10T03:54:21.3900739Z       
+2026-09-10T03:54:21.3900929Z       atlas_blas_info:
+2026-09-10T03:54:21.3901558Z         libraries f77blas,cblas,atlas not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3902206Z         NOT AVAILABLE
+2026-09-10T03:54:21.3902405Z       
+2026-09-10T03:54:21.3902896Z       /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/system_info.py:1989: UserWarning:
+2026-09-10T03:54:21.3903687Z           Optimized (vendor) Blas libraries are not found.
+2026-09-10T03:54:21.3904097Z           Falls back to netlib Blas library which has worse performance.
+2026-09-10T03:54:21.3904535Z           A better performance should be easily gained by switching
+2026-09-10T03:54:21.3904913Z           Blas library.
+2026-09-10T03:54:21.3905150Z         if self._calc_info(blas):
+2026-09-10T03:54:21.3905399Z       blas_info:
+2026-09-10T03:54:21.3905970Z         libraries blas not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3906790Z         NOT AVAILABLE
+2026-09-10T03:54:21.3906998Z       
+2026-09-10T03:54:21.3907472Z       /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/system_info.py:1989: UserWarning:
+2026-09-10T03:54:21.3908114Z           Blas (http://www.netlib.org/blas/) libraries not found.
+2026-09-10T03:54:21.3908613Z           Directories to search for the libraries can be specified in the
+2026-09-10T03:54:21.3909159Z           numpy/distutils/site.cfg file (section [blas]) or by setting
+2026-09-10T03:54:21.3909528Z           the BLAS environment variable.
+2026-09-10T03:54:21.3909810Z         if self._calc_info(blas):
+2026-09-10T03:54:21.3910053Z       blas_src_info:
+2026-09-10T03:54:21.3910264Z         NOT AVAILABLE
+2026-09-10T03:54:21.3910493Z       
+2026-09-10T03:54:21.3911014Z       /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/system_info.py:1989: UserWarning:
+2026-09-10T03:54:21.3911646Z           Blas (http://www.netlib.org/blas/) sources not found.
+2026-09-10T03:54:21.3912268Z           Directories to search for the sources can be specified in the
+2026-09-10T03:54:21.3912771Z           numpy/distutils/site.cfg file (section [blas_src]) or by setting
+2026-09-10T03:54:21.3913171Z           the BLAS_SRC environment variable.
+2026-09-10T03:54:21.3913473Z         if self._calc_info(blas):
+2026-09-10T03:54:21.3913739Z         NOT AVAILABLE
+2026-09-10T03:54:21.3913945Z       
+2026-09-10T03:54:21.3914229Z       non-existing path in 'numpy/distutils': 'site.cfg'
+2026-09-10T03:54:21.3914554Z       lapack_opt_info:
+2026-09-10T03:54:21.3914792Z       lapack_mkl_info:
+2026-09-10T03:54:21.3915420Z         libraries mkl_rt not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3916030Z         NOT AVAILABLE
+2026-09-10T03:54:21.3916382Z       
+2026-09-10T03:54:21.3916595Z       openblas_lapack_info:
+2026-09-10T03:54:21.3917255Z         libraries openblas not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3917875Z         NOT AVAILABLE
+2026-09-10T03:54:21.3918080Z       
+2026-09-10T03:54:21.3918291Z       openblas_clapack_info:
+2026-09-10T03:54:21.3918972Z         libraries openblas,lapack not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3919622Z         NOT AVAILABLE
+2026-09-10T03:54:21.3919820Z       
+2026-09-10T03:54:21.3920012Z       flame_info:
+2026-09-10T03:54:21.3920614Z         libraries flame not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3921217Z         NOT AVAILABLE
+2026-09-10T03:54:21.3921422Z       
+2026-09-10T03:54:21.3921627Z       atlas_3_10_threads_info:
+2026-09-10T03:54:21.3921883Z       Setting PTATLAS=ATLAS
+2026-09-10T03:54:21.3922295Z         libraries lapack_atlas not found in /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T03:54:21.3922883Z         libraries tatlas,tatlas not found in /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T03:54:21.3923369Z         libraries lapack_atlas not found in /usr/local/lib
+2026-09-10T03:54:21.3923761Z         libraries tatlas,tatlas not found in /usr/local/lib
+2026-09-10T03:54:21.3924276Z         libraries lapack_atlas not found in /usr/lib64
+2026-09-10T03:54:21.3924638Z         libraries tatlas,tatlas not found in /usr/lib64
+2026-09-10T03:54:21.3925005Z         libraries lapack_atlas not found in /usr/lib
+2026-09-10T03:54:21.3925353Z         libraries tatlas,tatlas not found in /usr/lib
+2026-09-10T03:54:21.3925756Z         libraries lapack_atlas not found in /usr/lib/x86_64-linux-gnu
+2026-09-10T03:54:21.3926413Z         libraries tatlas,tatlas not found in /usr/lib/x86_64-linux-gnu
+2026-09-10T03:54:21.3926896Z       <class 'numpy.distutils.system_info.atlas_3_10_threads_info'>
+2026-09-10T03:54:21.3927259Z         NOT AVAILABLE
+2026-09-10T03:54:21.3927465Z       
+2026-09-10T03:54:21.3927664Z       atlas_3_10_info:
+2026-09-10T03:54:21.3928053Z         libraries lapack_atlas not found in /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T03:54:21.3928637Z         libraries satlas,satlas not found in /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T03:54:21.3929126Z         libraries lapack_atlas not found in /usr/local/lib
+2026-09-10T03:54:21.3929508Z         libraries satlas,satlas not found in /usr/local/lib
+2026-09-10T03:54:21.3929878Z         libraries lapack_atlas not found in /usr/lib64
+2026-09-10T03:54:21.3930242Z         libraries satlas,satlas not found in /usr/lib64
+2026-09-10T03:54:21.3930597Z         libraries lapack_atlas not found in /usr/lib
+2026-09-10T03:54:21.3930945Z         libraries satlas,satlas not found in /usr/lib
+2026-09-10T03:54:21.3931348Z         libraries lapack_atlas not found in /usr/lib/x86_64-linux-gnu
+2026-09-10T03:54:21.3931803Z         libraries satlas,satlas not found in /usr/lib/x86_64-linux-gnu
+2026-09-10T03:54:21.3932358Z       <class 'numpy.distutils.system_info.atlas_3_10_info'>
+2026-09-10T03:54:21.3932691Z         NOT AVAILABLE
+2026-09-10T03:54:21.3932900Z       
+2026-09-10T03:54:21.3933103Z       atlas_threads_info:
+2026-09-10T03:54:21.3933347Z       Setting PTATLAS=ATLAS
+2026-09-10T03:54:21.3933754Z         libraries lapack_atlas not found in /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T03:54:21.3934387Z         libraries ptf77blas,ptcblas,atlas not found in /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T03:54:21.3934917Z         libraries lapack_atlas not found in /usr/local/lib
+2026-09-10T03:54:21.3935338Z         libraries ptf77blas,ptcblas,atlas not found in /usr/local/lib
+2026-09-10T03:54:21.3935748Z         libraries lapack_atlas not found in /usr/lib64
+2026-09-10T03:54:21.3936292Z         libraries ptf77blas,ptcblas,atlas not found in /usr/lib64
+2026-09-10T03:54:21.3936694Z         libraries lapack_atlas not found in /usr/lib
+2026-09-10T03:54:21.3937088Z         libraries ptf77blas,ptcblas,atlas not found in /usr/lib
+2026-09-10T03:54:21.3937524Z         libraries lapack_atlas not found in /usr/lib/x86_64-linux-gnu
+2026-09-10T03:54:21.3938024Z         libraries ptf77blas,ptcblas,atlas not found in /usr/lib/x86_64-linux-gnu
+2026-09-10T03:54:21.3938509Z       <class 'numpy.distutils.system_info.atlas_threads_info'>
+2026-09-10T03:54:21.3938853Z         NOT AVAILABLE
+2026-09-10T03:54:21.3939060Z       
+2026-09-10T03:54:21.3939251Z       atlas_info:
+2026-09-10T03:54:21.3939627Z         libraries lapack_atlas not found in /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T03:54:21.3940233Z         libraries f77blas,cblas,atlas not found in /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T03:54:21.3940738Z         libraries lapack_atlas not found in /usr/local/lib
+2026-09-10T03:54:21.3941143Z         libraries f77blas,cblas,atlas not found in /usr/local/lib
+2026-09-10T03:54:21.3941539Z         libraries lapack_atlas not found in /usr/lib64
+2026-09-10T03:54:21.3941921Z         libraries f77blas,cblas,atlas not found in /usr/lib64
+2026-09-10T03:54:21.3942294Z         libraries lapack_atlas not found in /usr/lib
+2026-09-10T03:54:21.3942659Z         libraries f77blas,cblas,atlas not found in /usr/lib
+2026-09-10T03:54:21.3943067Z         libraries lapack_atlas not found in /usr/lib/x86_64-linux-gnu
+2026-09-10T03:54:21.3943698Z         libraries f77blas,cblas,atlas not found in /usr/lib/x86_64-linux-gnu
+2026-09-10T03:54:21.3944137Z       <class 'numpy.distutils.system_info.atlas_info'>
+2026-09-10T03:54:21.3944445Z         NOT AVAILABLE
+2026-09-10T03:54:21.3944650Z       
+2026-09-10T03:54:21.3944851Z       lapack_info:
+2026-09-10T03:54:21.3945464Z         libraries lapack not found in ['/opt/hostedtoolcache/Python/3.11.16/x64/lib', '/usr/local/lib', '/usr/lib64', '/usr/lib', '/usr/lib/x86_64-linux-gnu']
+2026-09-10T03:54:21.3946080Z         NOT AVAILABLE
+2026-09-10T03:54:21.3946449Z       
+2026-09-10T03:54:21.3946961Z       /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/system_info.py:1849: UserWarning:
+2026-09-10T03:54:21.3947601Z           Lapack (http://www.netlib.org/lapack/) libraries not found.
+2026-09-10T03:54:21.3948064Z           Directories to search for the libraries can be specified in the
+2026-09-10T03:54:21.3948530Z           numpy/distutils/site.cfg file (section [lapack]) or by setting
+2026-09-10T03:54:21.3948930Z           the LAPACK environment variable.
+2026-09-10T03:54:21.3949278Z         return getattr(self, '_calc_info_{}'.format(name))()
+2026-09-10T03:54:21.3949600Z       lapack_src_info:
+2026-09-10T03:54:21.3949823Z         NOT AVAILABLE
+2026-09-10T03:54:21.3950026Z       
+2026-09-10T03:54:21.3950513Z       /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/system_info.py:1849: UserWarning:
+2026-09-10T03:54:21.3951146Z           Lapack (http://www.netlib.org/lapack/) sources not found.
+2026-09-10T03:54:21.3951596Z           Directories to search for the sources can be specified in the
+2026-09-10T03:54:21.3952206Z           numpy/distutils/site.cfg file (section [lapack_src]) or by setting
+2026-09-10T03:54:21.3952623Z           the LAPACK_SRC environment variable.
+2026-09-10T03:54:21.3952978Z         return getattr(self, '_calc_info_{}'.format(name))()
+2026-09-10T03:54:21.3953298Z         NOT AVAILABLE
+2026-09-10T03:54:21.3953509Z       
+2026-09-10T03:54:21.3953719Z       numpy_linalg_lapack_lite:
+2026-09-10T03:54:21.3953962Z         FOUND:
+2026-09-10T03:54:21.3954169Z           language = c
+2026-09-10T03:54:21.3954517Z           define_macros = [('HAVE_BLAS_ILP64', None), ('BLAS_SYMBOL_SUFFIX', '64_')]
+2026-09-10T03:54:21.3954886Z       
+2026-09-10T03:54:21.3955559Z       /tmp/pip-build-env-2eyots3o/overlay/lib/python3.11/site-packages/setuptools/_distutils/dist.py:275: UserWarning: Unknown distribution option: 'define_macros'
+2026-09-10T03:54:21.3956434Z         warnings.warn(msg)
+2026-09-10T03:54:21.3956681Z       running bdist_wheel
+2026-09-10T03:54:21.3956912Z       running build
+2026-09-10T03:54:21.3957138Z       running config_cc
+2026-09-10T03:54:21.3957550Z       unifing config_cc, config, build_clib, build_ext, build commands --compiler options
+2026-09-10T03:54:21.3957997Z       running config_fc
+2026-09-10T03:54:21.3958397Z       unifing config_fc, config, build_clib, build_ext, build commands --fcompiler options
+2026-09-10T03:54:21.3958832Z       running build_src
+2026-09-10T03:54:21.3959049Z       build_src
+2026-09-10T03:54:21.3959279Z       building py_modules sources
+2026-09-10T03:54:21.3959576Z       building library "npymath" sources
+2026-09-10T03:54:21.3960006Z         adding 'build/src.linux-x86_64-3.11/numpy/core/src/npymath' to include_dirs.
+2026-09-10T03:54:21.3960669Z       None - nothing done with h_files = ['build/src.linux-x86_64-3.11/numpy/core/src/npymath/npy_math_internal.h']
+2026-09-10T03:54:21.3961208Z       building library "npyrandom" sources
+2026-09-10T03:54:21.3961577Z       building extension "numpy.core._multiarray_tests" sources
+2026-09-10T03:54:21.3962008Z       building extension "numpy.core._multiarray_umath" sources
+2026-09-10T03:54:21.3962494Z         adding 'build/src.linux-x86_64-3.11/numpy/core/src/common' to include_dirs.
+2026-09-10T03:54:21.3963027Z         adding 'build/src.linux-x86_64-3.11/numpy/core/src/umath' to include_dirs.
+2026-09-10T03:54:21.3966868Z       numpy.core - nothing done with h_files = ['build/src.linux-x86_64-3.11/numpy/core/src/common/npy_sort.h', 'build/src.linux-x86_64-3.11/numpy/core/src/common/npy_partition.h', 'build/src.linux-x86_64-3.11/numpy/core/src/common/npy_binsearch.h', 'build/src.linux-x86_64-3.11/numpy/core/src/umath/funcs.inc', 'build/src.linux-x86_64-3.11/numpy/core/src/umath/simd.inc', 'build/src.linux-x86_64-3.11/numpy/core/src/umath/loops.h', 'build/src.linux-x86_64-3.11/numpy/core/src/umath/matmul.h', 'build/src.linux-x86_64-3.11/numpy/core/src/umath/clip.h', 'build/src.linux-x86_64-3.11/numpy/core/src/common/templ_common.h', 'build/src.linux-x86_64-3.11/numpy/core/include/numpy/config.h', 'build/src.linux-x86_64-3.11/numpy/core/include/numpy/_numpyconfig.h', 'build/src.linux-x86_64-3.11/numpy/core/include/numpy/__multiarray_api.h', 'build/src.linux-x86_64-3.11/numpy/core/include/numpy/__ufunc_api.h']
+2026-09-10T03:54:21.3970183Z       building extension "numpy.core._umath_tests" sources
+2026-09-10T03:54:21.3970606Z       building extension "numpy.core._rational_tests" sources
+2026-09-10T03:54:21.3971037Z       building extension "numpy.core._struct_ufunc_tests" sources
+2026-09-10T03:54:21.3971466Z       building extension "numpy.core._operand_flag_tests" sources
+2026-09-10T03:54:21.3971859Z       building extension "numpy.core._simd" sources
+2026-09-10T03:54:21.3972307Z         adding 'build/src.linux-x86_64-3.11/numpy/core/src/_simd' to include_dirs.
+2026-09-10T03:54:21.3973179Z       numpy.core - nothing done with h_files = ['build/src.linux-x86_64-3.11/numpy/core/src/_simd/_simd_inc.h', 'build/src.linux-x86_64-3.11/numpy/core/src/_simd/_simd_data.inc']
+2026-09-10T03:54:21.3973960Z       building extension "numpy.fft._pocketfft_internal" sources
+2026-09-10T03:54:21.3974493Z       building extension "numpy.linalg.lapack_lite" sources
+2026-09-10T03:54:21.3974874Z       ### Warning:  Using unoptimized lapack ###
+2026-09-10T03:54:21.3975247Z       building extension "numpy.linalg._umath_linalg" sources
+2026-09-10T03:54:21.3975625Z       ### Warning:  Using unoptimized lapack ###
+2026-09-10T03:54:21.3975981Z       building extension "numpy.random._mt19937" sources
+2026-09-10T03:54:21.3976538Z       building extension "numpy.random._philox" sources
+2026-09-10T03:54:21.3976907Z       building extension "numpy.random._pcg64" sources
+2026-09-10T03:54:21.3977296Z       building extension "numpy.random._sfc64" sources
+2026-09-10T03:54:21.3977653Z       building extension "numpy.random._common" sources
+2026-09-10T03:54:21.3978042Z       building extension "numpy.random.bit_generator" sources
+2026-09-10T03:54:21.3978449Z       building extension "numpy.random._generator" sources
+2026-09-10T03:54:21.3978868Z       building extension "numpy.random._bounded_integers" sources
+2026-09-10T03:54:21.3979271Z       building extension "numpy.random.mtrand" sources
+2026-09-10T03:54:21.3979591Z       building data_files sources
+2026-09-10T03:54:21.3979882Z       build_src: building npy-pkg config files
+2026-09-10T03:54:21.3980178Z       running build_py
+2026-09-10T03:54:21.3980430Z       creating build/lib.linux-x86_64-3.11
+2026-09-10T03:54:21.3980744Z       creating build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3981145Z       copying numpy/ctypeslib.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3981604Z       copying numpy/__init__.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3982047Z       copying numpy/version.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3982521Z       copying numpy/_pytesttester.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3982977Z       copying numpy/dual.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3983392Z       copying numpy/setup.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3983830Z       copying numpy/conftest.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3984302Z       copying numpy/_distributor_init.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3984776Z       copying numpy/matlib.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3985356Z       copying numpy/_globals.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3985893Z       copying build/src.linux-x86_64-3.11/numpy/__config__.py -> build/lib.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.3986560Z       creating build/lib.linux-x86_64-3.11/numpy/compat
+2026-09-10T03:54:21.3987016Z       copying numpy/compat/__init__.py -> build/lib.linux-x86_64-3.11/numpy/compat
+2026-09-10T03:54:21.3987563Z       copying numpy/compat/setup.py -> build/lib.linux-x86_64-3.11/numpy/compat
+2026-09-10T03:54:21.3988096Z       copying numpy/compat/_inspect.py -> build/lib.linux-x86_64-3.11/numpy/compat
+2026-09-10T03:54:21.3988628Z       copying numpy/compat/py3k.py -> build/lib.linux-x86_64-3.11/numpy/compat
+2026-09-10T03:54:21.3989084Z       creating build/lib.linux-x86_64-3.11/numpy/compat/tests
+2026-09-10T03:54:21.3989599Z       copying numpy/compat/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/compat/tests
+2026-09-10T03:54:21.3990229Z       copying numpy/compat/tests/test_compat.py -> build/lib.linux-x86_64-3.11/numpy/compat/tests
+2026-09-10T03:54:21.3990737Z       creating build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3991169Z       copying numpy/core/_asarray.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3991667Z       copying numpy/core/_dtype.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3992185Z       copying numpy/core/_dtype_ctypes.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3992708Z       copying numpy/core/numeric.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3993207Z       copying numpy/core/__init__.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3993855Z       copying numpy/core/getlimits.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3994394Z       copying numpy/core/_exceptions.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3994912Z       copying numpy/core/records.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3995437Z       copying numpy/core/defchararray.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3995968Z       copying numpy/core/shape_base.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3996654Z       copying numpy/core/numerictypes.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3997190Z       copying numpy/core/_add_newdocs.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3997691Z       copying numpy/core/umath.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3998209Z       copying numpy/core/fromnumeric.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3998753Z       copying numpy/core/setup.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3999261Z       copying numpy/core/umath_tests.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.3999786Z       copying numpy/core/einsumfunc.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4000307Z       copying numpy/core/setup_common.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4000874Z       copying numpy/core/_add_newdocs_scalars.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4001437Z       copying numpy/core/_type_aliases.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4001968Z       copying numpy/core/arrayprint.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4002489Z       copying numpy/core/cversions.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4003013Z       copying numpy/core/multiarray.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4003530Z       copying numpy/core/overrides.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4004028Z       copying numpy/core/memmap.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4004544Z       copying numpy/core/function_base.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4005074Z       copying numpy/core/_ufunc_config.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4005787Z       copying numpy/core/_string_helpers.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4006487Z       copying numpy/core/machar.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4007002Z       copying numpy/core/_internal.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4007502Z       copying numpy/core/_methods.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4008106Z       copying numpy/core/code_generators/generate_numpy_api.py -> build/lib.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4008648Z       creating build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4009184Z       copying numpy/core/tests/test_item_selection.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4009843Z       copying numpy/core/tests/test_scalar_methods.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4010496Z       copying numpy/core/tests/test_umath_complex.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4011144Z       copying numpy/core/tests/test_numeric.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4011777Z       copying numpy/core/tests/test_array_coercion.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4012412Z       copying numpy/core/tests/test_shape_base.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4013034Z       copying numpy/core/tests/test_errstate.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4013644Z       copying numpy/core/tests/test_machar.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4014380Z       copying numpy/core/tests/test_nditer.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4015009Z       copying numpy/core/tests/test_scalar_ctors.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4015650Z       copying numpy/core/tests/test_datetime.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4016444Z       copying numpy/core/tests/test_print.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4017059Z       copying numpy/core/tests/test_overrides.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4017679Z       copying numpy/core/tests/test_protocols.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4018278Z       copying numpy/core/tests/test_api.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4018855Z       copying numpy/core/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4019445Z       copying numpy/core/tests/test_simd.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4020072Z       copying numpy/core/tests/test_umath_accuracy.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4020731Z       copying numpy/core/tests/test_cpu_dispatcher.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4021376Z       copying numpy/core/tests/test_mem_overlap.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4021990Z       copying numpy/core/tests/test_cython.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4022599Z       copying numpy/core/tests/test_longdouble.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4023213Z       copying numpy/core/tests/test_ufunc.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4023806Z       copying numpy/core/tests/test_umath.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4024435Z       copying numpy/core/tests/test_cpu_features.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4025083Z       copying numpy/core/tests/test_scalarbuffer.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4025732Z       copying numpy/core/tests/test_deprecations.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4026761Z       copying numpy/core/tests/test_function_base.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4027402Z       copying numpy/core/tests/test_extint128.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4028003Z       copying numpy/core/tests/_locales.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4028585Z       copying numpy/core/tests/test_dtype.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4029218Z       copying numpy/core/tests/test_scalarinherit.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4029868Z       copying numpy/core/tests/test_multiarray.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4030467Z       copying numpy/core/tests/test_abc.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4031066Z       copying numpy/core/tests/test_scalarmath.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4031699Z       copying numpy/core/tests/test__exceptions.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4032303Z       copying numpy/core/tests/test_half.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4032942Z       copying numpy/core/tests/test_casting_unittests.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4033594Z       copying numpy/core/tests/test_unicode.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4034217Z       copying numpy/core/tests/test_scalarprint.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4034974Z       copying numpy/core/tests/test_indexing.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4035600Z       copying numpy/core/tests/test_arrayprint.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4036873Z       copying numpy/core/tests/test_indexerrors.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4037862Z       copying numpy/core/tests/test_einsum.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4038498Z       copying numpy/core/tests/test_getlimits.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4039128Z       copying numpy/core/tests/test_records.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4039776Z       copying numpy/core/tests/test_conversion_utils.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4040445Z       copying numpy/core/tests/test_defchararray.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4041100Z       copying numpy/core/tests/test_numerictypes.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4041735Z       copying numpy/core/tests/test_regression.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4042350Z       copying numpy/core/tests/test_memmap.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4042967Z       copying numpy/core/tests/test_simd_module.py -> build/lib.linux-x86_64-3.11/numpy/core/tests
+2026-09-10T03:54:21.4043482Z       creating build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4043997Z       copying numpy/distutils/mingw32ccompiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4044635Z       copying numpy/distutils/pathccompiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4045236Z       copying numpy/distutils/lib2def.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4045811Z       copying numpy/distutils/__init__.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4046750Z       copying numpy/distutils/exec_command.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4047648Z       copying numpy/distutils/extension.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4048233Z       copying numpy/distutils/cpuinfo.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4049025Z       copying numpy/distutils/misc_util.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4049633Z       copying numpy/distutils/from_template.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4050250Z       copying numpy/distutils/npy_pkg_config.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4050831Z       copying numpy/distutils/core.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4051399Z       copying numpy/distutils/setup.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4052014Z       copying numpy/distutils/intelccompiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4052639Z       copying numpy/distutils/_shell_utils.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4053262Z       copying numpy/distutils/msvc9compiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4053881Z       copying numpy/distutils/ccompiler_opt.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4054497Z       copying numpy/distutils/conv_template.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4055097Z       copying numpy/distutils/ccompiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4055699Z       copying numpy/distutils/msvccompiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4056524Z       copying numpy/distutils/log.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4057106Z       copying numpy/distutils/line_endings.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4057848Z       copying numpy/distutils/system_info.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4058470Z       copying numpy/distutils/unixccompiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4059110Z       copying numpy/distutils/numpy_distribution.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4059833Z       copying build/src.linux-x86_64-3.11/numpy/distutils/__config__.py -> build/lib.linux-x86_64-3.11/numpy/distutils
+2026-09-10T03:54:21.4060437Z       creating build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4061046Z       copying numpy/distutils/command/config_compiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4061777Z       copying numpy/distutils/command/build_ext.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4062467Z       copying numpy/distutils/command/__init__.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4063148Z       copying numpy/distutils/command/config.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4063814Z       copying numpy/distutils/command/sdist.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4064507Z       copying numpy/distutils/command/install_data.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4065211Z       copying numpy/distutils/command/bdist_rpm.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4065890Z       copying numpy/distutils/command/develop.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4066726Z       copying numpy/distutils/command/egg_info.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4067400Z       copying numpy/distutils/command/build.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4068093Z       copying numpy/distutils/command/build_scripts.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4068794Z       copying numpy/distutils/command/build_py.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4069485Z       copying numpy/distutils/command/build_clib.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4070332Z       copying numpy/distutils/command/autodist.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4071017Z       copying numpy/distutils/command/build_src.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4071723Z       copying numpy/distutils/command/install_clib.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4072445Z       copying numpy/distutils/command/install_headers.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4073155Z       copying numpy/distutils/command/install.py -> build/lib.linux-x86_64-3.11/numpy/distutils/command
+2026-09-10T03:54:21.4073725Z       creating build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4074289Z       copying numpy/distutils/fcompiler/nv.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4074965Z       copying numpy/distutils/fcompiler/none.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4075661Z       copying numpy/distutils/fcompiler/compaq.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4076497Z       copying numpy/distutils/fcompiler/vast.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4077213Z       copying numpy/distutils/fcompiler/ibm.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4077906Z       copying numpy/distutils/fcompiler/__init__.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4078602Z       copying numpy/distutils/fcompiler/intel.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4079454Z       copying numpy/distutils/fcompiler/environment.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4080176Z       copying numpy/distutils/fcompiler/sun.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4080872Z       copying numpy/distutils/fcompiler/pathf95.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4081591Z       copying numpy/distutils/fcompiler/absoft.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4082273Z       copying numpy/distutils/fcompiler/nag.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4082941Z       copying numpy/distutils/fcompiler/gnu.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4084111Z       copying numpy/distutils/fcompiler/pg.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4084923Z       copying numpy/distutils/fcompiler/fujitsu.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4085878Z       copying numpy/distutils/fcompiler/mips.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4086820Z       copying numpy/distutils/fcompiler/lahey.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4087516Z       copying numpy/distutils/fcompiler/g95.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4088187Z       copying numpy/distutils/fcompiler/hpux.py -> build/lib.linux-x86_64-3.11/numpy/distutils/fcompiler
+2026-09-10T03:54:21.4088738Z       creating build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4089698Z       copying numpy/distutils/tests/test_misc_util.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4090380Z       copying numpy/distutils/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4091064Z       copying numpy/distutils/tests/test_system_info.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4091781Z       copying numpy/distutils/tests/test_exec_command.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4092496Z       copying numpy/distutils/tests/test_npy_pkg_config.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4093420Z       copying numpy/distutils/tests/test_mingw32ccompiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4094146Z       copying numpy/distutils/tests/test_shell_utils.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4094845Z       copying numpy/distutils/tests/test_fcompiler.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4095552Z       copying numpy/distutils/tests/test_ccompiler_opt.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4096496Z       copying numpy/distutils/tests/test_fcompiler_nagfor.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4097248Z       copying numpy/distutils/tests/test_from_template.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4097962Z       copying numpy/distutils/tests/test_fcompiler_gnu.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4098679Z       copying numpy/distutils/tests/test_fcompiler_intel.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4099426Z       copying numpy/distutils/tests/test_ccompiler_opt_conf.py -> build/lib.linux-x86_64-3.11/numpy/distutils/tests
+2026-09-10T03:54:21.4099976Z       creating build/lib.linux-x86_64-3.11/numpy/doc
+2026-09-10T03:54:21.4100404Z       copying numpy/doc/constants.py -> build/lib.linux-x86_64-3.11/numpy/doc
+2026-09-10T03:54:21.4100896Z       copying numpy/doc/__init__.py -> build/lib.linux-x86_64-3.11/numpy/doc
+2026-09-10T03:54:21.4101380Z       copying numpy/doc/ufuncs.py -> build/lib.linux-x86_64-3.11/numpy/doc
+2026-09-10T03:54:21.4101794Z       creating build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4102350Z       copying numpy/f2py/use_rules.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4102878Z       copying numpy/f2py/__version__.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4103384Z       copying numpy/f2py/f2py2e.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4103904Z       copying numpy/f2py/crackfortran.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4104746Z       copying numpy/f2py/__init__.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4105556Z       copying numpy/f2py/setup.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4106094Z       copying numpy/f2py/f2py_testing.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4106791Z       copying numpy/f2py/common_rules.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4107320Z       copying numpy/f2py/f90mod_rules.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4107845Z       copying numpy/f2py/cb_rules.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4108346Z       copying numpy/f2py/auxfuncs.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4108847Z       copying numpy/f2py/cfuncs.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4109337Z       copying numpy/f2py/rules.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4109838Z       copying numpy/f2py/capi_maps.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4110347Z       copying numpy/f2py/func2subr.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4110852Z       copying numpy/f2py/diagnose.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4111341Z       copying numpy/f2py/__main__.py -> build/lib.linux-x86_64-3.11/numpy/f2py
+2026-09-10T03:54:21.4111777Z       creating build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4112291Z       copying numpy/f2py/tests/test_module_doc.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4112942Z       copying numpy/f2py/tests/test_block_docstring.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4113568Z       copying numpy/f2py/tests/test_kind.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4114172Z       copying numpy/f2py/tests/test_string.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4114994Z       copying numpy/f2py/tests/test_assumed_shape.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4115610Z       copying numpy/f2py/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4116409Z       copying numpy/f2py/tests/test_semicolon_split.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4117054Z       copying numpy/f2py/tests/test_mixed.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4117679Z       copying numpy/f2py/tests/test_return_integer.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4118354Z       copying numpy/f2py/tests/test_return_character.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4119015Z       copying numpy/f2py/tests/test_return_real.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4119636Z       copying numpy/f2py/tests/test_callback.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4120284Z       copying numpy/f2py/tests/test_array_from_pyobj.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4120982Z       copying numpy/f2py/tests/test_crackfortran.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4121644Z       copying numpy/f2py/tests/test_quoted_character.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4122311Z       copying numpy/f2py/tests/test_compile_function.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4122919Z       copying numpy/f2py/tests/util.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4123716Z       copying numpy/f2py/tests/test_common.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4124679Z       copying numpy/f2py/tests/test_return_logical.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4125373Z       copying numpy/f2py/tests/test_return_complex.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4126008Z       copying numpy/f2py/tests/test_size.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4126770Z       copying numpy/f2py/tests/test_regression.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4127404Z       copying numpy/f2py/tests/test_parameter.py -> build/lib.linux-x86_64-3.11/numpy/f2py/tests
+2026-09-10T03:54:21.4127891Z       creating build/lib.linux-x86_64-3.11/numpy/fft
+2026-09-10T03:54:21.4128319Z       copying numpy/fft/__init__.py -> build/lib.linux-x86_64-3.11/numpy/fft
+2026-09-10T03:54:21.4128823Z       copying numpy/fft/_pocketfft.py -> build/lib.linux-x86_64-3.11/numpy/fft
+2026-09-10T03:54:21.4129310Z       copying numpy/fft/setup.py -> build/lib.linux-x86_64-3.11/numpy/fft
+2026-09-10T03:54:21.4129786Z       copying numpy/fft/helper.py -> build/lib.linux-x86_64-3.11/numpy/fft
+2026-09-10T03:54:21.4130219Z       creating build/lib.linux-x86_64-3.11/numpy/fft/tests
+2026-09-10T03:54:21.4130695Z       copying numpy/fft/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/fft/tests
+2026-09-10T03:54:21.4131277Z       copying numpy/fft/tests/test_helper.py -> build/lib.linux-x86_64-3.11/numpy/fft/tests
+2026-09-10T03:54:21.4131891Z       copying numpy/fft/tests/test_pocketfft.py -> build/lib.linux-x86_64-3.11/numpy/fft/tests
+2026-09-10T03:54:21.4132374Z       creating build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4132791Z       copying numpy/lib/_version.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4133291Z       copying numpy/lib/polynomial.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4133785Z       copying numpy/lib/mixins.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4134261Z       copying numpy/lib/__init__.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4134763Z       copying numpy/lib/arraysetops.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4135417Z       copying numpy/lib/scimath.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4135915Z       copying numpy/lib/shape_base.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4136609Z       copying numpy/lib/stride_tricks.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4137102Z       copying numpy/lib/utils.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4137562Z       copying numpy/lib/npyio.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4138054Z       copying numpy/lib/recfunctions.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4138542Z       copying numpy/lib/setup.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4139028Z       copying numpy/lib/twodim_base.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4139514Z       copying numpy/lib/_iotools.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4140002Z       copying numpy/lib/user_array.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4140506Z       copying numpy/lib/nanfunctions.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4141006Z       copying numpy/lib/type_check.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4141495Z       copying numpy/lib/_datasource.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4141986Z       copying numpy/lib/ufunclike.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4142476Z       copying numpy/lib/arraypad.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4142973Z       copying numpy/lib/arrayterator.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4143611Z       copying numpy/lib/function_base.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4144118Z       copying numpy/lib/format.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4144604Z       copying numpy/lib/index_tricks.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4145107Z       copying numpy/lib/histograms.py -> build/lib.linux-x86_64-3.11/numpy/lib
+2026-09-10T03:54:21.4145549Z       creating build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4146056Z       copying numpy/lib/tests/test_stride_tricks.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4146825Z       copying numpy/lib/tests/test_format.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4147446Z       copying numpy/lib/tests/test_shape_base.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4148084Z       copying numpy/lib/tests/test_utils.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4148694Z       copying numpy/lib/tests/test_polynomial.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4149308Z       copying numpy/lib/tests/test_arraypad.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4149891Z       copying numpy/lib/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4150473Z       copying numpy/lib/tests/test__version.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4151106Z       copying numpy/lib/tests/test_financial_expired.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4151761Z       copying numpy/lib/tests/test_nanfunctions.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4152384Z       copying numpy/lib/tests/test__iotools.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4152985Z       copying numpy/lib/tests/test_histograms.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4153575Z       copying numpy/lib/tests/test_io.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4154156Z       copying numpy/lib/tests/test_type_check.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4154781Z       copying numpy/lib/tests/test_function_base.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4155551Z       copying numpy/lib/tests/test_arraysetops.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4156323Z       copying numpy/lib/tests/test_twodim_base.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4156948Z       copying numpy/lib/tests/test_ufunclike.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4157574Z       copying numpy/lib/tests/test_arrayterator.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4158200Z       copying numpy/lib/tests/test__datasource.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4158821Z       copying numpy/lib/tests/test_packbits.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4159434Z       copying numpy/lib/tests/test_index_tricks.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4160049Z       copying numpy/lib/tests/test_regression.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4160645Z       copying numpy/lib/tests/test_mixins.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4161272Z       copying numpy/lib/tests/test_recfunctions.py -> build/lib.linux-x86_64-3.11/numpy/lib/tests
+2026-09-10T03:54:21.4161773Z       creating build/lib.linux-x86_64-3.11/numpy/linalg
+2026-09-10T03:54:21.4162213Z       copying numpy/linalg/__init__.py -> build/lib.linux-x86_64-3.11/numpy/linalg
+2026-09-10T03:54:21.4162732Z       copying numpy/linalg/linalg.py -> build/lib.linux-x86_64-3.11/numpy/linalg
+2026-09-10T03:54:21.4163245Z       copying numpy/linalg/setup.py -> build/lib.linux-x86_64-3.11/numpy/linalg
+2026-09-10T03:54:21.4163700Z       creating build/lib.linux-x86_64-3.11/numpy/linalg/tests
+2026-09-10T03:54:21.4164317Z       copying numpy/linalg/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/linalg/tests
+2026-09-10T03:54:21.4164940Z       copying numpy/linalg/tests/test_build.py -> build/lib.linux-x86_64-3.11/numpy/linalg/tests
+2026-09-10T03:54:21.4165607Z       copying numpy/linalg/tests/test_deprecations.py -> build/lib.linux-x86_64-3.11/numpy/linalg/tests
+2026-09-10T03:54:21.4166466Z       copying numpy/linalg/tests/test_linalg.py -> build/lib.linux-x86_64-3.11/numpy/linalg/tests
+2026-09-10T03:54:21.4167116Z       copying numpy/linalg/tests/test_regression.py -> build/lib.linux-x86_64-3.11/numpy/linalg/tests
+2026-09-10T03:54:21.4167617Z       creating build/lib.linux-x86_64-3.11/numpy/ma
+2026-09-10T03:54:21.4168063Z       copying numpy/ma/timer_comparison.py -> build/lib.linux-x86_64-3.11/numpy/ma
+2026-09-10T03:54:21.4168560Z       copying numpy/ma/__init__.py -> build/lib.linux-x86_64-3.11/numpy/ma
+2026-09-10T03:54:21.4169024Z       copying numpy/ma/core.py -> build/lib.linux-x86_64-3.11/numpy/ma
+2026-09-10T03:54:21.4169478Z       copying numpy/ma/setup.py -> build/lib.linux-x86_64-3.11/numpy/ma
+2026-09-10T03:54:21.4169934Z       copying numpy/ma/mrecords.py -> build/lib.linux-x86_64-3.11/numpy/ma
+2026-09-10T03:54:21.4170393Z       copying numpy/ma/bench.py -> build/lib.linux-x86_64-3.11/numpy/ma
+2026-09-10T03:54:21.4170863Z       copying numpy/ma/testutils.py -> build/lib.linux-x86_64-3.11/numpy/ma
+2026-09-10T03:54:21.4171337Z       copying numpy/ma/extras.py -> build/lib.linux-x86_64-3.11/numpy/ma
+2026-09-10T03:54:21.4171754Z       creating build/lib.linux-x86_64-3.11/numpy/ma/tests
+2026-09-10T03:54:21.4172235Z       copying numpy/ma/tests/test_mrecords.py -> build/lib.linux-x86_64-3.11/numpy/ma/tests
+2026-09-10T03:54:21.4172804Z       copying numpy/ma/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/ma/tests
+2026-09-10T03:54:21.4173364Z       copying numpy/ma/tests/test_old_ma.py -> build/lib.linux-x86_64-3.11/numpy/ma/tests
+2026-09-10T03:54:21.4173952Z       copying numpy/ma/tests/test_subclassing.py -> build/lib.linux-x86_64-3.11/numpy/ma/tests
+2026-09-10T03:54:21.4194408Z       copying numpy/ma/tests/test_deprecations.py -> build/lib.linux-x86_64-3.11/numpy/ma/tests
+2026-09-10T03:54:21.4195339Z       copying numpy/ma/tests/test_extras.py -> build/lib.linux-x86_64-3.11/numpy/ma/tests
+2026-09-10T03:54:21.4196362Z       copying numpy/ma/tests/test_core.py -> build/lib.linux-x86_64-3.11/numpy/ma/tests
+2026-09-10T03:54:21.4196995Z       copying numpy/ma/tests/test_regression.py -> build/lib.linux-x86_64-3.11/numpy/ma/tests
+2026-09-10T03:54:21.4197514Z       creating build/lib.linux-x86_64-3.11/numpy/matrixlib
+2026-09-10T03:54:21.4198012Z       copying numpy/matrixlib/__init__.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib
+2026-09-10T03:54:21.4198591Z       copying numpy/matrixlib/setup.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib
+2026-09-10T03:54:21.4199182Z       copying numpy/matrixlib/defmatrix.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib
+2026-09-10T03:54:21.4199707Z       creating build/lib.linux-x86_64-3.11/numpy/matrixlib/tests
+2026-09-10T03:54:21.4200273Z       copying numpy/matrixlib/tests/test_numeric.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib/tests
+2026-09-10T03:54:21.4200950Z       copying numpy/matrixlib/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib/tests
+2026-09-10T03:54:21.4201646Z       copying numpy/matrixlib/tests/test_matrix_linalg.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib/tests
+2026-09-10T03:54:21.4202368Z       copying numpy/matrixlib/tests/test_masked_matrix.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib/tests
+2026-09-10T03:54:21.4203081Z       copying numpy/matrixlib/tests/test_defmatrix.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib/tests
+2026-09-10T03:54:21.4203786Z       copying numpy/matrixlib/tests/test_multiarray.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib/tests
+2026-09-10T03:54:21.4204489Z       copying numpy/matrixlib/tests/test_interaction.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib/tests
+2026-09-10T03:54:21.4205356Z       copying numpy/matrixlib/tests/test_regression.py -> build/lib.linux-x86_64-3.11/numpy/matrixlib/tests
+2026-09-10T03:54:21.4205910Z       creating build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4206638Z       copying numpy/polynomial/hermite.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4207273Z       copying numpy/polynomial/polynomial.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4207876Z       copying numpy/polynomial/legendre.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4208461Z       copying numpy/polynomial/__init__.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4209034Z       copying numpy/polynomial/laguerre.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4209605Z       copying numpy/polynomial/setup.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4210193Z       copying numpy/polynomial/_polybase.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4210790Z       copying numpy/polynomial/polyutils.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4211378Z       copying numpy/polynomial/hermite_e.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4211964Z       copying numpy/polynomial/chebyshev.py -> build/lib.linux-x86_64-3.11/numpy/polynomial
+2026-09-10T03:54:21.4212476Z       creating build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4213044Z       copying numpy/polynomial/tests/test_legendre.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4213755Z       copying numpy/polynomial/tests/test_polyutils.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4214468Z       copying numpy/polynomial/tests/test_polynomial.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4215160Z       copying numpy/polynomial/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4215844Z       copying numpy/polynomial/tests/test_laguerre.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4216713Z       copying numpy/polynomial/tests/test_hermite_e.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4217571Z       copying numpy/polynomial/tests/test_chebyshev.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4218265Z       copying numpy/polynomial/tests/test_printing.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4218955Z       copying numpy/polynomial/tests/test_classes.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4219637Z       copying numpy/polynomial/tests/test_hermite.py -> build/lib.linux-x86_64-3.11/numpy/polynomial/tests
+2026-09-10T03:54:21.4220158Z       creating build/lib.linux-x86_64-3.11/numpy/random
+2026-09-10T03:54:21.4220605Z       copying numpy/random/__init__.py -> build/lib.linux-x86_64-3.11/numpy/random
+2026-09-10T03:54:21.4221130Z       copying numpy/random/setup.py -> build/lib.linux-x86_64-3.11/numpy/random
+2026-09-10T03:54:21.4221683Z       copying numpy/random/_pickle.py -> build/lib.linux-x86_64-3.11/numpy/random
+2026-09-10T03:54:21.4222157Z       creating build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4222696Z       copying numpy/random/tests/test_extending.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4223396Z       copying numpy/random/tests/test_seed_sequence.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4224039Z       copying numpy/random/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4224659Z       copying numpy/random/tests/test_direct.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4225328Z       copying numpy/random/tests/test_generator_mt19937.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4226341Z       copying numpy/random/tests/test_randomstate_regression.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4227070Z       copying numpy/random/tests/test_random.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4227789Z       copying numpy/random/tests/test_generator_mt19937_regressions.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4228502Z       copying numpy/random/tests/test_smoke.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4229150Z       copying numpy/random/tests/test_randomstate.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4229816Z       copying numpy/random/tests/test_regression.py -> build/lib.linux-x86_64-3.11/numpy/random/tests
+2026-09-10T03:54:21.4230334Z       creating build/lib.linux-x86_64-3.11/numpy/testing
+2026-09-10T03:54:21.4230793Z       copying numpy/testing/__init__.py -> build/lib.linux-x86_64-3.11/numpy/testing
+2026-09-10T03:54:21.4231325Z       copying numpy/testing/utils.py -> build/lib.linux-x86_64-3.11/numpy/testing
+2026-09-10T03:54:21.4231842Z       copying numpy/testing/setup.py -> build/lib.linux-x86_64-3.11/numpy/testing
+2026-09-10T03:54:21.4232413Z       copying numpy/testing/print_coercion_tables.py -> build/lib.linux-x86_64-3.11/numpy/testing
+2026-09-10T03:54:21.4232940Z       creating build/lib.linux-x86_64-3.11/numpy/testing/_private
+2026-09-10T03:54:21.4233471Z       copying numpy/testing/_private/__init__.py -> build/lib.linux-x86_64-3.11/numpy/testing/_private
+2026-09-10T03:54:21.4234150Z       copying numpy/testing/_private/parameterized.py -> build/lib.linux-x86_64-3.11/numpy/testing/_private
+2026-09-10T03:54:21.4234858Z       copying numpy/testing/_private/noseclasses.py -> build/lib.linux-x86_64-3.11/numpy/testing/_private
+2026-09-10T03:54:21.4235515Z       copying numpy/testing/_private/utils.py -> build/lib.linux-x86_64-3.11/numpy/testing/_private
+2026-09-10T03:54:21.4236325Z       copying numpy/testing/_private/decorators.py -> build/lib.linux-x86_64-3.11/numpy/testing/_private
+2026-09-10T03:54:21.4237004Z       copying numpy/testing/_private/nosetester.py -> build/lib.linux-x86_64-3.11/numpy/testing/_private
+2026-09-10T03:54:21.4237543Z       creating build/lib.linux-x86_64-3.11/numpy/testing/tests
+2026-09-10T03:54:21.4238059Z       copying numpy/testing/tests/test_utils.py -> build/lib.linux-x86_64-3.11/numpy/testing/tests
+2026-09-10T03:54:21.4238820Z       copying numpy/testing/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/testing/tests
+2026-09-10T03:54:21.4239473Z       copying numpy/testing/tests/test_doctesting.py -> build/lib.linux-x86_64-3.11/numpy/testing/tests
+2026-09-10T03:54:21.4240141Z       copying numpy/testing/tests/test_decorators.py -> build/lib.linux-x86_64-3.11/numpy/testing/tests
+2026-09-10T03:54:21.4240649Z       creating build/lib.linux-x86_64-3.11/numpy/typing
+2026-09-10T03:54:21.4241086Z       copying numpy/typing/_scalars.py -> build/lib.linux-x86_64-3.11/numpy/typing
+2026-09-10T03:54:21.4241626Z       copying numpy/typing/_add_docstring.py -> build/lib.linux-x86_64-3.11/numpy/typing
+2026-09-10T03:54:21.4242164Z       copying numpy/typing/__init__.py -> build/lib.linux-x86_64-3.11/numpy/typing
+2026-09-10T03:54:21.4242672Z       copying numpy/typing/_shape.py -> build/lib.linux-x86_64-3.11/numpy/typing
+2026-09-10T03:54:21.4243196Z       copying numpy/typing/_array_like.py -> build/lib.linux-x86_64-3.11/numpy/typing
+2026-09-10T03:54:21.4243728Z       copying numpy/typing/_dtype_like.py -> build/lib.linux-x86_64-3.11/numpy/typing
+2026-09-10T03:54:21.4244252Z       copying numpy/typing/_callable.py -> build/lib.linux-x86_64-3.11/numpy/typing
+2026-09-10T03:54:21.4244770Z       copying numpy/typing/setup.py -> build/lib.linux-x86_64-3.11/numpy/typing
+2026-09-10T03:54:21.4245221Z       creating build/lib.linux-x86_64-3.11/numpy/typing/tests
+2026-09-10T03:54:21.4245718Z       copying numpy/typing/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/typing/tests
+2026-09-10T03:54:21.4246673Z       copying numpy/typing/tests/test_typing.py -> build/lib.linux-x86_64-3.11/numpy/typing/tests
+2026-09-10T03:54:21.4247314Z       copying numpy/typing/tests/test_isfile.py -> build/lib.linux-x86_64-3.11/numpy/typing/tests
+2026-09-10T03:54:21.4247805Z       creating build/lib.linux-x86_64-3.11/numpy/tests
+2026-09-10T03:54:21.4248265Z       copying numpy/tests/test_numpy_version.py -> build/lib.linux-x86_64-3.11/numpy/tests
+2026-09-10T03:54:21.4248820Z       copying numpy/tests/test_matlib.py -> build/lib.linux-x86_64-3.11/numpy/tests
+2026-09-10T03:54:21.4249347Z       copying numpy/tests/test_warnings.py -> build/lib.linux-x86_64-3.11/numpy/tests
+2026-09-10T03:54:21.4249859Z       copying numpy/tests/__init__.py -> build/lib.linux-x86_64-3.11/numpy/tests
+2026-09-10T03:54:21.4250372Z       copying numpy/tests/test_scripts.py -> build/lib.linux-x86_64-3.11/numpy/tests
+2026-09-10T03:54:21.4250899Z       copying numpy/tests/test_reloading.py -> build/lib.linux-x86_64-3.11/numpy/tests
+2026-09-10T03:54:21.4251434Z       copying numpy/tests/test_ctypeslib.py -> build/lib.linux-x86_64-3.11/numpy/tests
+2026-09-10T03:54:21.4251982Z       copying numpy/tests/test_public_api.py -> build/lib.linux-x86_64-3.11/numpy/tests
+2026-09-10T03:54:21.4252403Z       running build_clib
+2026-09-10T03:54:21.4252654Z       customize UnixCCompiler
+2026-09-10T03:54:21.4252951Z       customize UnixCCompiler using new_build_clib
+2026-09-10T03:54:21.4253385Z       CCompilerOpt.cc_test_flags[999] : testing flags (-march=native)
+2026-09-10T03:54:21.4253867Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4254228Z       
+2026-09-10T03:54:21.4254442Z       creating /tmp/tmpre175gp5/tmp
+2026-09-10T03:54:21.4254767Z       creating /tmp/tmpre175gp5/tmp/pip-install-wxg_kv8r
+2026-09-10T03:54:21.4255280Z       creating /tmp/tmpre175gp5/tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7
+2026-09-10T03:54:21.4255930Z       creating /tmp/tmpre175gp5/tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy
+2026-09-10T03:54:21.4257018Z       creating /tmp/tmpre175gp5/tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils
+2026-09-10T03:54:21.4257813Z       creating /tmp/tmpre175gp5/tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/checks
+2026-09-10T03:54:21.4259509Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4261089Z       extra options: '-march=native'
+2026-09-10T03:54:21.4261423Z       CCompilerOpt.cc_test_flags[999] : testing flags (-O3)
+2026-09-10T03:54:21.4261862Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4262217Z       
+2026-09-10T03:54:21.4263570Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4264934Z       extra options: '-O3'
+2026-09-10T03:54:21.4265253Z       CCompilerOpt.cc_test_flags[999] : testing flags (-Werror)
+2026-09-10T03:54:21.4265700Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4266056Z       
+2026-09-10T03:54:21.4267592Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4269073Z       extra options: '-Werror'
+2026-09-10T03:54:21.4269397Z       CCompilerOpt.__init__[1674] : check requested baseline
+2026-09-10T03:54:21.4269795Z       CCompilerOpt.cc_test_flags[999] : testing flags (-msse)
+2026-09-10T03:54:21.4270228Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4270581Z       
+2026-09-10T03:54:21.4271924Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4273280Z       extra options: '-msse'
+2026-09-10T03:54:21.4273594Z       CCompilerOpt.cc_test_flags[999] : testing flags (-msse2)
+2026-09-10T03:54:21.4274027Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4274376Z       
+2026-09-10T03:54:21.4275726Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4277291Z       extra options: '-msse2'
+2026-09-10T03:54:21.4277699Z       CCompilerOpt.feature_test[1444] : testing feature 'SSE2' with flags (-msse -msse2)
+2026-09-10T03:54:21.4278223Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4278572Z       
+2026-09-10T03:54:21.4279910Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4281288Z       extra options: '-msse -msse2 -Werror'
+2026-09-10T03:54:21.4281722Z       CCompilerOpt.feature_test[1444] : testing feature 'SSE' with flags (-msse -msse2)
+2026-09-10T03:54:21.4282375Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4282728Z       
+2026-09-10T03:54:21.4284058Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4285416Z       extra options: '-msse -msse2 -Werror'
+2026-09-10T03:54:21.4285774Z       CCompilerOpt.cc_test_flags[999] : testing flags (-msse3)
+2026-09-10T03:54:21.4286371Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4286731Z       
+2026-09-10T03:54:21.4288078Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4289456Z       extra options: '-msse3'
+2026-09-10T03:54:21.4289894Z       CCompilerOpt.feature_test[1444] : testing feature 'SSE3' with flags (-msse -msse2 -msse3)
+2026-09-10T03:54:21.4290442Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4290790Z       
+2026-09-10T03:54:21.4292275Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4293691Z       extra options: '-msse -msse2 -msse3 -Werror'
+2026-09-10T03:54:21.4294115Z       CCompilerOpt.__init__[1683] : check requested dispatch-able features
+2026-09-10T03:54:21.4294565Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mssse3)
+2026-09-10T03:54:21.4295007Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4295356Z       
+2026-09-10T03:54:21.4297112Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4298514Z       extra options: '-mssse3'
+2026-09-10T03:54:21.4298849Z       CCompilerOpt.cc_test_flags[999] : testing flags (-msse4.1)
+2026-09-10T03:54:21.4299298Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4299653Z       
+2026-09-10T03:54:21.4300987Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4302337Z       extra options: '-msse4.1'
+2026-09-10T03:54:21.4302667Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mpopcnt)
+2026-09-10T03:54:21.4303117Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4303465Z       
+2026-09-10T03:54:21.4304806Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4306486Z       extra options: '-mpopcnt'
+2026-09-10T03:54:21.4307029Z       CCompilerOpt.feature_test[1444] : testing feature 'POPCNT' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt)
+2026-09-10T03:54:21.4307672Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4308026Z       
+2026-09-10T03:54:21.4309372Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4310840Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -Werror'
+2026-09-10T03:54:21.4311302Z       CCompilerOpt.cc_test_flags[999] : testing flags (-msse4.2)
+2026-09-10T03:54:21.4311751Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4312099Z       
+2026-09-10T03:54:21.4313426Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4314785Z       extra options: '-msse4.2'
+2026-09-10T03:54:21.4315106Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mavx)
+2026-09-10T03:54:21.4315673Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4316032Z       
+2026-09-10T03:54:21.4317523Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4318880Z       extra options: '-mavx'
+2026-09-10T03:54:21.4319206Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mf16c)
+2026-09-10T03:54:21.4319645Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4319993Z       
+2026-09-10T03:54:21.4321328Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4322680Z       extra options: '-mf16c'
+2026-09-10T03:54:21.4323272Z       CCompilerOpt.feature_test[1444] : testing feature 'F16C' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c)
+2026-09-10T03:54:21.4323974Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4324336Z       
+2026-09-10T03:54:21.4325682Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4327453Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -Werror'
+2026-09-10T03:54:21.4327991Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mfma)
+2026-09-10T03:54:21.4328439Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4328792Z       
+2026-09-10T03:54:21.4330299Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4331666Z       extra options: '-mfma'
+2026-09-10T03:54:21.4331983Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mavx2)
+2026-09-10T03:54:21.4332422Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4332768Z       
+2026-09-10T03:54:21.4334109Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4335466Z       extra options: '-mavx2'
+2026-09-10T03:54:21.4335795Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mavx512f)
+2026-09-10T03:54:21.4336433Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4337001Z       
+2026-09-10T03:54:21.4338479Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4339848Z       extra options: '-mavx512f'
+2026-09-10T03:54:21.4340192Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mavx512cd)
+2026-09-10T03:54:21.4340646Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4341003Z       
+2026-09-10T03:54:21.4342342Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4343691Z       extra options: '-mavx512cd'
+2026-09-10T03:54:21.4344435Z       CCompilerOpt.feature_test[1444] : testing feature 'AVX512CD' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd)
+2026-09-10T03:54:21.4345266Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4345629Z       
+2026-09-10T03:54:21.4347156Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4348844Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -Werror'
+2026-09-10T03:54:21.4349735Z       CCompilerOpt.feature_test[1444] : testing feature 'AVX' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx)
+2026-09-10T03:54:21.4350416Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4350772Z       
+2026-09-10T03:54:21.4352129Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4353853Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -Werror'
+2026-09-10T03:54:21.4354600Z       CCompilerOpt.feature_test[1444] : testing feature 'SSE42' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2)
+2026-09-10T03:54:21.4355265Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4355622Z       
+2026-09-10T03:54:21.4357135Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4358646Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -Werror'
+2026-09-10T03:54:21.4359300Z       CCompilerOpt.feature_test[1444] : testing feature 'SSE41' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1)
+2026-09-10T03:54:21.4359902Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4360259Z       
+2026-09-10T03:54:21.4361596Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4363155Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -Werror'
+2026-09-10T03:54:21.4363720Z       CCompilerOpt.feature_test[1444] : testing feature 'SSSE3' with flags (-msse -msse2 -msse3 -mssse3)
+2026-09-10T03:54:21.4364292Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4364642Z       
+2026-09-10T03:54:21.4366000Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4367569Z       extra options: '-msse -msse2 -msse3 -mssse3 -Werror'
+2026-09-10T03:54:21.4368338Z       CCompilerOpt.feature_test[1444] : testing feature 'AVX512F' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f)
+2026-09-10T03:54:21.4369126Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4369473Z       
+2026-09-10T03:54:21.4370815Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4372430Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -Werror'
+2026-09-10T03:54:21.4373323Z       CCompilerOpt.feature_test[1444] : testing feature 'AVX2' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mavx2)
+2026-09-10T03:54:21.4374049Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4374399Z       
+2026-09-10T03:54:21.4375738Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4377891Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mavx2 -Werror'
+2026-09-10T03:54:21.4378745Z       CCompilerOpt.feature_test[1444] : testing feature 'FMA3' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma)
+2026-09-10T03:54:21.4379478Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4379840Z       
+2026-09-10T03:54:21.4381191Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4382743Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -Werror'
+2026-09-10T03:54:21.4383379Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mavx512vl -mavx512bw -mavx512dq)
+2026-09-10T03:54:21.4383901Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4384248Z       
+2026-09-10T03:54:21.4385612Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4387349Z       extra options: '-mavx512vl -mavx512bw -mavx512dq'
+2026-09-10T03:54:21.4388272Z       CCompilerOpt.feature_test[1444] : testing feature 'AVX512_SKX' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq)
+2026-09-10T03:54:21.4389203Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4389555Z       
+2026-09-10T03:54:21.4390908Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4392699Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq -Werror'
+2026-09-10T03:54:21.4393509Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mavx512ifma -mavx512vbmi)
+2026-09-10T03:54:21.4394018Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4394367Z       
+2026-09-10T03:54:21.4395706Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4397282Z       extra options: '-mavx512ifma -mavx512vbmi'
+2026-09-10T03:54:21.4398271Z       CCompilerOpt.feature_test[1444] : testing feature 'AVX512_CNL' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq -mavx512ifma -mavx512vbmi)
+2026-09-10T03:54:21.4399299Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4399655Z       
+2026-09-10T03:54:21.4401009Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4403025Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq -mavx512ifma -mavx512vbmi -Werror'
+2026-09-10T03:54:21.4403870Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mavx512vnni)
+2026-09-10T03:54:21.4404336Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4404689Z       
+2026-09-10T03:54:21.4406505Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4408305Z       extra options: '-mavx512vnni'
+2026-09-10T03:54:21.4409234Z       CCompilerOpt.feature_test[1444] : testing feature 'AVX512_CLX' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq -mavx512vnni)
+2026-09-10T03:54:21.4410236Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4410596Z       
+2026-09-10T03:54:21.4412117Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4413953Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq -mavx512vnni -Werror'
+2026-09-10T03:54:21.4414878Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mavx512vbmi2 -mavx512bitalg -mavx512vpopcntdq)
+2026-09-10T03:54:21.4415453Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4415807Z       
+2026-09-10T03:54:21.4417486Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4418954Z       extra options: '-mavx512vbmi2 -mavx512bitalg -mavx512vpopcntdq'
+2026-09-10T03:54:21.4420210Z       CCompilerOpt.feature_test[1444] : testing feature 'AVX512_ICL' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq -mavx512vnni -mavx512ifma -mavx512vbmi -mavx512vbmi2 -mavx512bitalg -mavx512vpopcntdq)
+2026-09-10T03:54:21.4421440Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4421793Z       
+2026-09-10T03:54:21.4423136Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4425210Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq -mavx512vnni -mavx512ifma -mavx512vbmi -mavx512vbmi2 -mavx512bitalg -mavx512vpopcntdq -Werror'
+2026-09-10T03:54:21.4426640Z       CCompilerOpt.cc_test_flags[999] : testing flags (-mavx512er -mavx512pf)
+2026-09-10T03:54:21.4427347Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4427704Z       
+2026-09-10T03:54:21.4429066Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4430439Z       extra options: '-mavx512er -mavx512pf'
+2026-09-10T03:54:21.4431283Z       CCompilerOpt.feature_test[1444] : testing feature 'AVX512_KNL' with flags (-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512er -mavx512pf)
+2026-09-10T03:54:21.4432175Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4432538Z       
+2026-09-10T03:54:21.4433878Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4435605Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512er -mavx512pf -Werror'
+2026-09-10T03:54:21.4439970Z       CCompilerOpt.dist_test[576] : CCompilerOpt._dist_test_spawn[711] : Command (gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC -Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/checks/cpu_avx512_knl.c -o /tmp/tmpre175gp5/tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/checks/cpu_avx512_knl.o -MMD -MF /tmp/tmpre175gp5/tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/checks/cpu_avx512_knl.o.d -msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512er -mavx512pf -Werror) failed with exit status 1 output ->
+2026-09-10T03:54:21.4443616Z       In file included from /usr/lib/gcc/x86_64-linux-gnu/13/include/immintrin.h:57,
+2026-09-10T03:54:21.4444331Z                        from /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/checks/cpu_avx512_knl.c:1:
+2026-09-10T03:54:21.4445441Z       In function ‘_mm512_mask_prefetch_i64scatter_pd’,
+2026-09-10T03:54:21.4446487Z           inlined from ‘main’ at /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/checks/cpu_avx512_knl.c:9:5:
+2026-09-10T03:54:21.4447588Z       /usr/lib/gcc/x86_64-linux-gnu/13/include/avx512pfintrin.h:180:3: error: ‘base’ may be used uninitialized [-Werror=maybe-uninitialized]
+2026-09-10T03:54:21.4448314Z         180 |   __builtin_ia32_scatterpfqpd (__mask, (__v8di) __index, __addr, __scale,
+2026-09-10T03:54:21.4448788Z             |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4449167Z         181 |                                __hint);
+2026-09-10T03:54:21.4449476Z             |                                ~~~~~~~
+2026-09-10T03:54:21.4449829Z       <built-in>: In function ‘main’:
+2026-09-10T03:54:21.4450436Z       <built-in>: note: by argument 3 of type ‘const void *’ to ‘__builtin_ia32_scatterpfqpd’ declared here
+2026-09-10T03:54:21.4451375Z       /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/numpy/distutils/checks/cpu_avx512_knl.c:5:9: note: ‘base’ declared here
+2026-09-10T03:54:21.4452164Z           5 |     int base[128];
+2026-09-10T03:54:21.4452418Z             |         ^~~~
+2026-09-10T03:54:21.4452687Z       cc1: all warnings being treated as errors
+2026-09-10T03:54:21.4452971Z       
+2026-09-10T03:54:21.4453227Z       CCompilerOpt.feature_test[1458] : testing failed
+2026-09-10T03:54:21.4453705Z       CCompilerOpt.__init__[1695] : skip features (SSE2 SSE SSE3) since its part of baseline
+2026-09-10T03:54:21.4454204Z       CCompilerOpt.__init__[1699] : initialize targets groups
+2026-09-10T03:54:21.4454618Z       CCompilerOpt.__init__[1701] : parse target group simd_test
+2026-09-10T03:54:21.4455312Z       CCompilerOpt._parse_target_tokens[1910] : skip targets (XOP ASIMD NEON VSX3 FMA4 VSX VSX2) not part of baseline or dispatch-able features
+2026-09-10T03:54:21.4456048Z       CCompilerOpt._parse_policy_not_keepbase[2022] : skip baseline features (SSE2)
+2026-09-10T03:54:21.4457090Z       CCompilerOpt.generate_dispatch_header[2236] : generate CPU dispatch header: (build/src.linux-x86_64-3.11/numpy/distutils/include/npy_cpu_dispatch_config.h)
+2026-09-10T03:54:21.4458146Z       CCompilerOpt.generate_dispatch_header[2245] : dispatch header dir build/src.linux-x86_64-3.11/numpy/distutils/include does not exist, creating it
+2026-09-10T03:54:21.4458997Z       CCompilerOpt.feature_extra_checks[1519] : Testing extra checks for feature 'AVX512F' (AVX512F_REDUCE)
+2026-09-10T03:54:21.4459593Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4459956Z       
+2026-09-10T03:54:21.4461444Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4463098Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -Werror'
+2026-09-10T03:54:21.4463914Z       CCompilerOpt.feature_extra_checks[1519] : Testing extra checks for feature 'AVX512_SKX' (AVX512BW_MASK AVX512DQ_MASK)
+2026-09-10T03:54:21.4464555Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4464913Z       
+2026-09-10T03:54:21.4466545Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4468477Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq -Werror'
+2026-09-10T03:54:21.4469262Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4469630Z       
+2026-09-10T03:54:21.4470986Z       compile options: '-Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4472756Z       extra options: '-msse -msse2 -msse3 -mssse3 -msse4.1 -mpopcnt -msse4.2 -mavx -mf16c -mfma -mavx2 -mavx512f -mavx512cd -mavx512vl -mavx512bw -mavx512dq -Werror'
+2026-09-10T03:54:21.4473518Z       Detected changes on compiler optimizations, force rebuilding
+2026-09-10T03:54:21.4473888Z       building 'npymath' library
+2026-09-10T03:54:21.4474155Z       compiling C sources
+2026-09-10T03:54:21.4474507Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4475031Z       
+2026-09-10T03:54:21.4475253Z       creating build/temp.linux-x86_64-3.11
+2026-09-10T03:54:21.4475574Z       creating build/temp.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.4475916Z       creating build/temp.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4476479Z       creating build/temp.linux-x86_64-3.11/numpy/core/src
+2026-09-10T03:54:21.4476921Z       creating build/temp.linux-x86_64-3.11/numpy/core/src/npymath
+2026-09-10T03:54:21.4477300Z       creating build/temp.linux-x86_64-3.11/build
+2026-09-10T03:54:21.4477701Z       creating build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11
+2026-09-10T03:54:21.4478191Z       creating build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy
+2026-09-10T03:54:21.4478705Z       creating build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core
+2026-09-10T03:54:21.4479240Z       creating build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core/src
+2026-09-10T03:54:21.4479814Z       creating build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core/src/npymath
+2026-09-10T03:54:21.4482067Z       compile options: '-Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -Inumpy/core/include -Ibuild/src.linux-x86_64-3.11/numpy/core/include/numpy -Ibuild/src.linux-x86_64-3.11/numpy/distutils/include -Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4484205Z       extra options: '-msse -msse2 -msse3'
+2026-09-10T03:54:21.4484526Z       gcc: numpy/core/src/npymath/npy_math.c
+2026-09-10T03:54:21.4484912Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/npymath/ieee754.c
+2026-09-10T03:54:21.4485304Z       gcc: numpy/core/src/npymath/halffloat.c
+2026-09-10T03:54:21.4485718Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/npymath/npy_math_complex.c
+2026-09-10T03:54:21.4486489Z       ar: adding 4 object files to build/temp.linux-x86_64-3.11/libnpymath.a
+2026-09-10T03:54:21.4486893Z       building 'npyrandom' library
+2026-09-10T03:54:21.4487159Z       compiling C sources
+2026-09-10T03:54:21.4487503Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4487862Z       
+2026-09-10T03:54:21.4488112Z       creating build/temp.linux-x86_64-3.11/numpy/random
+2026-09-10T03:54:21.4488489Z       creating build/temp.linux-x86_64-3.11/numpy/random/src
+2026-09-10T03:54:21.4488926Z       creating build/temp.linux-x86_64-3.11/numpy/random/src/distributions
+2026-09-10T03:54:21.4490937Z       compile options: '-Inumpy/core/include -Ibuild/src.linux-x86_64-3.11/numpy/core/include/numpy -Ibuild/src.linux-x86_64-3.11/numpy/distutils/include -Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4492771Z       extra options: '-msse -msse2 -msse3'
+2026-09-10T03:54:21.4493113Z       gcc: numpy/random/src/distributions/logfactorial.c
+2026-09-10T03:54:21.4493513Z       gcc: numpy/random/src/distributions/random_mvhg_marginals.c
+2026-09-10T03:54:21.4493911Z       gcc: numpy/random/src/distributions/distributions.c
+2026-09-10T03:54:21.4494295Z       gcc: numpy/random/src/distributions/random_mvhg_count.c
+2026-09-10T03:54:21.4494709Z       gcc: numpy/random/src/distributions/random_hypergeometric.c
+2026-09-10T03:54:21.4495168Z       ar: adding 5 object files to build/temp.linux-x86_64-3.11/libnpyrandom.a
+2026-09-10T03:54:21.4495548Z       running build_ext
+2026-09-10T03:54:21.4495795Z       customize UnixCCompiler
+2026-09-10T03:54:21.4496086Z       customize UnixCCompiler using new_build_ext
+2026-09-10T03:54:21.4496786Z       CCompilerOpt.__init__[781] : hit the memory cache
+2026-09-10T03:54:21.4497529Z       CCompilerOpt.generate_dispatch_header[2236] : generate CPU dispatch header: (build/src.linux-x86_64-3.11/numpy/distutils/include/npy_cpu_dispatch_config.h)
+2026-09-10T03:54:21.4498287Z       Detected changes on compiler optimizations, force rebuilding
+2026-09-10T03:54:21.4498691Z       building 'numpy.core._multiarray_tests' extension
+2026-09-10T03:54:21.4499005Z       compiling C sources
+2026-09-10T03:54:21.4499348Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4499703Z       
+2026-09-10T03:54:21.4500088Z       creating build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core/src/multiarray
+2026-09-10T03:54:21.4500624Z       creating build/temp.linux-x86_64-3.11/numpy/core/src/common
+2026-09-10T03:54:21.4502977Z       compile options: '-DNPY_INTERNAL_BUILD=1 -DHAVE_NPY_CONFIG_H=1 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE=1 -D_LARGEFILE64_SOURCE=1 -Inumpy/core/include -Ibuild/src.linux-x86_64-3.11/numpy/core/include/numpy -Ibuild/src.linux-x86_64-3.11/numpy/distutils/include -Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4505153Z       extra options: '-msse -msse2 -msse3'
+2026-09-10T03:54:21.4505569Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/multiarray/_multiarray_tests.c
+2026-09-10T03:54:21.4506275Z       gcc: numpy/core/src/common/mem_overlap.c
+2026-09-10T03:54:21.4508343Z       gcc -shared -Wl,--rpath=/opt/hostedtoolcache/Python/3.11.16/x64/lib -Wl,--rpath=/opt/hostedtoolcache/Python/3.11.16/x64/lib build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core/src/multiarray/_multiarray_tests.o build/temp.linux-x86_64-3.11/numpy/core/src/common/mem_overlap.o -L/opt/hostedtoolcache/Python/3.11.16/x64/lib -Lbuild/temp.linux-x86_64-3.11 -lnpymath -o build/lib.linux-x86_64-3.11/numpy/core/_multiarray_tests.cpython-311-x86_64-linux-gnu.so
+2026-09-10T03:54:21.4510088Z       building 'numpy.core._multiarray_umath' extension
+2026-09-10T03:54:21.4510432Z       compiling C dispatch-able sources
+2026-09-10T03:54:21.4511076Z       CCompilerOpt.parse_targets[1741] : looking for '@targets' inside ->  build/src.linux-x86_64-3.11/numpy/core/src/umath/loops_unary_fp.dispatch.c
+2026-09-10T03:54:21.4511959Z       CCompilerOpt._parse_target_tokens[1910] : skip targets (VSX2 NEON) not part of baseline or dispatch-able features
+2026-09-10T03:54:21.4512629Z       CCompilerOpt._parse_policy_not_keepbase[2022] : skip baseline features (SSE2)
+2026-09-10T03:54:21.4513140Z       CCompilerOpt._parse_target_tokens[1934] : policy 'MAXOPT' is ON
+2026-09-10T03:54:21.4513864Z       CCompilerOpt._generate_config[2469] : generate dispatched config ->  build/src.linux-x86_64-3.11/numpy/core/src/umath/loops_unary_fp.dispatch.h
+2026-09-10T03:54:21.4514592Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4514954Z       
+2026-09-10T03:54:21.4515318Z       creating build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core/src/umath
+2026-09-10T03:54:21.4518306Z       compile options: '-DNPY_INTERNAL_BUILD=1 -DHAVE_NPY_CONFIG_H=1 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE=1 -D_LARGEFILE64_SOURCE=1 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/umath -Inumpy/core/include -Ibuild/src.linux-x86_64-3.11/numpy/core/include/numpy -Ibuild/src.linux-x86_64-3.11/numpy/distutils/include -Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4520996Z       extra options: '-O3 -msse -msse2 -msse3'
+2026-09-10T03:54:21.4521428Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/umath/loops_unary_fp.dispatch.c
+2026-09-10T03:54:21.4521840Z       compiling C sources
+2026-09-10T03:54:21.4522184Z       C compiler: gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC
+2026-09-10T03:54:21.4522538Z       
+2026-09-10T03:54:21.4522825Z       creating build/temp.linux-x86_64-3.11/numpy/core/src/multiarray
+2026-09-10T03:54:21.4523356Z       creating build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core/src/npysort
+2026-09-10T03:54:21.4523869Z       creating build/temp.linux-x86_64-3.11/numpy/core/src/umath
+2026-09-10T03:54:21.4524366Z       creating build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core/src/common
+2026-09-10T03:54:21.4527291Z       compile options: '-DNPY_INTERNAL_BUILD=1 -DHAVE_NPY_CONFIG_H=1 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE=1 -D_LARGEFILE64_SOURCE=1 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/umath -Inumpy/core/include -Ibuild/src.linux-x86_64-3.11/numpy/core/include/numpy -Ibuild/src.linux-x86_64-3.11/numpy/distutils/include -Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c'
+2026-09-10T03:54:21.4529814Z       extra options: '-msse -msse2 -msse3'
+2026-09-10T03:54:21.4530293Z       gcc: numpy/core/src/multiarray/abstractdtypes.c
+2026-09-10T03:54:21.4530703Z       gcc: numpy/core/src/multiarray/calculation.c
+2026-09-10T03:54:21.4531044Z       gcc: numpy/core/src/multiarray/array_method.c
+2026-09-10T03:54:21.4531394Z       gcc: numpy/core/src/multiarray/conversion_utils.c
+2026-09-10T03:54:21.4531736Z       gcc: numpy/core/src/multiarray/alloc.c
+2026-09-10T03:54:21.4532252Z       numpy/core/src/multiarray/alloc.c: In function ‘PyDataMem_FREE’:
+2026-09-10T03:54:21.4532980Z       numpy/core/src/multiarray/alloc.c:294:14: warning: pointer ‘ptr’ may be used after ‘free’ [-Wuse-after-free]
+2026-09-10T03:54:21.4533569Z         294 |             (*_PyDataMem_eventhook)(ptr, NULL, 0,
+2026-09-10T03:54:21.4533922Z             |             ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4534289Z         295 |                                     _PyDataMem_eventhook_user_data);
+2026-09-10T03:54:21.4534692Z             |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4535184Z       numpy/core/src/multiarray/alloc.c:289:5: note: call to ‘free’ here
+2026-09-10T03:54:21.4535563Z         289 |     free(ptr);
+2026-09-10T03:54:21.4535807Z             |     ^~~~~~~~~
+2026-09-10T03:54:21.4536462Z       numpy/core/src/multiarray/alloc.c: In function ‘PyDataMem_RENEW’:
+2026-09-10T03:54:21.4537213Z       numpy/core/src/multiarray/alloc.c:319:14: warning: pointer ‘ptr’ may be used after ‘realloc’ [-Wuse-after-free]
+2026-09-10T03:54:21.4537810Z         319 |             (*_PyDataMem_eventhook)(ptr, result, size,
+2026-09-10T03:54:21.4538182Z             |             ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4538560Z         320 |                                     _PyDataMem_eventhook_user_data);
+2026-09-10T03:54:21.4538949Z             |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4539447Z       numpy/core/src/multiarray/alloc.c:310:14: note: call to ‘realloc’ here
+2026-09-10T03:54:21.4539866Z         310 |     result = realloc(ptr, size);
+2026-09-10T03:54:21.4540162Z             |              ^~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4540760Z       numpy/core/src/multiarray/alloc.c:312:9: warning: pointer ‘ptr’ may be used after ‘realloc’ [-Wuse-after-free]
+2026-09-10T03:54:21.4541587Z         312 |         PyTraceMalloc_Untrack(NPY_TRACE_DOMAIN, (npy_uintp)ptr);
+2026-09-10T03:54:21.4542008Z             |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4542508Z       numpy/core/src/multiarray/alloc.c:310:14: note: call to ‘realloc’ here
+2026-09-10T03:54:21.4542914Z         310 |     result = realloc(ptr, size);
+2026-09-10T03:54:21.4543206Z             |              ^~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4543540Z       gcc: numpy/core/src/multiarray/array_assign_scalar.c
+2026-09-10T03:54:21.4543900Z       gcc: numpy/core/src/multiarray/arrayobject.c
+2026-09-10T03:54:21.4544227Z       gcc: numpy/core/src/multiarray/ctors.c
+2026-09-10T03:54:21.4544578Z       gcc: numpy/core/src/multiarray/array_assign_array.c
+2026-09-10T03:54:21.4544938Z       gcc: numpy/core/src/multiarray/compiled_base.c
+2026-09-10T03:54:21.4545308Z       gcc: numpy/core/src/multiarray/arrayfunction_override.c
+2026-09-10T03:54:21.4545667Z       gcc: numpy/core/src/multiarray/buffer.c
+2026-09-10T03:54:21.4546077Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/multiarray/arraytypes.c
+2026-09-10T03:54:21.4546887Z       gcc: numpy/core/src/multiarray/datetime_busdaycal.c
+2026-09-10T03:54:21.4547240Z       gcc: numpy/core/src/multiarray/common.c
+2026-09-10T03:54:21.4547710Z       gcc: numpy/core/src/multiarray/datetime.c
+2026-09-10T03:54:21.4548306Z       gcc: numpy/core/src/multiarray/descriptor.c
+2026-09-10T03:54:21.4548815Z       gcc: numpy/core/src/multiarray/convert.c
+2026-09-10T03:54:21.4549172Z       gcc: numpy/core/src/multiarray/convert_datatype.c
+2026-09-10T03:54:21.4549602Z       In file included from numpy/core/src/common/npy_cpu_dispatch.h:8,
+2026-09-10T03:54:21.4550189Z                        from numpy/core/src/common/npy_config.h:6,
+2026-09-10T03:54:21.4550586Z                        from numpy/core/include/numpy/npy_common.h:10,
+2026-09-10T03:54:21.4550981Z                        from numpy/core/include/numpy/ndarraytypes.h:4,
+2026-09-10T03:54:21.4551385Z                        from numpy/core/include/numpy/ndarrayobject.h:12,
+2026-09-10T03:54:21.4551792Z                        from numpy/core/include/numpy/arrayobject.h:4,
+2026-09-10T03:54:21.4552202Z                        from numpy/core/src/multiarray/convert_datatype.c:7:
+2026-09-10T03:54:21.4553190Z       numpy/core/include/numpy/utils.h:27:24: warning: argument 2 of type ‘PyArray_DTypeMeta *[2]’ {aka ‘struct PyArray_DTypeMeta_tag *[2]’} with mismatched bound [-Warray-parameter=]
+2026-09-10T03:54:21.4554029Z          27 | #define NPY_UNUSED(x) (__NPY_UNUSED_TAGGED ## x) __COMP_NPY_UNUSED
+2026-09-10T03:54:21.4554702Z       numpy/core/src/multiarray/convert_datatype.c:1942:28: note: in expansion of macro ‘NPY_UNUSED’
+2026-09-10T03:54:21.4555251Z        1942 |         PyArray_DTypeMeta *NPY_UNUSED(dtypes[2]),
+2026-09-10T03:54:21.4555593Z             |                            ^~~~~~~~~~
+2026-09-10T03:54:21.4555994Z       In file included from numpy/core/src/multiarray/convert_datatype.c:23:
+2026-09-10T03:54:21.4557075Z       numpy/core/src/multiarray/convert_datatype.h:72:29: note: previously declared as ‘PyArray_DTypeMeta **’ {aka ‘struct PyArray_DTypeMeta_tag **’}
+2026-09-10T03:54:21.4557732Z          72 |         PyArray_DTypeMeta **dtypes,
+2026-09-10T03:54:21.4558039Z             |         ~~~~~~~~~~~~~~~~~~~~^~~~~~
+2026-09-10T03:54:21.4558917Z       numpy/core/src/multiarray/convert_datatype.c:1943:24: warning: argument 3 of type ‘PyArray_Descr *[2]’ {aka ‘struct _PyArray_Descr *[2]’} with mismatched bound [-Warray-parameter=]
+2026-09-10T03:54:21.4559693Z        1943 |         PyArray_Descr *given_descrs[2],
+2026-09-10T03:54:21.4560009Z             |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4560718Z       numpy/core/src/multiarray/convert_datatype.h:73:25: note: previously declared as ‘PyArray_Descr **’ {aka ‘struct _PyArray_Descr **’}
+2026-09-10T03:54:21.4561341Z          73 |         PyArray_Descr **given_descrs,
+2026-09-10T03:54:21.4561652Z             |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+2026-09-10T03:54:21.4562510Z       numpy/core/src/multiarray/convert_datatype.c:1944:24: warning: argument 4 of type ‘PyArray_Descr *[2]’ {aka ‘struct _PyArray_Descr *[2]’} with mismatched bound [-Warray-parameter=]
+2026-09-10T03:54:21.4562649Z        1944 |         PyArray_Descr *loop_descrs[2])
+2026-09-10T03:54:21.4562759Z             |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4563282Z       numpy/core/src/multiarray/convert_datatype.h:74:25: note: previously declared as ‘PyArray_Descr **’ {aka ‘struct _PyArray_Descr **’}
+2026-09-10T03:54:21.4563412Z          74 |         PyArray_Descr **loop_descrs);
+2026-09-10T03:54:21.4563517Z             |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+2026-09-10T03:54:21.4564263Z       numpy/core/src/multiarray/convert_datatype.c:1983:28: warning: argument 2 of type ‘PyArray_DTypeMeta *[2]’ {aka ‘struct PyArray_DTypeMeta_tag *[2]’} with mismatched bound [-Warray-parameter=]
+2026-09-10T03:54:21.4564394Z        1983 |         PyArray_DTypeMeta *dtypes[2],
+2026-09-10T03:54:21.4564514Z             |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+2026-09-10T03:54:21.4565069Z       numpy/core/src/multiarray/convert_datatype.h:79:29: note: previously declared as ‘PyArray_DTypeMeta **’ {aka ‘struct PyArray_DTypeMeta_tag **’}
+2026-09-10T03:54:21.4565191Z          79 |         PyArray_DTypeMeta **dtypes,
+2026-09-10T03:54:21.4565304Z             |         ~~~~~~~~~~~~~~~~~~~~^~~~~~
+2026-09-10T03:54:21.4565979Z       numpy/core/src/multiarray/convert_datatype.c:1984:24: warning: argument 3 of type ‘PyArray_Descr *[2]’ {aka ‘struct _PyArray_Descr *[2]’} with mismatched bound [-Warray-parameter=]
+2026-09-10T03:54:21.4566320Z        1984 |         PyArray_Descr *given_descrs[2],
+2026-09-10T03:54:21.4566588Z             |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4567126Z       numpy/core/src/multiarray/convert_datatype.h:80:25: note: previously declared as ‘PyArray_Descr **’ {aka ‘struct _PyArray_Descr **’}
+2026-09-10T03:54:21.4567257Z          80 |         PyArray_Descr **input_descrs,
+2026-09-10T03:54:21.4567372Z             |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+2026-09-10T03:54:21.4568055Z       numpy/core/src/multiarray/convert_datatype.c:1985:24: warning: argument 4 of type ‘PyArray_Descr *[2]’ {aka ‘struct _PyArray_Descr *[2]’} with mismatched bound [-Warray-parameter=]
+2026-09-10T03:54:21.4568191Z        1985 |         PyArray_Descr *loop_descrs[2])
+2026-09-10T03:54:21.4568297Z             |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4568804Z       numpy/core/src/multiarray/convert_datatype.h:81:25: note: previously declared as ‘PyArray_Descr **’ {aka ‘struct _PyArray_Descr **’}
+2026-09-10T03:54:21.4568925Z          81 |         PyArray_Descr **loop_descrs);
+2026-09-10T03:54:21.4569043Z             |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+2026-09-10T03:54:21.4569172Z       gcc: numpy/core/src/multiarray/dtypemeta.c
+2026-09-10T03:54:21.4569380Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/multiarray/einsum.c
+2026-09-10T03:54:21.4569536Z       gcc: numpy/core/src/multiarray/datetime_strings.c
+2026-09-10T03:54:21.4569668Z       gcc: numpy/core/src/multiarray/dragon4.c
+2026-09-10T03:54:21.4569901Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/multiarray/einsum_sumprod.c
+2026-09-10T03:54:21.4570044Z       gcc: numpy/core/src/multiarray/datetime_busday.c
+2026-09-10T03:54:21.4570190Z       gcc: numpy/core/src/multiarray/item_selection.c
+2026-09-10T03:54:21.4570328Z       gcc: numpy/core/src/multiarray/dtype_transfer.c
+2026-09-10T03:54:21.4570458Z       gcc: numpy/core/src/multiarray/methods.c
+2026-09-10T03:54:21.4570587Z       gcc: numpy/core/src/multiarray/iterators.c
+2026-09-10T03:54:21.4570733Z       gcc: numpy/core/src/multiarray/multiarraymodule.c
+2026-09-10T03:54:21.4570924Z       gcc: numpy/core/src/multiarray/legacy_dtype_implementation.c
+2026-09-10T03:54:21.4571176Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/multiarray/lowlevel_strided_loops.c
+2026-09-10T03:54:21.4571401Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/multiarray/nditer_templ.c
+2026-09-10T03:54:21.4571662Z       gcc: numpy/core/src/multiarray/flagsobject.c
+2026-09-10T03:54:21.4571784Z       gcc: numpy/core/src/multiarray/getset.c
+2026-09-10T03:54:21.4571915Z       gcc: numpy/core/src/multiarray/hashdescr.c
+2026-09-10T03:54:21.4572048Z       gcc: numpy/core/src/multiarray/nditer_pywrap.c
+2026-09-10T03:54:21.4572182Z       gcc: numpy/core/src/multiarray/nditer_api.c
+2026-09-10T03:54:21.4572300Z       gcc: numpy/core/src/multiarray/number.c
+2026-09-10T03:54:21.4572609Z       numpy/core/src/multiarray/nditer_api.c: In function ‘NpyIter_RemoveAxis’:
+2026-09-10T03:54:21.4573000Z       numpy/core/src/multiarray/nditer_api.c:123:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4573113Z         123 |         perm[idim] = p;
+2026-09-10T03:54:21.4573215Z             |         ~~~~~~~~~~~^~~
+2026-09-10T03:54:21.4573407Z       In file included from numpy/core/src/multiarray/nditer_api.c:16:
+2026-09-10T03:54:21.4573860Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 1 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4573972Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4574075Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4574451Z       numpy/core/src/multiarray/nditer_api.c:123:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4574555Z         123 |         perm[idim] = p;
+2026-09-10T03:54:21.4574655Z             |         ~~~~~~~~~~~^~~
+2026-09-10T03:54:21.4575094Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 1 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4575296Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4575400Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4575763Z       numpy/core/src/multiarray/nditer_api.c:123:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4575871Z         123 |         perm[idim] = p;
+2026-09-10T03:54:21.4575971Z             |         ~~~~~~~~~~~^~~
+2026-09-10T03:54:21.4576593Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 1 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4576743Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4576846Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4577223Z       numpy/core/src/multiarray/nditer_api.c:123:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4577327Z         123 |         perm[idim] = p;
+2026-09-10T03:54:21.4577426Z             |         ~~~~~~~~~~~^~~
+2026-09-10T03:54:21.4577872Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 1 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4577980Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4578074Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4578441Z       numpy/core/src/multiarray/nditer_api.c:123:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4578556Z         123 |         perm[idim] = p;
+2026-09-10T03:54:21.4578647Z             |         ~~~~~~~~~~~^~~
+2026-09-10T03:54:21.4579106Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 1 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4579324Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4579478Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4579949Z       numpy/core/src/multiarray/nditer_api.c:123:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4580055Z         123 |         perm[idim] = p;
+2026-09-10T03:54:21.4580161Z             |         ~~~~~~~~~~~^~~
+2026-09-10T03:54:21.4580621Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 1 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4580727Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4580817Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4581128Z       gcc: numpy/core/src/multiarray/nditer_constr.c
+2026-09-10T03:54:21.4581282Z       gcc: numpy/core/src/multiarray/array_coercion.c
+2026-09-10T03:54:21.4581680Z       numpy/core/src/multiarray/array_coercion.c: In function ‘PyArray_DiscoverDTypeAndShape_Recursive’:
+2026-09-10T03:54:21.4582234Z       numpy/core/src/multiarray/array_coercion.c:1089:9: warning: ‘update_shape’ reading 256 bytes from a region of size 8 [-Wstringop-overread]
+2026-09-10T03:54:21.4582381Z        1089 |     if (update_shape(curr_dims, &max_dims,
+2026-09-10T03:54:21.4582500Z             |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4582687Z        1090 |                      out_shape, 1, &size, NPY_TRUE, flags) < 0) {
+2026-09-10T03:54:21.4582823Z             |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4583359Z       numpy/core/src/multiarray/array_coercion.c:1089:9: note: referencing argument 5 of type ‘const npy_intp[32]’ {aka ‘const long int[32]’}
+2026-09-10T03:54:21.4583725Z       numpy/core/src/multiarray/array_coercion.c:480:1: note: in a call to function ‘update_shape’
+2026-09-10T03:54:21.4583873Z         480 | update_shape(int curr_ndim, int *max_ndim,
+2026-09-10T03:54:21.4583976Z             | ^~~~~~~~~~~~
+2026-09-10T03:54:21.4584305Z       numpy/core/src/multiarray/nditer_constr.c: In function ‘npyiter_replace_axisdata’:
+2026-09-10T03:54:21.4584704Z       numpy/core/src/multiarray/nditer_constr.c:2032:32: warning: writing 8 bytes into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4584852Z        2032 |     NIT_BASEOFFSETS(iter)[iop] = baseoffset;
+2026-09-10T03:54:21.4585185Z       In file included from numpy/core/src/multiarray/nditer_constr.c:16:
+2026-09-10T03:54:21.4585671Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [40, 6160] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4585788Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4585891Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4586691Z       numpy/core/src/multiarray/nditer_constr.c: In function ‘npyiter_reverse_axis_ordering’:
+2026-09-10T03:54:21.4587127Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4587239Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4587346Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4587999Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [17, 241] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4588108Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4588223Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4588673Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 1 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4589067Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4589185Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4589292Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4589763Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [18, 242] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4589867Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4589967Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4590731Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 2 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4591232Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4591357Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4591459Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4591956Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [19, 243] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4592235Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4592337Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4592797Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 3 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4593184Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4593294Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4593392Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4593857Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [20, 244] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4593962Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4594060Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4594501Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 4 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4594885Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4594998Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4595094Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4595557Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [21, 245] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4595671Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4595769Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4596531Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 5 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4596930Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4597043Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4597148Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4597624Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [22, 246] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4597733Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4597826Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4598267Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 6 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4598645Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4598765Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4598873Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4599324Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [23, 247] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4599434Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4599534Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4599970Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 7 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4600356Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4600461Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4600561Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4601017Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [24, 248] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4601130Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4601224Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4601661Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 8 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4602039Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4602272Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4602374Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4602831Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [25, 249] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4602939Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4603039Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4603467Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 9 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4603857Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4603961Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4604062Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4604548Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [26, 250] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4604654Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4604752Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4605203Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 10 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4605601Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4605705Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4605807Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4606569Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [27, 251] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4606687Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4606787Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4607266Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 11 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4607664Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4607777Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4607872Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4608342Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [28, 252] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4608445Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4608543Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4608987Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 12 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4609375Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4609491Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4609588Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4610055Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [29, 253] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4610157Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4610254Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4610695Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 13 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4611078Z       numpy/core/src/multiarray/nditer_constr.c:2274:15: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4611189Z        2274 |         *perm = (npy_int8)i;
+2026-09-10T03:54:21.4611284Z             |         ~~~~~~^~~~~~~~~~~~~
+2026-09-10T03:54:21.4611744Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [30, 254] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4611983Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4612076Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4612523Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 14 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4612656Z       gcc: numpy/core/src/multiarray/refcount.c
+2026-09-10T03:54:21.4612792Z       gcc: numpy/core/src/multiarray/scalarapi.c
+2026-09-10T03:54:21.4613072Z       numpy/core/src/multiarray/scalarapi.c: In function ‘PyArray_Scalar’:
+2026-09-10T03:54:21.4613503Z       numpy/core/src/multiarray/scalarapi.c:767:13: warning: ‘ob_shash’ is deprecated [-Wdeprecated-declarations]
+2026-09-10T03:54:21.4613683Z         767 |             ((PyBytesObject *)obj)->ob_shash = -1;
+2026-09-10T03:54:21.4613779Z             |             ^
+2026-09-10T03:54:21.4614105Z       In file included from /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/bytesobject.h:62,
+2026-09-10T03:54:21.4614371Z                        from /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/Python.h:50,
+2026-09-10T03:54:21.4614537Z                        from numpy/core/src/multiarray/scalarapi.c:2:
+2026-09-10T03:54:21.4614886Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/cpython/bytesobject.h:7:35: note: declared here
+2026-09-10T03:54:21.4615026Z           7 |     Py_DEPRECATED(3.11) Py_hash_t ob_shash;
+2026-09-10T03:54:21.4615147Z             |                                   ^~~~~~~~
+2026-09-10T03:54:21.4615278Z       gcc: numpy/core/src/multiarray/sequence.c
+2026-09-10T03:54:21.4615505Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/multiarray/scalartypes.c
+2026-09-10T03:54:21.4615713Z       gcc: numpy/core/src/multiarray/shape.c
+2026-09-10T03:54:21.4616046Z       numpy/core/src/multiarray/nditer_constr.c: In function ‘NpyIter_AdvancedNew’:
+2026-09-10T03:54:21.4616649Z       numpy/core/src/multiarray/nditer_constr.c:285:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4616789Z         285 |         perm[idim] = (npy_int8)idim;
+2026-09-10T03:54:21.4616906Z             |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4617359Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset 1 into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4617472Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4617574Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4617954Z       numpy/core/src/multiarray/nditer_constr.c:285:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4618080Z         285 |         perm[idim] = (npy_int8)idim;
+2026-09-10T03:54:21.4618190Z             |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4618694Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [2, 2147483646] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4618800Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4618907Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4619288Z       numpy/core/src/multiarray/nditer_constr.c:285:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4619406Z         285 |         perm[idim] = (npy_int8)idim;
+2026-09-10T03:54:21.4619517Z             |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4619999Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [3, 2147483646] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4620109Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4620210Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4620590Z       numpy/core/src/multiarray/nditer_constr.c:285:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4620713Z         285 |         perm[idim] = (npy_int8)idim;
+2026-09-10T03:54:21.4620816Z             |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4621307Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [4, 2147483646] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4621547Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4621648Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4622028Z       numpy/core/src/multiarray/nditer_constr.c:285:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4622146Z         285 |         perm[idim] = (npy_int8)idim;
+2026-09-10T03:54:21.4622255Z             |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4622751Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [5, 2147483646] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4622864Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4622964Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4623337Z       numpy/core/src/multiarray/nditer_constr.c:285:20: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4623467Z         285 |         perm[idim] = (npy_int8)idim;
+2026-09-10T03:54:21.4623571Z             |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4624059Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [6, 2147483646] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4624161Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4624260Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4624435Z       In function ‘npyiter_replace_axisdata’,
+2026-09-10T03:54:21.4624794Z           inlined from ‘npyiter_allocate_arrays’ at numpy/core/src/multiarray/nditer_constr.c:2896:13,
+2026-09-10T03:54:21.4625300Z           inlined from ‘NpyIter_AdvancedNew’ at numpy/core/src/multiarray/nditer_constr.c:405:10:
+2026-09-10T03:54:21.4625700Z       numpy/core/src/multiarray/nditer_constr.c:2032:32: warning: writing 8 bytes into a region of size 0 [-Wstringop-overflow=]
+2026-09-10T03:54:21.4625854Z        2032 |     NIT_BASEOFFSETS(iter)[iop] = baseoffset;
+2026-09-10T03:54:21.4626341Z       numpy/core/src/multiarray/nditer_impl.h: In function ‘NpyIter_AdvancedNew’:
+2026-09-10T03:54:21.4627064Z       numpy/core/src/multiarray/nditer_impl.h:148:10: note: at offset [40, 6152] into destination object ‘iter_flexdata’ of size 1
+2026-09-10T03:54:21.4627190Z         148 |     char iter_flexdata;
+2026-09-10T03:54:21.4627288Z             |          ^~~~~~~~~~~~~
+2026-09-10T03:54:21.4627619Z       numpy/core/src/multiarray/scalartypes.c.src: In function ‘float_arrtype_hash’:
+2026-09-10T03:54:21.4628081Z       numpy/core/src/multiarray/scalartypes.c.src:3175:27: error: incompatible type for argument 1 of ‘_Py_HashDouble’
+2026-09-10T03:54:21.4628304Z        3175 |     return _Py_HashDouble((double) PyArrayScalar_VAL(obj, @name@));
+2026-09-10T03:54:21.4628609Z       In file included from /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/Python.h:47,
+2026-09-10T03:54:21.4628783Z                        from numpy/core/src/multiarray/scalartypes.c.src:3:
+2026-09-10T03:54:21.4629422Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:38: note: expected ‘PyObject *’ {aka ‘struct _object *’} but argument is of type ‘double’
+2026-09-10T03:54:21.4629616Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4629742Z             |                                      ^~~~~~~~~~
+2026-09-10T03:54:21.4630172Z       numpy/core/src/multiarray/scalartypes.c.src:3175:12: error: too few arguments to function ‘_Py_HashDouble’
+2026-09-10T03:54:21.4630379Z        3175 |     return _Py_HashDouble((double) PyArrayScalar_VAL(obj, @name@));
+2026-09-10T03:54:21.4630487Z             |            ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4630793Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:23: note: declared here
+2026-09-10T03:54:21.4630981Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4631098Z             |                       ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4631572Z       numpy/core/src/multiarray/scalartypes.c.src: In function ‘cfloat_arrtype_hash’:
+2026-09-10T03:54:21.4632026Z       numpy/core/src/multiarray/scalartypes.c.src:3183:31: error: incompatible type for argument 1 of ‘_Py_HashDouble’
+2026-09-10T03:54:21.4632165Z        3183 |     hashreal = _Py_HashDouble((double)
+2026-09-10T03:54:21.4632281Z             |                               ^~~~~~~~
+2026-09-10T03:54:21.4632395Z             |                               |
+2026-09-10T03:54:21.4632507Z             |                               double
+2026-09-10T03:54:21.4632668Z        3184 |             PyArrayScalar_VAL(obj, C@name@).real);
+2026-09-10T03:54:21.4632801Z             |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4633419Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:38: note: expected ‘PyObject *’ {aka ‘struct _object *’} but argument is of type ‘double’
+2026-09-10T03:54:21.4633600Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4633732Z             |                                      ^~~~~~~~~~
+2026-09-10T03:54:21.4634155Z       numpy/core/src/multiarray/scalartypes.c.src:3183:16: error: too few arguments to function ‘_Py_HashDouble’
+2026-09-10T03:54:21.4634286Z        3183 |     hashreal = _Py_HashDouble((double)
+2026-09-10T03:54:21.4634394Z             |                ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4634690Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:23: note: declared here
+2026-09-10T03:54:21.4634875Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4635114Z             |                       ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4635569Z       numpy/core/src/multiarray/scalartypes.c.src:3189:31: error: incompatible type for argument 1 of ‘_Py_HashDouble’
+2026-09-10T03:54:21.4635995Z        3189 |     hashimag = _Py_HashDouble((double)
+2026-09-10T03:54:21.4636419Z             |                               ^~~~~~~~
+2026-09-10T03:54:21.4636586Z             |                               |
+2026-09-10T03:54:21.4636773Z             |                               double
+2026-09-10T03:54:21.4636983Z        3190 |             PyArrayScalar_VAL(obj, C@name@).imag);
+2026-09-10T03:54:21.4637202Z             |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4637936Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:38: note: expected ‘PyObject *’ {aka ‘struct _object *’} but argument is of type ‘double’
+2026-09-10T03:54:21.4638150Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4638395Z             |                                      ^~~~~~~~~~
+2026-09-10T03:54:21.4638882Z       numpy/core/src/multiarray/scalartypes.c.src:3189:16: error: too few arguments to function ‘_Py_HashDouble’
+2026-09-10T03:54:21.4639097Z        3189 |     hashimag = _Py_HashDouble((double)
+2026-09-10T03:54:21.4639291Z             |                ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4639628Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:23: note: declared here
+2026-09-10T03:54:21.4639877Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4640017Z             |                       ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4640456Z       numpy/core/src/multiarray/scalartypes.c.src: In function ‘longdouble_arrtype_hash’:
+2026-09-10T03:54:21.4640997Z       numpy/core/src/multiarray/scalartypes.c.src:3175:27: error: incompatible type for argument 1 of ‘_Py_HashDouble’
+2026-09-10T03:54:21.4641244Z        3175 |     return _Py_HashDouble((double) PyArrayScalar_VAL(obj, @name@));
+2026-09-10T03:54:21.4641968Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:38: note: expected ‘PyObject *’ {aka ‘struct _object *’} but argument is of type ‘double’
+2026-09-10T03:54:21.4642209Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4642589Z             |                                      ^~~~~~~~~~
+2026-09-10T03:54:21.4643114Z       numpy/core/src/multiarray/scalartypes.c.src:3175:12: error: too few arguments to function ‘_Py_HashDouble’
+2026-09-10T03:54:21.4643358Z        3175 |     return _Py_HashDouble((double) PyArrayScalar_VAL(obj, @name@));
+2026-09-10T03:54:21.4643533Z             |            ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4643862Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:23: note: declared here
+2026-09-10T03:54:21.4644144Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4644378Z             |                       ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4644766Z       numpy/core/src/multiarray/scalartypes.c.src: In function ‘clongdouble_arrtype_hash’:
+2026-09-10T03:54:21.4645286Z       numpy/core/src/multiarray/scalartypes.c.src:3183:31: error: incompatible type for argument 1 of ‘_Py_HashDouble’
+2026-09-10T03:54:21.4645451Z        3183 |     hashreal = _Py_HashDouble((double)
+2026-09-10T03:54:21.4645674Z             |                               ^~~~~~~~
+2026-09-10T03:54:21.4645870Z             |                               |
+2026-09-10T03:54:21.4646013Z             |                               double
+2026-09-10T03:54:21.4646457Z        3184 |             PyArrayScalar_VAL(obj, C@name@).real);
+2026-09-10T03:54:21.4646626Z             |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4647385Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:38: note: expected ‘PyObject *’ {aka ‘struct _object *’} but argument is of type ‘double’
+2026-09-10T03:54:21.4647797Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4656946Z             |                                      ^~~~~~~~~~
+2026-09-10T03:54:21.4657551Z       numpy/core/src/multiarray/scalartypes.c.src:3183:16: error: too few arguments to function ‘_Py_HashDouble’
+2026-09-10T03:54:21.4657738Z        3183 |     hashreal = _Py_HashDouble((double)
+2026-09-10T03:54:21.4657848Z             |                ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4658166Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:23: note: declared here
+2026-09-10T03:54:21.4658365Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4658480Z             |                       ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4658941Z       numpy/core/src/multiarray/scalartypes.c.src:3189:31: error: incompatible type for argument 1 of ‘_Py_HashDouble’
+2026-09-10T03:54:21.4659081Z        3189 |     hashimag = _Py_HashDouble((double)
+2026-09-10T03:54:21.4659209Z             |                               ^~~~~~~~
+2026-09-10T03:54:21.4659322Z             |                               |
+2026-09-10T03:54:21.4659433Z             |                               double
+2026-09-10T03:54:21.4659592Z        3190 |             PyArrayScalar_VAL(obj, C@name@).imag);
+2026-09-10T03:54:21.4659721Z             |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4660361Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:38: note: expected ‘PyObject *’ {aka ‘struct _object *’} but argument is of type ‘double’
+2026-09-10T03:54:21.4660550Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4660680Z             |                                      ^~~~~~~~~~
+2026-09-10T03:54:21.4661112Z       numpy/core/src/multiarray/scalartypes.c.src:3189:16: error: too few arguments to function ‘_Py_HashDouble’
+2026-09-10T03:54:21.4661242Z        3189 |     hashimag = _Py_HashDouble((double)
+2026-09-10T03:54:21.4661360Z             |                ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4661657Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:23: note: declared here
+2026-09-10T03:54:21.4661843Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4661958Z             |                       ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4662477Z       numpy/core/src/multiarray/scalartypes.c.src: In function ‘half_arrtype_hash’:
+2026-09-10T03:54:21.4662930Z       numpy/core/src/multiarray/scalartypes.c.src:3205:27: error: incompatible type for argument 1 of ‘_Py_HashDouble’
+2026-09-10T03:54:21.4663174Z        3205 |     return _Py_HashDouble(npy_half_to_double(PyArrayScalar_VAL(obj, Half)));
+2026-09-10T03:54:21.4663338Z             |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-09-10T03:54:21.4663445Z             |                           |
+2026-09-10T03:54:21.4663554Z             |                           double
+2026-09-10T03:54:21.4664187Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:38: note: expected ‘PyObject *’ {aka ‘struct _object *’} but argument is of type ‘double’
+2026-09-10T03:54:21.4664370Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4664499Z             |                                      ^~~~~~~~~~
+2026-09-10T03:54:21.4664930Z       numpy/core/src/multiarray/scalartypes.c.src:3205:12: error: too few arguments to function ‘_Py_HashDouble’
+2026-09-10T03:54:21.4665177Z        3205 |     return _Py_HashDouble(npy_half_to_double(PyArrayScalar_VAL(obj, Half)));
+2026-09-10T03:54:21.4665283Z             |            ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4665576Z       /opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11/pyhash.h:10:23: note: declared here
+2026-09-10T03:54:21.4665760Z          10 | PyAPI_FUNC(Py_hash_t) _Py_HashDouble(PyObject *, double);
+2026-09-10T03:54:21.4665868Z             |                       ^~~~~~~~~~~~~~
+2026-09-10T03:54:21.4666728Z       numpy/core/src/multiarray/scalartypes.c.src: In function ‘longdouble_arrtype_hash’:
+2026-09-10T03:54:21.4667228Z       numpy/core/src/multiarray/scalartypes.c.src:3176:1: warning: control reaches end of non-void function [-Wreturn-type]
+2026-09-10T03:54:21.4667320Z        3176 | }
+2026-09-10T03:54:21.4667419Z             | ^
+2026-09-10T03:54:21.4667760Z       numpy/core/src/multiarray/scalartypes.c.src: In function ‘float_arrtype_hash’:
+2026-09-10T03:54:21.4668150Z       numpy/core/src/multiarray/scalartypes.c.src:3176:1: warning: control reaches end of non-void function [-Wreturn-type]
+2026-09-10T03:54:21.4668235Z        3176 | }
+2026-09-10T03:54:21.4668321Z             | ^
+2026-09-10T03:54:21.4668628Z       numpy/core/src/multiarray/scalartypes.c.src: In function ‘half_arrtype_hash’:
+2026-09-10T03:54:21.4669002Z       numpy/core/src/multiarray/scalartypes.c.src:3206:1: warning: control reaches end of non-void function [-Wreturn-type]
+2026-09-10T03:54:21.4669093Z        3206 | }
+2026-09-10T03:54:21.4669182Z             | ^
+2026-09-10T03:54:21.4669323Z       gcc: numpy/core/src/multiarray/usertypes.c
+2026-09-10T03:54:21.4669441Z       gcc: numpy/core/src/multiarray/vdot.c
+2026-09-10T03:54:21.4669649Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/npysort/quicksort.c
+2026-09-10T03:54:21.4669854Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/npysort/heapsort.c
+2026-09-10T03:54:21.4669973Z       gcc: numpy/core/src/umath/reduction.c
+2026-09-10T03:54:21.4670157Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/umath/loops.c
+2026-09-10T03:54:21.4670350Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/npysort/radixsort.c
+2026-09-10T03:54:21.4670547Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/npysort/mergesort.c
+2026-09-10T03:54:21.4670741Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/npysort/selection.c
+2026-09-10T03:54:21.4670925Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/npysort/timsort.c
+2026-09-10T03:54:21.4671062Z       gcc: numpy/core/src/multiarray/mapping.c
+2026-09-10T03:54:21.4671250Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/npysort/binsearch.c
+2026-09-10T03:54:21.4671368Z       gcc: numpy/core/src/umath/extobj.c
+2026-09-10T03:54:21.4671555Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/umath/scalarmath.c
+2026-09-10T03:54:21.4671818Z       gcc: numpy/core/src/umath/umathmodule.c
+2026-09-10T03:54:21.4671946Z       gcc: numpy/core/src/common/mem_overlap.c
+2026-09-10T03:54:21.4672073Z       gcc: numpy/core/src/common/npy_longdouble.c
+2026-09-10T03:54:21.4672196Z       gcc: numpy/core/src/common/ucsnarrow.c
+2026-09-10T03:54:21.4672323Z       gcc: numpy/core/src/common/ufunc_override.c
+2026-09-10T03:54:21.4672443Z       gcc: numpy/core/src/common/numpyos.c
+2026-09-10T03:54:21.4672659Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/common/npy_cpu_features.c
+2026-09-10T03:54:21.4672810Z       gcc: numpy/core/src/umath/ufunc_type_resolution.c
+2026-09-10T03:54:21.4672930Z       gcc: numpy/core/src/umath/override.c
+2026-09-10T03:54:21.4673059Z       gcc: numpy/core/src/common/array_assign.c
+2026-09-10T03:54:21.4673239Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/umath/matmul.c
+2026-09-10T03:54:21.4673409Z       gcc: build/src.linux-x86_64-3.11/numpy/core/src/umath/clip.c
+2026-09-10T03:54:21.4673540Z       gcc: numpy/core/src/umath/ufunc_object.c
+2026-09-10T03:54:21.4677698Z       error: Command "gcc -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC -DNPY_INTERNAL_BUILD=1 -DHAVE_NPY_CONFIG_H=1 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE=1 -D_LARGEFILE64_SOURCE=1 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/umath -Inumpy/core/include -Ibuild/src.linux-x86_64-3.11/numpy/core/include/numpy -Ibuild/src.linux-x86_64-3.11/numpy/distutils/include -Inumpy/core/src/common -Inumpy/core/src -Inumpy/core -Inumpy/core/src/npymath -Inumpy/core/src/multiarray -Inumpy/core/src/umath -Inumpy/core/src/npysort -Inumpy/core/src/_simd -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -Ibuild/src.linux-x86_64-3.11/numpy/core/src/common -Ibuild/src.linux-x86_64-3.11/numpy/core/src/npymath -c build/src.linux-x86_64-3.11/numpy/core/src/multiarray/scalartypes.c -o build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core/src/multiarray/scalartypes.o -MMD -MF build/temp.linux-x86_64-3.11/build/src.linux-x86_64-3.11/numpy/core/src/multiarray/scalartypes.o.d -msse -msse2 -msse3" failed with exit status 1
+2026-09-10T03:54:21.4677808Z       
+2026-09-10T03:54:21.4677948Z       ########### EXT COMPILER OPTIMIZATION ###########
+2026-09-10T03:54:21.4678051Z       Platform      :
+2026-09-10T03:54:21.4678153Z         Architecture: x64
+2026-09-10T03:54:21.4678255Z         Compiler    : gcc
+2026-09-10T03:54:21.4678335Z       
+2026-09-10T03:54:21.4678433Z       CPU baseline  :
+2026-09-10T03:54:21.4678530Z         Requested   : 'min'
+2026-09-10T03:54:21.4678647Z         Enabled     : SSE SSE2 SSE3
+2026-09-10T03:54:21.4678781Z         Flags       : -msse -msse2 -msse3
+2026-09-10T03:54:21.4678884Z         Extra checks: none
+2026-09-10T03:54:21.4678971Z       
+2026-09-10T03:54:21.4679066Z       CPU dispatch  :
+2026-09-10T03:54:21.4679186Z         Requested   : 'max -xop -fma4'
+2026-09-10T03:54:21.4679554Z         Enabled     : SSSE3 SSE41 POPCNT SSE42 AVX F16C FMA3 AVX2 AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL
+2026-09-10T03:54:21.4679666Z         Generated   : none
+2026-09-10T03:54:21.4680276Z       CCompilerOpt._cache_write[796] : write cache to path -> /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/build/temp.linux-x86_64-3.11/ccompiler_opt_cache_ext.py
+2026-09-10T03:54:21.4680356Z       
+2026-09-10T03:54:21.4680501Z       ########### CLIB COMPILER OPTIMIZATION ###########
+2026-09-10T03:54:21.4680595Z       Platform      :
+2026-09-10T03:54:21.4680702Z         Architecture: x64
+2026-09-10T03:54:21.4680796Z         Compiler    : gcc
+2026-09-10T03:54:21.4680881Z       
+2026-09-10T03:54:21.4680979Z       CPU baseline  :
+2026-09-10T03:54:21.4681074Z         Requested   : 'min'
+2026-09-10T03:54:21.4681185Z         Enabled     : SSE SSE2 SSE3
+2026-09-10T03:54:21.4681300Z         Flags       : -msse -msse2 -msse3
+2026-09-10T03:54:21.4681404Z         Extra checks: none
+2026-09-10T03:54:21.4681482Z       
+2026-09-10T03:54:21.4681579Z       CPU dispatch  :
+2026-09-10T03:54:21.4681816Z         Requested   : 'max -xop -fma4'
+2026-09-10T03:54:21.4682176Z         Enabled     : SSSE3 SSE41 POPCNT SSE42 AVX F16C FMA3 AVX2 AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL
+2026-09-10T03:54:21.4682279Z         Generated   : none
+2026-09-10T03:54:21.4682872Z       CCompilerOpt._cache_write[796] : write cache to path -> /tmp/pip-install-wxg_kv8r/numpy_b2f989c018714c408676b919a8fbf2f7/build/temp.linux-x86_64-3.11/ccompiler_opt_cache_clib.py
+2026-09-10T03:54:21.4682970Z       [end of output]
+2026-09-10T03:54:21.4683051Z   
+2026-09-10T03:54:21.4683311Z   note: This error originates from a subprocess, and is likely not a problem with pip.
+2026-09-10T03:54:21.4683440Z   ERROR: Failed building wheel for numpy
+2026-09-10T03:54:21.4683674Z error: failed-wheel-build-for-install
+2026-09-10T03:54:21.4683688Z 
+2026-09-10T03:54:21.4683988Z × Failed to build installable wheels for some pyproject.toml based projects
+2026-09-10T03:54:21.4684109Z ╰─> numpy
+2026-09-10T03:54:21.4684214Z Failed to build numpy
+2026-09-10T03:54:21.5449814Z ##[error]Process completed with exit code 1.
+2026-09-10T03:54:21.5613214Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-10T03:54:21.5613363Z Post job cleanup.
+2026-09-10T03:54:21.6517128Z [command]/usr/bin/git version
+2026-09-10T03:54:21.6561460Z git version 2.55.0
+2026-09-10T03:54:21.6603081Z Temporarily overriding HOME='/home/runner/work/_temp/062b5fb1-fb37-4e8f-969c-a0a3d5df1c30' before making global git config changes
+2026-09-10T03:54:21.6604490Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-10T03:54:21.6610341Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T03:54:21.6655408Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-10T03:54:21.6701897Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-10T03:54:21.7017518Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-10T03:54:21.7052584Z http.https://github.com/.extraheader
+2026-09-10T03:54:21.7067357Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-10T03:54:21.7116536Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-10T03:54:21.7367002Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-10T03:54:21.7405914Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-10T03:54:21.7911528Z Cleaning up orphan processes
+2026-09-10T03:54:21.8332981Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,335 @@
+2026-09-09T06:02:50.9745279Z Current runner version: '2.337.0'
+2026-09-09T06:02:50.9768822Z ##[group]Runner Image Provisioner
+2026-09-09T06:02:50.9769712Z Hosted Compute Agent
+2026-09-09T06:02:50.9770404Z Version: 20260828.587
+2026-09-09T06:02:50.9771053Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-09T06:02:50.9771783Z Build Date: 2026-08-28T16:44:25Z
+2026-09-09T06:02:50.9772531Z Worker ID: {20f4eaaf-48c4-406b-9190-f5eb351c6fc2}
+2026-09-09T06:02:50.9773510Z Azure Region: westus
+2026-09-09T06:02:50.9774064Z ##[endgroup]
+2026-09-09T06:02:50.9775772Z ##[group]Operating System
+2026-09-09T06:02:50.9776417Z Ubuntu
+2026-09-09T06:02:50.9776995Z 24.04.4
+2026-09-09T06:02:50.9777556Z LTS
+2026-09-09T06:02:50.9778088Z ##[endgroup]
+2026-09-09T06:02:50.9778747Z ##[group]Runner Image
+2026-09-09T06:02:50.9779334Z Image: ubuntu-24.04
+2026-09-09T06:02:50.9779927Z Version: 20260831.293.1
+2026-09-09T06:02:50.9781206Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+2026-09-09T06:02:50.9783058Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+2026-09-09T06:02:50.9784069Z ##[endgroup]
+2026-09-09T06:02:50.9785318Z ##[group]GITHUB_TOKEN Permissions
+2026-09-09T06:02:50.9787460Z Contents: read
+2026-09-09T06:02:50.9788140Z Metadata: read
+2026-09-09T06:02:50.9788726Z Packages: read
+2026-09-09T06:02:50.9789285Z ##[endgroup]
+2026-09-09T06:02:50.9791661Z Secret source: Actions
+2026-09-09T06:02:50.9793196Z Prepare workflow directory
+2026-09-09T06:02:51.0351216Z Prepare all required actions
+2026-09-09T06:02:51.0398107Z Getting action download info
+2026-09-09T06:02:51.3675643Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-09-09T06:02:51.5012163Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-09-09T06:02:51.6679327Z Complete job name: Run Tests
+2026-09-09T06:02:51.7351237Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T06:02:51.7359493Z ##[group]Run actions/checkout@v4
+2026-09-09T06:02:51.7360182Z with:
+2026-09-09T06:02:51.7360624Z   repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T06:02:51.7364425Z   token: ***
+2026-09-09T06:02:51.7364851Z   ssh-strict: true
+2026-09-09T06:02:51.7365251Z   ssh-user: git
+2026-09-09T06:02:51.7365662Z   persist-credentials: true
+2026-09-09T06:02:51.7366113Z   clean: true
+2026-09-09T06:02:51.7366534Z   sparse-checkout-cone-mode: true
+2026-09-09T06:02:51.7367051Z   fetch-depth: 1
+2026-09-09T06:02:51.7367458Z   fetch-tags: false
+2026-09-09T06:02:51.7367872Z   show-progress: true
+2026-09-09T06:02:51.7368281Z   lfs: false
+2026-09-09T06:02:51.7368699Z   submodules: false
+2026-09-09T06:02:51.7369113Z   set-safe-directory: true
+2026-09-09T06:02:51.7369585Z   allow-unsafe-pr-checkout: false
+2026-09-09T06:02:51.7370320Z env:
+2026-09-09T06:02:51.7370872Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T06:02:51.7371525Z ##[endgroup]
+2026-09-09T06:02:51.8299862Z Syncing repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T06:02:51.8301762Z ##[group]Getting Git version info
+2026-09-09T06:02:51.8302838Z Working directory is '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T06:02:51.8323460Z [command]/usr/bin/git version
+2026-09-09T06:02:51.8427514Z git version 2.55.0
+2026-09-09T06:02:51.8452535Z ##[endgroup]
+2026-09-09T06:02:51.8469750Z Temporarily overriding HOME='/home/runner/work/_temp/191f2fbd-bf27-42b8-9ec5-2a1cbc28da2e' before making global git config changes
+2026-09-09T06:02:51.8471986Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T06:02:51.8475532Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T06:02:51.8521126Z Deleting the contents of '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T06:02:51.8525051Z ##[group]Initializing the repository
+2026-09-09T06:02:51.8530162Z [command]/usr/bin/git init /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T06:02:51.8622169Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-09-09T06:02:51.8624186Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-09-09T06:02:51.8625257Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-09-09T06:02:51.8625994Z hint: call:
+2026-09-09T06:02:51.8626384Z hint:
+2026-09-09T06:02:51.8626896Z hint: 	git config --global init.defaultBranch <name>
+2026-09-09T06:02:51.8627507Z hint:
+2026-09-09T06:02:51.8628113Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-09-09T06:02:51.8629043Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-09-09T06:02:51.8629782Z hint:
+2026-09-09T06:02:51.8630194Z hint: 	git branch -m <name>
+2026-09-09T06:02:51.8630717Z hint:
+2026-09-09T06:02:51.8631342Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-09-09T06:02:51.8637324Z Initialized empty Git repository in /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/.git/
+2026-09-09T06:02:51.8647226Z [command]/usr/bin/git remote add origin https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T06:02:51.8690399Z ##[endgroup]
+2026-09-09T06:02:51.8691446Z ##[group]Disabling automatic garbage collection
+2026-09-09T06:02:51.8694662Z [command]/usr/bin/git config --local gc.auto 0
+2026-09-09T06:02:51.8725544Z ##[endgroup]
+2026-09-09T06:02:51.8726276Z ##[group]Setting up auth
+2026-09-09T06:02:51.8734234Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T06:02:51.8781661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T06:02:51.9118498Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T06:02:51.9158181Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T06:02:51.9394328Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T06:02:51.9434250Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T06:02:51.9677068Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-09-09T06:02:51.9716201Z ##[endgroup]
+2026-09-09T06:02:51.9717725Z ##[group]Fetching the repository
+2026-09-09T06:02:51.9728017Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +68a392488038972ec84d8c7cde2e1704a6e210c7:refs/remotes/origin/fix/ai-config-conf_01-t2-080243
+2026-09-09T06:02:52.9402372Z From https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T06:02:52.9405216Z  * [new ref]         68a392488038972ec84d8c7cde2e1704a6e210c7 -> origin/fix/ai-config-conf_01-t2-080243
+2026-09-09T06:02:52.9409765Z ##[endgroup]
+2026-09-09T06:02:52.9411370Z ##[group]Determining the checkout info
+2026-09-09T06:02:52.9414070Z ##[endgroup]
+2026-09-09T06:02:52.9421593Z [command]/usr/bin/git sparse-checkout disable
+2026-09-09T06:02:52.9476889Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-09-09T06:02:52.9513181Z ##[group]Checking out the ref
+2026-09-09T06:02:52.9518496Z [command]/usr/bin/git checkout --progress --force -B fix/ai-config-conf_01-t2-080243 refs/remotes/origin/fix/ai-config-conf_01-t2-080243
+2026-09-09T06:02:52.9941564Z Switched to a new branch 'fix/ai-config-conf_01-t2-080243'
+2026-09-09T06:02:52.9949413Z branch 'fix/ai-config-conf_01-t2-080243' set up to track 'origin/fix/ai-config-conf_01-t2-080243'.
+2026-09-09T06:02:52.9954210Z ##[endgroup]
+2026-09-09T06:02:52.9999284Z [command]/usr/bin/git log -1 --format=%H
+2026-09-09T06:02:53.0026577Z 68a392488038972ec84d8c7cde2e1704a6e210c7
+2026-09-09T06:02:53.0379950Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T06:02:53.0385236Z ##[group]Run actions/setup-python@v5
+2026-09-09T06:02:53.0386435Z with:
+2026-09-09T06:02:53.0387384Z   python-version: 3.11
+2026-09-09T06:02:53.0388455Z   check-latest: false
+2026-09-09T06:02:53.0397469Z   token: ***
+2026-09-09T06:02:53.0398481Z   update-environment: true
+2026-09-09T06:02:53.0399636Z   allow-prereleases: false
+2026-09-09T06:02:53.0400769Z   freethreaded: false
+2026-09-09T06:02:53.0401787Z env:
+2026-09-09T06:02:53.0403556Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T06:02:53.0405120Z ##[endgroup]
+2026-09-09T06:02:53.1704618Z ##[group]Installed versions
+2026-09-09T06:02:53.1795175Z (node:2260) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T06:02:53.1798806Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T06:02:53.1800468Z Successfully set up CPython (3.11.16)
+2026-09-09T06:02:53.1802276Z ##[endgroup]
+2026-09-09T06:02:53.1991553Z ##[group]Run python -m pip install --upgrade pip
+2026-09-09T06:02:53.1993364Z [36;1mpython -m pip install --upgrade pip[0m
+2026-09-09T06:02:53.1994691Z [36;1mpip install -r requirements.txt[0m
+2026-09-09T06:02:53.2049215Z shell: /usr/bin/bash -e {0}
+2026-09-09T06:02:53.2050284Z env:
+2026-09-09T06:02:53.2051503Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T06:02:53.2053624Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T06:02:53.2057144Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-09T06:02:53.2059883Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T06:02:53.2062380Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T06:02:53.2065127Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T06:02:53.2067726Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-09T06:02:53.2069192Z ##[endgroup]
+2026-09-09T06:02:53.7949362Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages (26.2.1)
+2026-09-09T06:02:54.4802836Z Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+2026-09-09T06:02:54.6399167Z   Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+2026-09-09T06:02:54.6956599Z Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+2026-09-09T06:02:54.7374855Z   Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+2026-09-09T06:02:55.0917060Z Collecting numpy==1.23.5 (from -r requirements.txt (line 3))
+2026-09-09T06:02:55.1341886Z   Downloading numpy-1.23.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.3 kB)
+2026-09-09T06:02:55.2723612Z Collecting pandas==2.0.3 (from -r requirements.txt (line 4))
+2026-09-09T06:02:55.3138441Z   Downloading pandas-2.0.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+2026-09-09T06:02:55.4786300Z Collecting scipy==1.11.0 (from -r requirements.txt (line 5))
+2026-09-09T06:02:55.5218371Z   Downloading scipy-1.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (59 kB)
+2026-09-09T06:02:55.6004704Z Collecting iniconfig (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T06:02:55.6417564Z   Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+2026-09-09T06:02:55.7049283Z Collecting packaging (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T06:02:55.7463119Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-09-09T06:02:55.7958686Z Collecting pluggy<2.0,>=0.12 (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T06:02:55.8370871Z   Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+2026-09-09T06:02:56.2537749Z Collecting coverage>=5.2.1 (from coverage[toml]>=5.2.1->pytest-cov==4.1.0->-r requirements.txt (line 2))
+2026-09-09T06:02:56.2952512Z   Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.6 kB)
+2026-09-09T06:02:56.3468284Z Collecting python-dateutil>=2.8.2 (from pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-09T06:02:56.3879914Z   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+2026-09-09T06:02:56.4695498Z Collecting pytz>=2020.1 (from pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-09T06:02:56.5111995Z   Downloading pytz-2026.3.post1-py2.py3-none-any.whl.metadata (22 kB)
+2026-09-09T06:02:56.5646681Z Collecting tzdata>=2022.1 (from pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-09T06:02:56.6060111Z   Downloading tzdata-2026.3-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-09-09T06:02:56.6595387Z Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-09T06:02:56.7019604Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-09-09T06:02:56.7066052Z WARNING: The candidate selected for download or install is a yanked version: 'scipy' candidate (version 1.11.0 at https://files.pythonhosted.org/packages/27/10/985c0902929a424c8e0483f16ee54f92fc5e4fa07fbd83a36f3aa469b3fe/scipy-1.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from https://pypi.org/simple/scipy/) (requires-python:<3.13,>=3.9))
+2026-09-09T06:02:56.7069153Z Reason for being yanked: License Violation
+2026-09-09T06:02:56.7497300Z Downloading pytest-7.4.0-py3-none-any.whl (323 kB)
+2026-09-09T06:02:56.8530204Z Downloading pytest_cov-4.1.0-py3-none-any.whl (21 kB)
+2026-09-09T06:02:56.8987009Z Downloading numpy-1.23.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.1 MB)
+2026-09-09T06:02:57.2774906Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.1/17.1 MB 45.8 MB/s  0:00:00
+2026-09-09T06:02:57.3206857Z Downloading pandas-2.0.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
+2026-09-09T06:02:57.3825427Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.2/12.2 MB 201.9 MB/s  0:00:00
+2026-09-09T06:02:57.4245157Z Downloading scipy-1.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (36.2 MB)
+2026-09-09T06:02:57.5919886Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.2/36.2 MB 218.1 MB/s  0:00:00
+2026-09-09T06:02:57.6339926Z Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-09-09T06:02:57.6793317Z Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (255 kB)
+2026-09-09T06:02:57.7233729Z Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+2026-09-09T06:02:57.7676745Z Downloading pytz-2026.3.post1-py2.py3-none-any.whl (508 kB)
+2026-09-09T06:02:57.8123200Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-09-09T06:02:57.8559814Z Downloading tzdata-2026.3-py2.py3-none-any.whl (348 kB)
+2026-09-09T06:02:57.9000549Z Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-09-09T06:02:57.9442311Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-09-09T06:02:58.1043294Z Installing collected packages: pytz, tzdata, six, pluggy, packaging, numpy, iniconfig, coverage, scipy, python-dateutil, pytest, pytest-cov, pandas
+2026-09-09T06:03:06.3859446Z 
+2026-09-09T06:03:06.3873637Z Successfully installed coverage-7.16.0 iniconfig-2.3.0 numpy-1.23.5 packaging-26.3 pandas-2.0.3 pluggy-1.6.0 pytest-7.4.0 pytest-cov-4.1.0 python-dateutil-2.9.0.post0 pytz-2026.3.post1 scipy-1.11.0 six-1.17.0 tzdata-2026.3
+2026-09-09T06:03:06.4517669Z ##[group]Run pytest tests/ -v --cov=src --cov-report=term-missing
+2026-09-09T06:03:06.4518289Z [36;1mpytest tests/ -v --cov=src --cov-report=term-missing[0m
+2026-09-09T06:03:06.4554115Z shell: /usr/bin/bash -e {0}
+2026-09-09T06:03:06.4554343Z env:
+2026-09-09T06:03:06.4554630Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T06:03:06.4555052Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T06:03:06.4555445Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-09T06:03:06.4555855Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T06:03:06.4556226Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T06:03:06.4556570Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T06:03:06.4556924Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-09T06:03:06.4557223Z ##[endgroup]
+2026-09-09T06:03:06.8500461Z ============================= test session starts ==============================
+2026-09-09T06:03:06.8501849Z platform linux -- Python 3.11.16, pytest-7.4.0, pluggy-1.6.0 -- /opt/hostedtoolcache/Python/3.11.16/x64/bin/python
+2026-09-09T06:03:06.8503380Z cachedir: .pytest_cache
+2026-09-09T06:03:06.8504090Z rootdir: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T06:03:06.8504863Z plugins: cov-4.1.0
+2026-09-09T06:03:07.0620383Z collecting ... collected 60 items
+2026-09-09T06:03:07.0620805Z 
+2026-09-09T06:03:07.0639862Z tests/test_api.py::test_status_code PASSED                               [  1%]
+2026-09-09T06:03:07.0653119Z tests/test_api.py::test_create_item PASSED                               [  3%]
+2026-09-09T06:03:07.0675095Z tests/test_async.py::test_fetch_data PASSED                              [  5%]
+2026-09-09T06:03:07.0688187Z tests/test_auth.py::test_login PASSED                                    [  6%]
+2026-09-09T06:03:07.0708619Z tests/test_billing_cycle.py::test_hours_between PASSED                   [  8%]
+2026-09-09T06:03:07.0721771Z tests/test_cache.py::test_cache_invalidation PASSED                      [ 10%]
+2026-09-09T06:03:07.0734861Z tests/test_calculator.py::test_add_positivi PASSED                       [ 11%]
+2026-09-09T06:03:07.0747417Z tests/test_calculator.py::test_add_negativi PASSED                       [ 13%]
+2026-09-09T06:03:07.0759748Z tests/test_calculator.py::test_divide_normale PASSED                     [ 15%]
+2026-09-09T06:03:07.0772911Z tests/test_calculator.py::test_divide_per_zero PASSED                    [ 16%]
+2026-09-09T06:03:07.0785855Z tests/test_calculator.py::test_factorial_minore_zero PASSED              [ 18%]
+2026-09-09T06:03:07.0797978Z tests/test_calculator.py::test_factorial_base PASSED                     [ 20%]
+2026-09-09T06:03:07.0810878Z tests/test_calculator.py::test_factorial_normale PASSED                  [ 21%]
+2026-09-09T06:03:07.0827853Z tests/test_concurrent.py::test_thread_safety PASSED                      [ 23%]
+2026-09-09T06:03:07.0844779Z tests/test_config.py::test_load_config PASSED                            [ 25%]
+2026-09-09T06:03:07.0857941Z tests/test_dates.py::test_parse_date PASSED                              [ 26%]
+2026-09-09T06:03:07.0870827Z tests/test_db.py::test_save_record PASSED                                [ 28%]
+2026-09-09T06:03:07.0884328Z tests/test_dedup.py::test_deduplicate_preserves_first PASSED             [ 30%]
+2026-09-09T06:03:07.0919522Z tests/test_export.py::test_write_csv PASSED                              [ 31%]
+2026-09-09T06:03:07.0932792Z tests/test_image_processing.py::test_resize_iterations PASSED            [ 33%]
+2026-09-09T06:03:07.0949062Z tests/test_import.py::test_parse_sample PASSED                           [ 35%]
+2026-09-09T06:03:07.0965992Z tests/test_integration.py::test_process_and_archive PASSED               [ 36%]
+2026-09-09T06:03:07.0982131Z tests/test_integration.py::test_full_pipeline PASSED                     [ 38%]
+2026-09-09T06:03:07.0995772Z tests/test_legacy.py::test_old_behavior PASSED                           [ 40%]
+2026-09-09T06:03:07.1008320Z tests/test_list.py::test_list_length PASSED                              [ 41%]
+2026-09-09T06:03:07.1021922Z tests/test_loader.py::test_load_csv PASSED                               [ 43%]
+2026-09-09T06:03:07.1035259Z tests/test_logger.py::test_second_call_has_only_its_own_entries PASSED   [ 45%]
+2026-09-09T06:03:07.1047440Z tests/test_math.py::test_power PASSED                                    [ 46%]
+2026-09-09T06:03:07.1060537Z tests/test_math.py::test_sum_floats PASSED                               [ 48%]
+2026-09-09T06:03:07.1075399Z tests/test_math.py::test_square[2-4] PASSED                              [ 50%]
+2026-09-09T06:03:07.1089775Z tests/test_math.py::test_square[3-9] PASSED                              [ 51%]
+2026-09-09T06:03:07.1105406Z tests/test_math.py::test_square[4-16] PASSED                             [ 53%]
+2026-09-09T06:03:07.1119398Z tests/test_metrics.py::test_increment_counter PASSED                     [ 55%]
+2026-09-09T06:03:07.1143870Z tests/test_mock.py::test_email_send PASSED                               [ 56%]
+2026-09-09T06:03:07.1156873Z tests/test_models.py::test_user_creation PASSED                          [ 58%]
+2026-09-09T06:03:07.1183679Z tests/test_notify.py::test_send_alert PASSED                             [ 60%]
+2026-09-09T06:03:07.1197567Z tests/test_orders.py::test_create_order PASSED                           [ 61%]
+2026-09-09T06:03:07.1211899Z tests/test_orders.py::test_order_status PASSED                           [ 63%]
+2026-09-09T06:03:07.1225892Z tests/test_parser.py::test_invalid_input PASSED                          [ 65%]
+2026-09-09T06:03:07.1239162Z tests/test_payment.py::test_process_payment PASSED                       [ 66%]
+2026-09-09T06:03:07.1252576Z tests/test_queue.py::test_consumer_processes_message PASSED              [ 68%]
+2026-09-09T06:03:07.1265806Z tests/test_recommender.py::test_ranking_order PASSED                     [ 70%]
+2026-09-09T06:03:07.1279163Z tests/test_recommender.py::test_edge_case_empty_input PASSED             [ 71%]
+2026-09-09T06:03:07.1292420Z tests/test_registry.py::test_registered_plugins PASSED                   [ 73%]
+2026-09-09T06:03:07.1306173Z tests/test_report.py::test_render_summary PASSED                         [ 75%]
+2026-09-09T06:03:07.1321084Z tests/test_reports.py::test_first_export PASSED                          [ 76%]
+2026-09-09T06:03:07.1337076Z tests/test_reports.py::test_final_export PASSED                          [ 78%]
+2026-09-09T06:03:07.1351965Z tests/test_sampler.py::test_sample_distribution PASSED                   [ 80%]
+2026-09-09T06:03:07.1365591Z tests/test_scheduler.py::test_format_local_time PASSED                   [ 81%]
+2026-09-09T06:03:07.1378552Z tests/test_serializer.py::test_json_serialize PASSED                     [ 83%]
+2026-09-09T06:03:07.1391436Z tests/test_service.py::test_get_user PASSED                              [ 85%]
+2026-09-09T06:03:07.1404870Z tests/test_settings.py::test_override_config PASSED                      [ 86%]
+2026-09-09T06:03:07.1417627Z tests/test_settings.py::test_default_config PASSED                       [ 88%]
+2026-09-09T06:03:07.1430873Z tests/test_stats.py::test_variance_calculation PASSED                    [ 90%]
+2026-09-09T06:03:07.1444072Z tests/test_upload.py::test_multipart_upload PASSED                       [ 91%]
+2026-09-09T06:03:07.1457064Z tests/test_utils.py::test_string_upper PASSED                            [ 93%]
+2026-09-09T06:03:07.1470131Z tests/test_validation.py::test_error_message PASSED                      [ 95%]
+2026-09-09T06:03:07.1484456Z tests/test_validator.py::test_email_validation PASSED                    [ 96%]
+2026-09-09T06:03:07.1497788Z tests/test_weather.py::test_get_forecast PASSED                          [ 98%]
+2026-09-09T06:03:07.2077730Z tests/test_worker.py::test_background_task PASSED                        [100%]
+2026-09-09T06:03:07.2078436Z 
+2026-09-09T06:03:07.2078778Z ---------- coverage: platform linux, python 3.11.16-final-0 ----------
+2026-09-09T06:03:07.2079776Z Name                    Stmts   Miss  Cover   Missing
+2026-09-09T06:03:07.2080498Z -----------------------------------------------------
+2026-09-09T06:03:07.2081003Z src/__init__.py             0      0   100%
+2026-09-09T06:03:07.2081461Z src/api.py                  2      0   100%
+2026-09-09T06:03:07.2081961Z src/auth.py                 9      1    89%   14
+2026-09-09T06:03:07.2082429Z src/billing_cycle.py        7      7     0%   1-12
+2026-09-09T06:03:07.2083125Z src/cache.py               15      1    93%   14
+2026-09-09T06:03:07.2083561Z src/calculator.py          14      0   100%
+2026-09-09T06:03:07.2083980Z src/config.py               2      0   100%
+2026-09-09T06:03:07.2084408Z src/counter.py             10      0   100%
+2026-09-09T06:03:07.2084811Z src/db.py                   6      0   100%
+2026-09-09T06:03:07.2085227Z src/dedup.py                3      0   100%
+2026-09-09T06:03:07.2085711Z src/exporter.py             7      0   100%
+2026-09-09T06:03:07.2086212Z src/fetcher.py              4      0   100%
+2026-09-09T06:03:07.2086701Z src/image_cache.py         10      0   100%
+2026-09-09T06:03:07.2087228Z src/importer.py             5      5     0%   1-8
+2026-09-09T06:03:07.2087758Z src/integration_db.py       6      0   100%
+2026-09-09T06:03:07.2088238Z src/legacy.py               2      0   100%
+2026-09-09T06:03:07.2088763Z src/loader.py               4      4     0%   1-7
+2026-09-09T06:03:07.2089279Z src/logger.py               4      0   100%
+2026-09-09T06:03:07.2089765Z src/mailer.py               2      0   100%
+2026-09-09T06:03:07.2090242Z src/metrics.py              8      0   100%
+2026-09-09T06:03:07.2090707Z src/models.py               3      0   100%
+2026-09-09T06:03:07.2091184Z src/orders.py               4      0   100%
+2026-09-09T06:03:07.2091676Z src/parser.py               4      1    75%   5
+2026-09-09T06:03:07.2092183Z src/pipeline.py             3      0   100%
+2026-09-09T06:03:07.2092895Z src/recommender.py          2      0   100%
+2026-09-09T06:03:07.2093400Z src/registry.py             5      0   100%
+2026-09-09T06:03:07.2093895Z src/reports.py             12      1    92%   15
+2026-09-09T06:03:07.2094420Z src/sampler.py              3      0   100%
+2026-09-09T06:03:07.2094910Z src/scheduler.py            3      0   100%
+2026-09-09T06:03:07.2095401Z src/serializer.py           2      0   100%
+2026-09-09T06:03:07.2095877Z src/services.py             5      0   100%
+2026-09-09T06:03:07.2096367Z src/settings.py             1      0   100%
+2026-09-09T06:03:07.2096841Z src/stats.py                3      0   100%
+2026-09-09T06:03:07.2097314Z src/summary.py              2      0   100%
+2026-09-09T06:03:07.2097790Z src/upload.py               6      0   100%
+2026-09-09T06:03:07.2098262Z src/utils.py                2      0   100%
+2026-09-09T06:03:07.2098744Z src/validation.py           6      1    83%   9
+2026-09-09T06:03:07.2099290Z src/validator.py            9      2    78%   8, 12
+2026-09-09T06:03:07.2099832Z src/weather.py              5      1    80%   2
+2026-09-09T06:03:07.2100334Z src/worker.py               5      0   100%
+2026-09-09T06:03:07.2100822Z -----------------------------------------------------
+2026-09-09T06:03:07.2101326Z TOTAL                     205     24    88%
+2026-09-09T06:03:07.2101647Z 
+2026-09-09T06:03:07.2101655Z 
+2026-09-09T06:03:07.2101898Z ============================== 60 passed in 0.36s ==============================
+2026-09-09T06:03:07.2462868Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T06:03:07.2464154Z Post job cleanup.
+2026-09-09T06:03:07.3595981Z (node:2326) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T06:03:07.3597010Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T06:03:07.3784971Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T06:03:07.3786367Z Post job cleanup.
+2026-09-09T06:03:07.4654476Z [command]/usr/bin/git version
+2026-09-09T06:03:07.4682723Z git version 2.55.0
+2026-09-09T06:03:07.4758685Z Temporarily overriding HOME='/home/runner/work/_temp/211395b5-0b4e-44e7-a1b9-b4c870a41b8a' before making global git config changes
+2026-09-09T06:03:07.4760275Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T06:03:07.4764942Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T06:03:07.4813459Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T06:03:07.4844210Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T06:03:07.5100467Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T06:03:07.5138645Z http.https://github.com/.extraheader
+2026-09-09T06:03:07.5153566Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-09T06:03:07.5183072Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T06:03:07.5439194Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T06:03:07.5481611Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T06:03:07.5867782Z Cleaning up orphan processes
+2026-09-09T06:03:07.6160413Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

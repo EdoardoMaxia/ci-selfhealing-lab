@@ -1,0 +1,568 @@
+2026-09-09T01:35:59.0023915Z Current runner version: '2.337.0'
+2026-09-09T01:35:59.0042921Z ##[group]Runner Image Provisioner
+2026-09-09T01:35:59.0043665Z Hosted Compute Agent
+2026-09-09T01:35:59.0044231Z Version: 20260828.587
+2026-09-09T01:35:59.0044774Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-09T01:35:59.0045370Z Build Date: 2026-08-28T16:44:25Z
+2026-09-09T01:35:59.0045932Z Worker ID: {ed9433b2-3902-4a1a-b2eb-5ea6524207c0}
+2026-09-09T01:35:59.0046491Z Azure Region: centralus
+2026-09-09T01:35:59.0046952Z ##[endgroup]
+2026-09-09T01:35:59.0048189Z ##[group]Operating System
+2026-09-09T01:35:59.0048673Z Ubuntu
+2026-09-09T01:35:59.0049169Z 24.04.4
+2026-09-09T01:35:59.0049761Z LTS
+2026-09-09T01:35:59.0050239Z ##[endgroup]
+2026-09-09T01:35:59.0050692Z ##[group]Runner Image
+2026-09-09T01:35:59.0051165Z Image: ubuntu-24.04
+2026-09-09T01:35:59.0051639Z Version: 20260831.293.1
+2026-09-09T01:35:59.0052604Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+2026-09-09T01:35:59.0053781Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+2026-09-09T01:35:59.0054516Z ##[endgroup]
+2026-09-09T01:35:59.0055440Z ##[group]GITHUB_TOKEN Permissions
+2026-09-09T01:35:59.0057383Z Contents: read
+2026-09-09T01:35:59.0057896Z Metadata: read
+2026-09-09T01:35:59.0058342Z Packages: read
+2026-09-09T01:35:59.0059085Z ##[endgroup]
+2026-09-09T01:35:59.0061149Z Secret source: Actions
+2026-09-09T01:35:59.0062061Z Prepare workflow directory
+2026-09-09T01:35:59.0322842Z Prepare all required actions
+2026-09-09T01:35:59.0357819Z Getting action download info
+2026-09-09T01:35:59.2637080Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-09-09T01:35:59.6295302Z Download action repository 'docker/setup-buildx-action@v3' (SHA:8d2750c68a42422c14e847fe6c8ac0403b4cbd6f)
+2026-09-09T01:36:00.3010192Z Download action repository 'docker/build-push-action@v5' (SHA:ca052bb54ab0790a636c9b5f226502c73d547a25)
+2026-09-09T01:36:01.0434181Z Complete job name: build
+2026-09-09T01:36:01.1003297Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T01:36:01.1011158Z ##[group]Run actions/checkout@v4
+2026-09-09T01:36:01.1012132Z with:
+2026-09-09T01:36:01.1012890Z   repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T01:36:01.1019083Z   token: ***
+2026-09-09T01:36:01.1019918Z   ssh-strict: true
+2026-09-09T01:36:01.1020659Z   ssh-user: git
+2026-09-09T01:36:01.1021414Z   persist-credentials: true
+2026-09-09T01:36:01.1022198Z   clean: true
+2026-09-09T01:36:01.1022959Z   sparse-checkout-cone-mode: true
+2026-09-09T01:36:01.1023816Z   fetch-depth: 1
+2026-09-09T01:36:01.1024537Z   fetch-tags: false
+2026-09-09T01:36:01.1025288Z   show-progress: true
+2026-09-09T01:36:01.1026093Z   lfs: false
+2026-09-09T01:36:01.1026853Z   submodules: false
+2026-09-09T01:36:01.1027622Z   set-safe-directory: true
+2026-09-09T01:36:01.1028484Z   allow-unsafe-pr-checkout: false
+2026-09-09T01:36:01.1029667Z ##[endgroup]
+2026-09-09T01:36:01.1767202Z Syncing repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T01:36:01.1769355Z ##[group]Getting Git version info
+2026-09-09T01:36:01.1770758Z Working directory is '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T01:36:01.1772592Z [command]/usr/bin/git version
+2026-09-09T01:36:01.3572108Z git version 2.55.0
+2026-09-09T01:36:01.3591231Z ##[endgroup]
+2026-09-09T01:36:01.3603772Z Temporarily overriding HOME='/home/runner/work/_temp/1e4dc493-29f5-4fdb-ab22-51501698532f' before making global git config changes
+2026-09-09T01:36:01.3605919Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T01:36:01.3608057Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T01:36:01.3649311Z Deleting the contents of '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T01:36:01.3653271Z ##[group]Initializing the repository
+2026-09-09T01:36:01.3656742Z [command]/usr/bin/git init /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T01:36:01.5077450Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-09-09T01:36:01.5079184Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-09-09T01:36:01.5080980Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-09-09T01:36:01.5082191Z hint: call:
+2026-09-09T01:36:01.5082918Z hint:
+2026-09-09T01:36:01.5083805Z hint: 	git config --global init.defaultBranch <name>
+2026-09-09T01:36:01.5084781Z hint:
+2026-09-09T01:36:01.5085680Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-09-09T01:36:01.5087071Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-09-09T01:36:01.5088300Z hint:
+2026-09-09T01:36:01.5089115Z hint: 	git branch -m <name>
+2026-09-09T01:36:01.5090080Z hint:
+2026-09-09T01:36:01.5091036Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-09-09T01:36:01.5092644Z Initialized empty Git repository in /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/.git/
+2026-09-09T01:36:01.5095399Z [command]/usr/bin/git remote add origin https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T01:36:01.5125433Z ##[endgroup]
+2026-09-09T01:36:01.5126752Z ##[group]Disabling automatic garbage collection
+2026-09-09T01:36:01.5127946Z [command]/usr/bin/git config --local gc.auto 0
+2026-09-09T01:36:01.5150634Z ##[endgroup]
+2026-09-09T01:36:01.5151890Z ##[group]Setting up auth
+2026-09-09T01:36:01.5154842Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T01:36:01.5176619Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T01:36:01.6792090Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T01:36:01.6814729Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T01:36:01.6954437Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T01:36:01.6975467Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T01:36:01.7113724Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-09-09T01:36:01.7220961Z ##[endgroup]
+2026-09-09T01:36:01.7221534Z ##[group]Fetching the repository
+2026-09-09T01:36:01.7227789Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +23ed7b93124a613f65c2868db49fd5f5039f33be:refs/remotes/origin/fix/ai-config-conf_01-t3-033532
+2026-09-09T01:36:03.9897933Z From https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T01:36:03.9898707Z  * [new ref]         23ed7b93124a613f65c2868db49fd5f5039f33be -> origin/fix/ai-config-conf_01-t3-033532
+2026-09-09T01:36:03.9901684Z ##[endgroup]
+2026-09-09T01:36:03.9902123Z ##[group]Determining the checkout info
+2026-09-09T01:36:03.9903570Z ##[endgroup]
+2026-09-09T01:36:03.9909356Z [command]/usr/bin/git sparse-checkout disable
+2026-09-09T01:36:03.9951777Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-09-09T01:36:03.9973669Z ##[group]Checking out the ref
+2026-09-09T01:36:03.9977751Z [command]/usr/bin/git checkout --progress --force -B fix/ai-config-conf_01-t3-033532 refs/remotes/origin/fix/ai-config-conf_01-t3-033532
+2026-09-09T01:36:04.0351229Z Switched to a new branch 'fix/ai-config-conf_01-t3-033532'
+2026-09-09T01:36:04.0355512Z branch 'fix/ai-config-conf_01-t3-033532' set up to track 'origin/fix/ai-config-conf_01-t3-033532'.
+2026-09-09T01:36:04.0360597Z ##[endgroup]
+2026-09-09T01:36:04.0388871Z [command]/usr/bin/git log -1 --format=%H
+2026-09-09T01:36:04.0407689Z 23ed7b93124a613f65c2868db49fd5f5039f33be
+2026-09-09T01:36:04.0573934Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T01:36:04.0575199Z ##[group]Run docker/setup-buildx-action@v3
+2026-09-09T01:36:04.0575420Z with:
+2026-09-09T01:36:04.0575596Z   driver: docker-container
+2026-09-09T01:36:04.0575788Z   use: true
+2026-09-09T01:36:04.0575960Z   keep-state: false
+2026-09-09T01:36:04.0576134Z   cache-binary: true
+2026-09-09T01:36:04.0576307Z   cleanup: true
+2026-09-09T01:36:04.0576487Z   install: false
+2026-09-09T01:36:04.0576654Z ##[endgroup]
+2026-09-09T01:36:04.2255270Z (node:2028) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T01:36:04.2256128Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T01:36:04.2302565Z ##[group]Docker info
+2026-09-09T01:36:04.2328162Z [command]/usr/bin/docker version
+2026-09-09T01:36:04.3736661Z Client: Docker Engine - Community
+2026-09-09T01:36:04.3737034Z  Version:           28.0.4
+2026-09-09T01:36:04.3737295Z  API version:       1.48
+2026-09-09T01:36:04.3737526Z  Go version:        go1.23.7
+2026-09-09T01:36:04.3737756Z  Git commit:        b8034c0
+2026-09-09T01:36:04.3738000Z  Built:             Tue Mar 25 15:07:16 2025
+2026-09-09T01:36:04.3738264Z  OS/Arch:           linux/amd64
+2026-09-09T01:36:04.3738481Z  Context:           default
+2026-09-09T01:36:04.3738620Z 
+2026-09-09T01:36:04.3738754Z Server: Docker Engine - Community
+2026-09-09T01:36:04.3740407Z  Engine:
+2026-09-09T01:36:04.3740631Z   Version:          28.0.4
+2026-09-09T01:36:04.3740858Z   API version:      1.48 (minimum version 1.24)
+2026-09-09T01:36:04.3741075Z   Go version:       go1.23.7
+2026-09-09T01:36:04.3741250Z   Git commit:       6430e49
+2026-09-09T01:36:04.3741456Z   Built:            Tue Mar 25 15:07:16 2025
+2026-09-09T01:36:04.3741661Z   OS/Arch:          linux/amd64
+2026-09-09T01:36:04.3741845Z   Experimental:     false
+2026-09-09T01:36:04.3742039Z  containerd:
+2026-09-09T01:36:04.3742204Z   Version:          v2.3.4
+2026-09-09T01:36:04.3742415Z   GitCommit:        db8809540e1a7a9da5d518876894933ff55692ab
+2026-09-09T01:36:04.3742635Z  runc:
+2026-09-09T01:36:04.3742775Z   Version:          1.4.3
+2026-09-09T01:36:04.3742946Z   GitCommit:        v1.4.3-0-gbb14dabe
+2026-09-09T01:36:04.3743129Z  docker-init:
+2026-09-09T01:36:04.3743274Z   Version:          0.19.0
+2026-09-09T01:36:04.3743438Z   GitCommit:        de40ad0
+2026-09-09T01:36:04.3790305Z [command]/usr/bin/docker info
+2026-09-09T01:36:05.5197027Z Client: Docker Engine - Community
+2026-09-09T01:36:05.5197333Z  Version:    28.0.4
+2026-09-09T01:36:05.5197505Z  Context:    default
+2026-09-09T01:36:05.5197732Z  Debug Mode: false
+2026-09-09T01:36:05.5197915Z  Plugins:
+2026-09-09T01:36:05.5198120Z   buildx: Docker Buildx (Docker Inc.)
+2026-09-09T01:36:05.5198305Z     Version:  v0.36.1
+2026-09-09T01:36:05.5198510Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-09-09T01:36:05.5198801Z   compose: Docker Compose (Docker Inc.)
+2026-09-09T01:36:05.5198991Z     Version:  v2.38.2
+2026-09-09T01:36:05.5199181Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-09-09T01:36:05.5199344Z 
+2026-09-09T01:36:05.5199560Z Server:
+2026-09-09T01:36:05.5199735Z  Containers: 0
+2026-09-09T01:36:05.5199884Z   Running: 0
+2026-09-09T01:36:05.5200039Z   Paused: 0
+2026-09-09T01:36:05.5200177Z   Stopped: 0
+2026-09-09T01:36:05.5200314Z  Images: 6
+2026-09-09T01:36:05.5200521Z  Server Version: 28.0.4
+2026-09-09T01:36:05.5201037Z  Storage Driver: overlay2
+2026-09-09T01:36:05.5201241Z   Backing Filesystem: extfs
+2026-09-09T01:36:05.5201452Z   Supports d_type: true
+2026-09-09T01:36:05.5201646Z   Using metacopy: false
+2026-09-09T01:36:05.5201853Z   Native Overlay Diff: false
+2026-09-09T01:36:05.5202085Z   userxattr: false
+2026-09-09T01:36:05.5202548Z  Logging Driver: json-file
+2026-09-09T01:36:05.5202761Z  Cgroup Driver: systemd
+2026-09-09T01:36:05.5202944Z  Cgroup Version: 2
+2026-09-09T01:36:05.5203135Z  Plugins:
+2026-09-09T01:36:05.5203316Z   Volume: local
+2026-09-09T01:36:05.5203552Z   Network: bridge host ipvlan macvlan null overlay
+2026-09-09T01:36:05.5203905Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-09-09T01:36:05.5204220Z  Swarm: inactive
+2026-09-09T01:36:05.5204435Z  Runtimes: io.containerd.runc.v2 runc
+2026-09-09T01:36:05.5204769Z  Default Runtime: runc
+2026-09-09T01:36:05.5205089Z  Init Binary: docker-init
+2026-09-09T01:36:05.5205367Z  containerd version: db8809540e1a7a9da5d518876894933ff55692ab
+2026-09-09T01:36:05.5205640Z  runc version: v1.4.3-0-gbb14dabe
+2026-09-09T01:36:05.5205840Z  init version: de40ad0
+2026-09-09T01:36:05.5206012Z  Security Options:
+2026-09-09T01:36:05.5206178Z   apparmor
+2026-09-09T01:36:05.5206334Z   seccomp
+2026-09-09T01:36:05.5206497Z    Profile: builtin
+2026-09-09T01:36:05.5206706Z   cgroupns
+2026-09-09T01:36:05.5206900Z  Kernel Version: 6.17.0-1022-azure
+2026-09-09T01:36:05.5207125Z  Operating System: Ubuntu 24.04.4 LTS
+2026-09-09T01:36:05.5207344Z  OSType: linux
+2026-09-09T01:36:05.5207526Z  Architecture: x86_64
+2026-09-09T01:36:05.5207708Z  CPUs: 4
+2026-09-09T01:36:05.5207880Z  Total Memory: 15.61GiB
+2026-09-09T01:36:05.5208078Z  Name: runnervmejwal
+2026-09-09T01:36:05.5208276Z  ID: 02d77f28-5fe8-4751-adeb-1ee06e2a3270
+2026-09-09T01:36:05.5208511Z  Docker Root Dir: /var/lib/docker
+2026-09-09T01:36:05.5208718Z  Debug Mode: false
+2026-09-09T01:36:05.5208893Z  Username: githubactions
+2026-09-09T01:36:05.5209098Z  Experimental: false
+2026-09-09T01:36:05.5209291Z  Insecure Registries:
+2026-09-09T01:36:05.5214042Z   ::1/128
+2026-09-09T01:36:05.5214273Z   127.0.0.0/8
+2026-09-09T01:36:05.5214474Z  Live Restore Enabled: false
+2026-09-09T01:36:05.5214621Z 
+2026-09-09T01:36:05.5215149Z ##[endgroup]
+2026-09-09T01:36:05.9000512Z ##[group]Buildx version
+2026-09-09T01:36:05.9019910Z [command]/usr/bin/docker buildx version
+2026-09-09T01:36:05.9495687Z github.com/docker/buildx v0.36.1 1d8dde89b8aba914e05e45366770736fea1fd690
+2026-09-09T01:36:05.9511162Z ##[endgroup]
+2026-09-09T01:36:05.9646547Z ##[group]Inspecting default docker context
+2026-09-09T01:36:05.9751335Z [
+2026-09-09T01:36:05.9751557Z   {
+2026-09-09T01:36:05.9751733Z     "Name": "default",
+2026-09-09T01:36:05.9751928Z     "Metadata": {},
+2026-09-09T01:36:05.9752107Z     "Endpoints": {
+2026-09-09T01:36:05.9752299Z       "docker": {
+2026-09-09T01:36:05.9752526Z         "Host": "unix:///var/run/docker.sock",
+2026-09-09T01:36:05.9752773Z         "SkipTLSVerify": false
+2026-09-09T01:36:05.9752952Z       }
+2026-09-09T01:36:05.9753116Z     },
+2026-09-09T01:36:05.9753260Z     "TLSMaterial": {},
+2026-09-09T01:36:05.9753413Z     "Storage": {
+2026-09-09T01:36:05.9753596Z       "MetadataPath": "<IN MEMORY>",
+2026-09-09T01:36:05.9753785Z       "TLSPath": "<IN MEMORY>"
+2026-09-09T01:36:05.9753941Z     }
+2026-09-09T01:36:05.9754095Z   }
+2026-09-09T01:36:05.9754247Z ]
+2026-09-09T01:36:05.9754573Z ##[endgroup]
+2026-09-09T01:36:05.9754865Z ##[group]Creating a new builder instance
+2026-09-09T01:36:06.6972089Z [command]/usr/bin/docker buildx create --name builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff --driver docker-container --buildkitd-flags --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --use
+2026-09-09T01:36:06.8584494Z builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff
+2026-09-09T01:36:06.8600535Z ##[endgroup]
+2026-09-09T01:36:06.8600943Z ##[group]Booting builder
+2026-09-09T01:36:06.8632177Z [command]/usr/bin/docker buildx inspect --bootstrap --builder builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff
+2026-09-09T01:36:06.9014377Z #1 [internal] booting buildkit
+2026-09-09T01:36:07.0521397Z #1 pulling image moby/buildkit:buildx-stable-1
+2026-09-09T01:36:13.2721344Z #1 pulling image moby/buildkit:buildx-stable-1 6.4s done
+2026-09-09T01:36:13.4234474Z #1 creating container buildx_buildkit_builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff0
+2026-09-09T01:36:14.5250003Z #1 creating container buildx_buildkit_builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff0 1.3s done
+2026-09-09T01:36:14.5273724Z #1 DONE 7.6s
+2026-09-09T01:36:14.5520141Z Name:          builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff
+2026-09-09T01:36:14.5527280Z Driver:        docker-container
+2026-09-09T01:36:14.5527734Z Last Activity: 2026-09-09 01:36:06 +0000 UTC
+2026-09-09T01:36:14.5527955Z 
+2026-09-09T01:36:14.5528026Z Nodes:
+2026-09-09T01:36:14.5528267Z Name:                  builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff0
+2026-09-09T01:36:14.5528614Z Endpoint:              unix:///var/run/docker.sock
+2026-09-09T01:36:14.5528888Z Status:                running
+2026-09-09T01:36:14.5529505Z BuildKit daemon flags: --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+2026-09-09T01:36:14.5530013Z BuildKit version:      v0.32.2
+2026-09-09T01:36:14.5530385Z Platforms:             linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/amd64/v4, linux/386
+2026-09-09T01:36:14.5530672Z Labels:
+2026-09-09T01:36:14.5530981Z  org.mobyproject.buildkit.worker.executor:         oci
+2026-09-09T01:36:14.5531408Z  org.mobyproject.buildkit.worker.hostname:         a9b65641fc0b
+2026-09-09T01:36:14.5531792Z  org.mobyproject.buildkit.worker.network:          host
+2026-09-09T01:36:14.5532191Z  org.mobyproject.buildkit.worker.oci.process-mode: sandbox
+2026-09-09T01:36:14.5532593Z  org.mobyproject.buildkit.worker.selinux.enabled:  false
+2026-09-09T01:36:14.5532988Z  org.mobyproject.buildkit.worker.snapshotter:      overlayfs
+2026-09-09T01:36:14.5533319Z GC Policy rule#0:
+2026-09-09T01:36:14.5533523Z  All:            false
+2026-09-09T01:36:14.5533867Z  Filters:        type==source.local type==exec.cachemount type==source.git.checkout
+2026-09-09T01:36:14.5534239Z  Keep Duration:  48h0m0s
+2026-09-09T01:36:14.5534443Z  Max Used Space: 488.3MiB
+2026-09-09T01:36:14.5534663Z GC Policy rule#1:
+2026-09-09T01:36:14.5534854Z  All:            false
+2026-09-09T01:36:14.5535087Z  Keep Duration:  1440h0m0s
+2026-09-09T01:36:14.5535291Z  Reserved Space: 9.313GiB
+2026-09-09T01:36:14.5535543Z  Max Used Space: 93.13GiB
+2026-09-09T01:36:14.5535756Z  Min Free Space: 27.01GiB
+2026-09-09T01:36:14.5535952Z GC Policy rule#2:
+2026-09-09T01:36:14.5536121Z  All:            false
+2026-09-09T01:36:14.5536310Z  Reserved Space: 9.313GiB
+2026-09-09T01:36:14.5536532Z  Max Used Space: 93.13GiB
+2026-09-09T01:36:14.5536742Z  Min Free Space: 27.01GiB
+2026-09-09T01:36:14.5536929Z GC Policy rule#3:
+2026-09-09T01:36:14.5537098Z  All:            true
+2026-09-09T01:36:14.5537289Z  Reserved Space: 9.313GiB
+2026-09-09T01:36:14.5537493Z  Max Used Space: 93.13GiB
+2026-09-09T01:36:14.5537699Z  Min Free Space: 27.01GiB
+2026-09-09T01:36:14.5549021Z ##[endgroup]
+2026-09-09T01:36:14.6314641Z ##[group]Inspect builder
+2026-09-09T01:36:14.6316879Z {
+2026-09-09T01:36:14.6317259Z   "nodes": [
+2026-09-09T01:36:14.6317446Z     {
+2026-09-09T01:36:14.6318766Z       "name": "builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff0",
+2026-09-09T01:36:14.6319125Z       "endpoint": "unix:///var/run/docker.sock",
+2026-09-09T01:36:14.6319361Z       "status": "running",
+2026-09-09T01:36:14.6320188Z       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+2026-09-09T01:36:14.6320609Z       "buildkit": "v0.32.2",
+2026-09-09T01:36:14.6320870Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/386",
+2026-09-09T01:36:14.6321141Z       "features": {
+2026-09-09T01:36:14.6321363Z         "Automatically load images to the Docker Engine image store": true,
+2026-09-09T01:36:14.6321639Z         "Cache export": true,
+2026-09-09T01:36:14.6321816Z         "Direct push": true,
+2026-09-09T01:36:14.6322222Z         "Docker exporter": true,
+2026-09-09T01:36:14.6322411Z         "Multi-platform build": true,
+2026-09-09T01:36:14.6322602Z         "OCI exporter": true
+2026-09-09T01:36:14.6322771Z       },
+2026-09-09T01:36:14.6322909Z       "labels": {
+2026-09-09T01:36:14.6323273Z         "org.mobyproject.buildkit.worker.executor": "oci",
+2026-09-09T01:36:14.6323632Z         "org.mobyproject.buildkit.worker.hostname": "a9b65641fc0b",
+2026-09-09T01:36:14.6323925Z         "org.mobyproject.buildkit.worker.network": "host",
+2026-09-09T01:36:14.6324213Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+2026-09-09T01:36:14.6324524Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+2026-09-09T01:36:14.6324874Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+2026-09-09T01:36:14.6325106Z       },
+2026-09-09T01:36:14.6325244Z       "gcPolicy": [
+2026-09-09T01:36:14.6325394Z         {
+2026-09-09T01:36:14.6325534Z           "all": false,
+2026-09-09T01:36:14.6325728Z           "filter": [
+2026-09-09T01:36:14.6325969Z             "type==source.local type==exec.cachemount type==source.git.checkout"
+2026-09-09T01:36:14.6326220Z           ],
+2026-09-09T01:36:14.6326412Z           "keepDuration": "48h0m0s",
+2026-09-09T01:36:14.6326608Z           "maxUsedSpace": "488.3MiB"
+2026-09-09T01:36:14.6326784Z         },
+2026-09-09T01:36:14.6326916Z         {
+2026-09-09T01:36:14.6327047Z           "all": false,
+2026-09-09T01:36:14.6327214Z           "keepDuration": "1440h0m0s",
+2026-09-09T01:36:14.6327431Z           "reservedSpace": "9.313GiB",
+2026-09-09T01:36:14.6327622Z           "maxUsedSpace": "93.13GiB",
+2026-09-09T01:36:14.6327825Z           "minFreeSpace": "27.01GiB"
+2026-09-09T01:36:14.6328044Z         },
+2026-09-09T01:36:14.6328188Z         {
+2026-09-09T01:36:14.6328372Z           "all": false,
+2026-09-09T01:36:14.6328558Z           "reservedSpace": "9.313GiB",
+2026-09-09T01:36:14.6328736Z           "maxUsedSpace": "93.13GiB",
+2026-09-09T01:36:14.6328925Z           "minFreeSpace": "27.01GiB"
+2026-09-09T01:36:14.6329086Z         },
+2026-09-09T01:36:14.6329211Z         {
+2026-09-09T01:36:14.6329342Z           "all": true,
+2026-09-09T01:36:14.6330884Z           "reservedSpace": "9.313GiB",
+2026-09-09T01:36:14.6331131Z           "maxUsedSpace": "93.13GiB",
+2026-09-09T01:36:14.6331495Z           "minFreeSpace": "27.01GiB"
+2026-09-09T01:36:14.6331681Z         }
+2026-09-09T01:36:14.6331849Z       ]
+2026-09-09T01:36:14.6332012Z     }
+2026-09-09T01:36:14.6332159Z   ],
+2026-09-09T01:36:14.6332376Z   "name": "builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff",
+2026-09-09T01:36:14.6332679Z   "driver": "docker-container",
+2026-09-09T01:36:14.6332938Z   "lastActivity": "2026-09-09T01:36:06.000Z"
+2026-09-09T01:36:14.6333196Z }
+2026-09-09T01:36:14.6333582Z ##[endgroup]
+2026-09-09T01:36:14.6333870Z ##[group]BuildKit version
+2026-09-09T01:36:14.6334120Z builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff0: v0.32.2
+2026-09-09T01:36:14.6334447Z ##[endgroup]
+2026-09-09T01:36:14.6473605Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T01:36:14.6474506Z ##[group]Run docker/build-push-action@v5
+2026-09-09T01:36:14.6474721Z with:
+2026-09-09T01:36:14.6474912Z   context: ./app
+2026-09-09T01:36:14.6475068Z   file: ./app/Dockerfile
+2026-09-09T01:36:14.6475234Z   push: false
+2026-09-09T01:36:14.6475380Z   tags: my-image:latest
+2026-09-09T01:36:14.6475539Z   load: false
+2026-09-09T01:36:14.6475680Z   no-cache: false
+2026-09-09T01:36:14.6475925Z   pull: false
+2026-09-09T01:36:14.6477714Z   github-token: ***
+2026-09-09T01:36:14.6477917Z ##[endgroup]
+2026-09-09T01:36:14.8015010Z (node:2518) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T01:36:14.8015821Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T01:36:14.8026657Z ##[group]GitHub Actions runtime token ACs
+2026-09-09T01:36:14.8031412Z refs/heads/fix/ai-config-conf_01-t3-033532: read/write
+2026-09-09T01:36:14.8031734Z refs/heads/main: read
+2026-09-09T01:36:14.8032298Z ##[endgroup]
+2026-09-09T01:36:14.8032655Z ##[group]Docker info
+2026-09-09T01:36:14.8057963Z [command]/usr/bin/docker version
+2026-09-09T01:36:14.8230750Z Client: Docker Engine - Community
+2026-09-09T01:36:14.8231115Z  Version:           28.0.4
+2026-09-09T01:36:14.8231446Z  API version:       1.48
+2026-09-09T01:36:14.8231847Z  Go version:        go1.23.7
+2026-09-09T01:36:14.8232130Z  Git commit:        b8034c0
+2026-09-09T01:36:14.8232418Z  Built:             Tue Mar 25 15:07:16 2025
+2026-09-09T01:36:14.8232685Z  OS/Arch:           linux/amd64
+2026-09-09T01:36:14.8232959Z  Context:           default
+2026-09-09T01:36:14.8233111Z 
+2026-09-09T01:36:14.8233255Z Server: Docker Engine - Community
+2026-09-09T01:36:14.8233506Z  Engine:
+2026-09-09T01:36:14.8233724Z   Version:          28.0.4
+2026-09-09T01:36:14.8233968Z   API version:      1.48 (minimum version 1.24)
+2026-09-09T01:36:14.8234221Z   Go version:       go1.23.7
+2026-09-09T01:36:14.8234521Z   Git commit:       6430e49
+2026-09-09T01:36:14.8234765Z   Built:            Tue Mar 25 15:07:16 2025
+2026-09-09T01:36:14.8235067Z   OS/Arch:          linux/amd64
+2026-09-09T01:36:14.8235298Z   Experimental:     false
+2026-09-09T01:36:14.8235510Z  containerd:
+2026-09-09T01:36:14.8235767Z   Version:          v2.3.4
+2026-09-09T01:36:14.8236069Z   GitCommit:        db8809540e1a7a9da5d518876894933ff55692ab
+2026-09-09T01:36:14.8236363Z  runc:
+2026-09-09T01:36:14.8236569Z   Version:          1.4.3
+2026-09-09T01:36:14.8236804Z   GitCommit:        v1.4.3-0-gbb14dabe
+2026-09-09T01:36:14.8237105Z  docker-init:
+2026-09-09T01:36:14.8237306Z   Version:          0.19.0
+2026-09-09T01:36:14.8237526Z   GitCommit:        de40ad0
+2026-09-09T01:36:14.8266260Z [command]/usr/bin/docker info
+2026-09-09T01:36:14.9545242Z Client: Docker Engine - Community
+2026-09-09T01:36:14.9545676Z  Version:    28.0.4
+2026-09-09T01:36:14.9546036Z  Context:    default
+2026-09-09T01:36:14.9546297Z  Debug Mode: false
+2026-09-09T01:36:14.9546614Z  Plugins:
+2026-09-09T01:36:14.9546887Z   buildx: Docker Buildx (Docker Inc.)
+2026-09-09T01:36:14.9547229Z     Version:  v0.36.1
+2026-09-09T01:36:14.9547528Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+2026-09-09T01:36:14.9547829Z   compose: Docker Compose (Docker Inc.)
+2026-09-09T01:36:14.9548213Z     Version:  v2.38.2
+2026-09-09T01:36:14.9548542Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+2026-09-09T01:36:14.9548802Z 
+2026-09-09T01:36:14.9548970Z Server:
+2026-09-09T01:36:14.9549225Z  Containers: 1
+2026-09-09T01:36:14.9549778Z   Running: 1
+2026-09-09T01:36:14.9550077Z   Paused: 0
+2026-09-09T01:36:14.9550339Z   Stopped: 0
+2026-09-09T01:36:14.9550654Z  Images: 7
+2026-09-09T01:36:14.9550910Z  Server Version: 28.0.4
+2026-09-09T01:36:14.9551511Z  Storage Driver: overlay2
+2026-09-09T01:36:14.9551854Z   Backing Filesystem: extfs
+2026-09-09T01:36:14.9552222Z   Supports d_type: true
+2026-09-09T01:36:14.9552495Z   Using metacopy: false
+2026-09-09T01:36:14.9552776Z   Native Overlay Diff: false
+2026-09-09T01:36:14.9553087Z   userxattr: false
+2026-09-09T01:36:14.9553373Z  Logging Driver: json-file
+2026-09-09T01:36:14.9553689Z  Cgroup Driver: systemd
+2026-09-09T01:36:14.9553939Z  Cgroup Version: 2
+2026-09-09T01:36:14.9554206Z  Plugins:
+2026-09-09T01:36:14.9554447Z   Volume: local
+2026-09-09T01:36:14.9554759Z   Network: bridge host ipvlan macvlan null overlay
+2026-09-09T01:36:14.9555209Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+2026-09-09T01:36:14.9555698Z  Swarm: inactive
+2026-09-09T01:36:14.9556034Z  Runtimes: io.containerd.runc.v2 runc
+2026-09-09T01:36:14.9556351Z  Default Runtime: runc
+2026-09-09T01:36:14.9556654Z  Init Binary: docker-init
+2026-09-09T01:36:14.9557077Z  containerd version: db8809540e1a7a9da5d518876894933ff55692ab
+2026-09-09T01:36:14.9557684Z  runc version: v1.4.3-0-gbb14dabe
+2026-09-09T01:36:14.9558133Z  init version: de40ad0
+2026-09-09T01:36:14.9558397Z  Security Options:
+2026-09-09T01:36:14.9558663Z   apparmor
+2026-09-09T01:36:14.9558929Z   seccomp
+2026-09-09T01:36:14.9559169Z    Profile: builtin
+2026-09-09T01:36:14.9559573Z   cgroupns
+2026-09-09T01:36:14.9559813Z  Kernel Version: 6.17.0-1022-azure
+2026-09-09T01:36:14.9560087Z  Operating System: Ubuntu 24.04.4 LTS
+2026-09-09T01:36:14.9560417Z  OSType: linux
+2026-09-09T01:36:14.9560654Z  Architecture: x86_64
+2026-09-09T01:36:14.9561013Z  CPUs: 4
+2026-09-09T01:36:14.9561250Z  Total Memory: 15.61GiB
+2026-09-09T01:36:14.9561497Z  Name: runnervmejwal
+2026-09-09T01:36:14.9561814Z  ID: 02d77f28-5fe8-4751-adeb-1ee06e2a3270
+2026-09-09T01:36:14.9562130Z  Docker Root Dir: /var/lib/docker
+2026-09-09T01:36:14.9562441Z  Debug Mode: false
+2026-09-09T01:36:14.9562712Z  Username: githubactions
+2026-09-09T01:36:14.9562993Z  Experimental: false
+2026-09-09T01:36:14.9563335Z  Insecure Registries:
+2026-09-09T01:36:14.9563643Z   ::1/128
+2026-09-09T01:36:14.9563877Z   127.0.0.0/8
+2026-09-09T01:36:14.9564283Z  Live Restore Enabled: false
+2026-09-09T01:36:14.9564475Z 
+2026-09-09T01:36:14.9564899Z ##[endgroup]
+2026-09-09T01:36:14.9565492Z ##[group]Proxy configuration
+2026-09-09T01:36:14.9565772Z No proxy configuration found
+2026-09-09T01:36:14.9566263Z ##[endgroup]
+2026-09-09T01:36:15.0018268Z ##[group]Buildx version
+2026-09-09T01:36:15.0038146Z [command]/usr/bin/docker buildx version
+2026-09-09T01:36:15.0396547Z github.com/docker/buildx v0.36.1 1d8dde89b8aba914e05e45366770736fea1fd690
+2026-09-09T01:36:15.0410144Z ##[endgroup]
+2026-09-09T01:36:15.0410715Z ##[group]Builder info
+2026-09-09T01:36:15.1075581Z {
+2026-09-09T01:36:15.1076144Z   "nodes": [
+2026-09-09T01:36:15.1076822Z     {
+2026-09-09T01:36:15.1077325Z       "name": "builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff0",
+2026-09-09T01:36:15.1078461Z       "endpoint": "unix:///var/run/docker.sock",
+2026-09-09T01:36:15.1080095Z       "status": "running",
+2026-09-09T01:36:15.1082532Z       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+2026-09-09T01:36:15.1084180Z       "buildkit": "v0.32.2",
+2026-09-09T01:36:15.1084691Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/386",
+2026-09-09T01:36:15.1085159Z       "features": {
+2026-09-09T01:36:15.1085620Z         "Automatically load images to the Docker Engine image store": true,
+2026-09-09T01:36:15.1086073Z         "Cache export": true,
+2026-09-09T01:36:15.1086498Z         "Direct push": true,
+2026-09-09T01:36:15.1089342Z         "Docker exporter": true,
+2026-09-09T01:36:15.1089987Z         "Multi-platform build": true,
+2026-09-09T01:36:15.1090290Z         "OCI exporter": true
+2026-09-09T01:36:15.1090510Z       },
+2026-09-09T01:36:15.1090693Z       "labels": {
+2026-09-09T01:36:15.1090998Z         "org.mobyproject.buildkit.worker.executor": "oci",
+2026-09-09T01:36:15.1091612Z         "org.mobyproject.buildkit.worker.hostname": "a9b65641fc0b",
+2026-09-09T01:36:15.1092005Z         "org.mobyproject.buildkit.worker.network": "host",
+2026-09-09T01:36:15.1092386Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+2026-09-09T01:36:15.1092763Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+2026-09-09T01:36:15.1093143Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+2026-09-09T01:36:15.1093481Z       },
+2026-09-09T01:36:15.1093709Z       "gcPolicy": [
+2026-09-09T01:36:15.1093923Z         {
+2026-09-09T01:36:15.1094132Z           "all": false,
+2026-09-09T01:36:15.1094410Z           "filter": [
+2026-09-09T01:36:15.1094693Z             "type==source.local type==exec.cachemount type==source.git.checkout"
+2026-09-09T01:36:15.1095027Z           ],
+2026-09-09T01:36:15.1095238Z           "keepDuration": "48h0m0s"
+2026-09-09T01:36:15.1095472Z         },
+2026-09-09T01:36:15.1095668Z         {
+2026-09-09T01:36:15.1095856Z           "all": false,
+2026-09-09T01:36:15.1096288Z           "keepDuration": "1440h0m0s"
+2026-09-09T01:36:15.1096591Z         },
+2026-09-09T01:36:15.1096807Z         {
+2026-09-09T01:36:15.1097002Z           "all": false
+2026-09-09T01:36:15.1097218Z         },
+2026-09-09T01:36:15.1097454Z         {
+2026-09-09T01:36:15.1097690Z           "all": true
+2026-09-09T01:36:15.1097915Z         }
+2026-09-09T01:36:15.1098106Z       ]
+2026-09-09T01:36:15.1098304Z     }
+2026-09-09T01:36:15.1098493Z   ],
+2026-09-09T01:36:15.1098738Z   "name": "builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff",
+2026-09-09T01:36:15.1099082Z   "driver": "docker-container",
+2026-09-09T01:36:15.1099319Z   "lastActivity": "2026-09-09T01:36:06.000Z"
+2026-09-09T01:36:15.1099748Z }
+2026-09-09T01:36:15.1100281Z ##[endgroup]
+2026-09-09T01:36:15.2175289Z [command]/usr/bin/docker buildx build --file ./app/Dockerfile --iidfile /home/runner/work/_temp/docker-actions-toolkit-QT9r6M/build-iidfile-f97cc62809.txt --attest type=provenance,mode=max,builder-id=https://github.com/EdoardoMaxia/ci-selfhealing-lab/actions/runs/34299823279 --tag my-image:latest --metadata-file /home/runner/work/_temp/docker-actions-toolkit-QT9r6M/build-metadata-e3f7a5fe77.json ./app
+2026-09-09T01:36:15.5689783Z #0 building with "builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff" instance using docker-container driver
+2026-09-09T01:36:15.5690389Z 
+2026-09-09T01:36:15.5690638Z #1 [internal] load build definition from Dockerfile
+2026-09-09T01:36:15.5691171Z #1 transferring dockerfile: 2B done
+2026-09-09T01:36:15.5691902Z #1 DONE 0.0s
+2026-09-09T01:36:15.5692581Z WARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load
+2026-09-09T01:36:15.8977636Z ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory
+2026-09-09T01:36:15.9035705Z ##[error]buildx failed with: ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory
+2026-09-09T01:36:15.9174207Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T01:36:15.9175194Z Post job cleanup.
+2026-09-09T01:36:16.0764730Z ##[group]Removing temp folder /home/runner/work/_temp/docker-actions-toolkit-QT9r6M
+2026-09-09T01:36:16.0768292Z (node:2807) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T01:36:16.0769186Z ##[endgroup]
+2026-09-09T01:36:16.0769794Z ##[group]Post cache
+2026-09-09T01:36:16.0770452Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T01:36:16.0770888Z State not set
+2026-09-09T01:36:16.0771275Z ##[endgroup]
+2026-09-09T01:36:16.0902159Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T01:36:16.0903110Z Post job cleanup.
+2026-09-09T01:36:16.2703668Z ##[group]Removing builder
+2026-09-09T01:36:16.2707960Z (node:2815) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T01:36:16.2708576Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T01:36:16.3637924Z [command]/usr/bin/docker buildx rm builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff
+2026-09-09T01:36:16.6025018Z builder-609f0e34-8149-4d55-a8ff-695fa5cf58ff removed
+2026-09-09T01:36:16.6040127Z ##[endgroup]
+2026-09-09T01:36:16.6040546Z ##[group]Cleaning up certificates
+2026-09-09T01:36:16.6041427Z ##[endgroup]
+2026-09-09T01:36:16.6041918Z ##[group]Post cache
+2026-09-09T01:36:16.6050348Z State not set
+2026-09-09T01:36:16.6050954Z ##[endgroup]
+2026-09-09T01:36:16.6156181Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T01:36:16.6157128Z Post job cleanup.
+2026-09-09T01:36:16.6754065Z [command]/usr/bin/git version
+2026-09-09T01:36:16.6784710Z git version 2.55.0
+2026-09-09T01:36:16.6813620Z Temporarily overriding HOME='/home/runner/work/_temp/9cc8229f-358b-4862-8081-939a49f70e5c' before making global git config changes
+2026-09-09T01:36:16.6814400Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T01:36:16.6818196Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T01:36:16.6844317Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T01:36:16.6867268Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T01:36:16.7017863Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T01:36:16.7036445Z http.https://github.com/.extraheader
+2026-09-09T01:36:16.7043956Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-09T01:36:16.7073434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T01:36:16.7221061Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T01:36:16.7242874Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T01:36:16.7490741Z Cleaning up orphan processes
+2026-09-09T01:36:16.7699338Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, docker/build-push-action@v5, docker/setup-buildx-action@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

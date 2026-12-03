@@ -1,0 +1,667 @@
+2026-09-10T06:47:29.2456204Z Current runner version: '2.337.0'
+2026-09-10T06:47:29.2471909Z ##[group]Runner Image Provisioner
+2026-09-10T06:47:29.2472526Z Hosted Compute Agent
+2026-09-10T06:47:29.2472860Z Version: 20260828.587
+2026-09-10T06:47:29.2473254Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-10T06:47:29.2473682Z Build Date: 2026-08-28T16:44:25Z
+2026-09-10T06:47:29.2474073Z Worker ID: {ec462f65-7e0f-463f-b169-6c169819ef35}
+2026-09-10T06:47:29.2474509Z Azure Region: westus2
+2026-09-10T06:47:29.2474868Z ##[endgroup]
+2026-09-10T06:47:29.2475565Z ##[group]Operating System
+2026-09-10T06:47:29.2476135Z Ubuntu
+2026-09-10T06:47:29.2476435Z 24.04.5
+2026-09-10T06:47:29.2476820Z LTS
+2026-09-10T06:47:29.2477118Z ##[endgroup]
+2026-09-10T06:47:29.2477538Z ##[group]Runner Image
+2026-09-10T06:47:29.2477927Z Image: ubuntu-24.04
+2026-09-10T06:47:29.2478258Z Version: 20260907.300.1
+2026-09-10T06:47:29.2479029Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260907.300/images/ubuntu/Ubuntu2404-Readme.md
+2026-09-10T06:47:29.2479834Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260907.300
+2026-09-10T06:47:29.2480662Z ##[endgroup]
+2026-09-10T06:47:29.2481358Z ##[group]GITHUB_TOKEN Permissions
+2026-09-10T06:47:29.2482693Z Contents: read
+2026-09-10T06:47:29.2483024Z Metadata: read
+2026-09-10T06:47:29.2483380Z Packages: read
+2026-09-10T06:47:29.2483716Z ##[endgroup]
+2026-09-10T06:47:29.2484962Z Secret source: Actions
+2026-09-10T06:47:29.2485571Z Cache mode: write
+2026-09-10T06:47:29.2486114Z Prepare workflow directory
+2026-09-10T06:47:29.2774550Z Prepare all required actions
+2026-09-10T06:47:29.2803657Z Getting action download info
+2026-09-10T06:47:29.6286829Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-09-10T06:47:29.7494538Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-09-10T06:47:29.8861219Z Complete job name: Run Tests
+2026-09-10T06:47:29.9240006Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-10T06:47:29.9244884Z ##[group]Run actions/checkout@v4
+2026-09-10T06:47:29.9245223Z with:
+2026-09-10T06:47:29.9245478Z   repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-10T06:47:29.9247755Z   token: ***
+2026-09-10T06:47:29.9247981Z   ssh-strict: true
+2026-09-10T06:47:29.9248212Z   ssh-user: git
+2026-09-10T06:47:29.9248450Z   persist-credentials: true
+2026-09-10T06:47:29.9248703Z   clean: true
+2026-09-10T06:47:29.9248940Z   sparse-checkout-cone-mode: true
+2026-09-10T06:47:29.9249212Z   fetch-depth: 1
+2026-09-10T06:47:29.9249438Z   fetch-tags: false
+2026-09-10T06:47:29.9249671Z   show-progress: true
+2026-09-10T06:47:29.9249903Z   lfs: false
+2026-09-10T06:47:29.9250146Z   submodules: false
+2026-09-10T06:47:29.9250387Z   set-safe-directory: true
+2026-09-10T06:47:29.9250651Z   allow-unsafe-pr-checkout: false
+2026-09-10T06:47:29.9250983Z env:
+2026-09-10T06:47:29.9251190Z   DATABASE_URL: 
+2026-09-10T06:47:29.9251415Z ##[endgroup]
+2026-09-10T06:47:29.9854389Z Syncing repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-10T06:47:29.9855745Z ##[group]Getting Git version info
+2026-09-10T06:47:29.9856580Z Working directory is '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-10T06:47:29.9857470Z [command]/usr/bin/git version
+2026-09-10T06:47:29.9944259Z git version 2.55.0
+2026-09-10T06:47:29.9959725Z ##[endgroup]
+2026-09-10T06:47:29.9971735Z Temporarily overriding HOME='/home/runner/work/_temp/42c4cf25-7a1a-4ad4-8ebb-ffc81f209721' before making global git config changes
+2026-09-10T06:47:29.9973238Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-10T06:47:29.9975280Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T06:47:30.0018584Z Deleting the contents of '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-10T06:47:30.0021305Z ##[group]Initializing the repository
+2026-09-10T06:47:30.0023694Z [command]/usr/bin/git init /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T06:47:30.0114849Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-09-10T06:47:30.0116001Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-09-10T06:47:30.0116936Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-09-10T06:47:30.0117633Z hint: call:
+2026-09-10T06:47:30.0118111Z hint:
+2026-09-10T06:47:30.0118745Z hint: 	git config --global init.defaultBranch <name>
+2026-09-10T06:47:30.0119309Z hint:
+2026-09-10T06:47:30.0120041Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-09-10T06:47:30.0121050Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-09-10T06:47:30.0121735Z hint:
+2026-09-10T06:47:30.0122153Z hint: 	git branch -m <name>
+2026-09-10T06:47:30.0122611Z hint:
+2026-09-10T06:47:30.0123224Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-09-10T06:47:30.0124331Z Initialized empty Git repository in /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/.git/
+2026-09-10T06:47:30.0126277Z [command]/usr/bin/git remote add origin https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-10T06:47:30.0169404Z ##[endgroup]
+2026-09-10T06:47:30.0170535Z ##[group]Disabling automatic garbage collection
+2026-09-10T06:47:30.0171507Z [command]/usr/bin/git config --local gc.auto 0
+2026-09-10T06:47:30.0190921Z ##[endgroup]
+2026-09-10T06:47:30.0191504Z ##[group]Setting up auth
+2026-09-10T06:47:30.0195759Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-10T06:47:30.0221901Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-10T06:47:30.0501791Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-10T06:47:30.0527393Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-10T06:47:30.0689056Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-10T06:47:30.0714268Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-10T06:47:30.0874217Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-09-10T06:47:30.0901875Z ##[endgroup]
+2026-09-10T06:47:30.0902354Z ##[group]Fetching the repository
+2026-09-10T06:47:30.0907835Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +32b1459f4895ae396e2f9c6af4bb008e7566c879:refs/remotes/origin/fix/ai-config-conf_01-t1-084722
+2026-09-10T06:47:30.8999297Z From https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-10T06:47:30.9000685Z  * [new ref]         32b1459f4895ae396e2f9c6af4bb008e7566c879 -> origin/fix/ai-config-conf_01-t1-084722
+2026-09-10T06:47:30.9003351Z ##[endgroup]
+2026-09-10T06:47:30.9004260Z ##[group]Determining the checkout info
+2026-09-10T06:47:30.9005291Z ##[endgroup]
+2026-09-10T06:47:30.9009782Z [command]/usr/bin/git sparse-checkout disable
+2026-09-10T06:47:30.9049214Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-09-10T06:47:30.9072322Z ##[group]Checking out the ref
+2026-09-10T06:47:30.9074788Z [command]/usr/bin/git checkout --progress --force -B fix/ai-config-conf_01-t1-084722 refs/remotes/origin/fix/ai-config-conf_01-t1-084722
+2026-09-10T06:47:30.9386153Z Switched to a new branch 'fix/ai-config-conf_01-t1-084722'
+2026-09-10T06:47:30.9390185Z branch 'fix/ai-config-conf_01-t1-084722' set up to track 'origin/fix/ai-config-conf_01-t1-084722'.
+2026-09-10T06:47:30.9395142Z ##[endgroup]
+2026-09-10T06:47:30.9426792Z [command]/usr/bin/git log -1 --format=%H
+2026-09-10T06:47:30.9446640Z 32b1459f4895ae396e2f9c6af4bb008e7566c879
+2026-09-10T06:47:30.9711608Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-10T06:47:30.9714865Z ##[group]Run actions/setup-python@v5
+2026-09-10T06:47:30.9715543Z with:
+2026-09-10T06:47:30.9716161Z   python-version: 3.11
+2026-09-10T06:47:30.9716747Z   check-latest: false
+2026-09-10T06:47:30.9722509Z   token: ***
+2026-09-10T06:47:30.9723066Z   update-environment: true
+2026-09-10T06:47:30.9723703Z   allow-prereleases: false
+2026-09-10T06:47:30.9724320Z   freethreaded: false
+2026-09-10T06:47:30.9724861Z env:
+2026-09-10T06:47:30.9725335Z   DATABASE_URL: 
+2026-09-10T06:47:30.9725921Z ##[endgroup]
+2026-09-10T06:47:31.0512034Z ##[group]Installed versions
+2026-09-10T06:47:31.0578663Z (node:2036) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-10T06:47:31.0581136Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-10T06:47:31.0582641Z Successfully set up CPython (3.11.16)
+2026-09-10T06:47:31.0584207Z ##[endgroup]
+2026-09-10T06:47:31.0742989Z ##[group]Run python -m pip install --upgrade pip
+2026-09-10T06:47:31.0744372Z [36;1mpython -m pip install --upgrade pip[0m
+2026-09-10T06:47:31.0745557Z [36;1mpip install -r requirements.txt[0m
+2026-09-10T06:47:31.0801206Z shell: /usr/bin/bash -e {0}
+2026-09-10T06:47:31.0801932Z env:
+2026-09-10T06:47:31.0802437Z   DATABASE_URL: 
+2026-09-10T06:47:31.0803172Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T06:47:31.0804263Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-10T06:47:31.0805308Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T06:47:31.0806521Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T06:47:31.0807471Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T06:47:31.0808543Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T06:47:31.0809432Z ##[endgroup]
+2026-09-10T06:47:31.5930746Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages (26.2.1)
+2026-09-10T06:47:31.9510568Z Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+2026-09-10T06:47:31.9974843Z   Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+2026-09-10T06:47:32.0116193Z Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+2026-09-10T06:47:32.0180551Z   Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+2026-09-10T06:47:32.1470300Z Collecting numpy==1.23.5 (from -r requirements.txt (line 3))
+2026-09-10T06:47:32.1551334Z   Downloading numpy-1.23.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.3 kB)
+2026-09-10T06:47:32.2188474Z Collecting pandas==2.0.3 (from -r requirements.txt (line 4))
+2026-09-10T06:47:32.2255937Z   Downloading pandas-2.0.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+2026-09-10T06:47:32.2955786Z Collecting scipy==1.11.0 (from -r requirements.txt (line 5))
+2026-09-10T06:47:32.3027265Z   Downloading scipy-1.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (59 kB)
+2026-09-10T06:47:32.3250595Z Collecting iniconfig (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-10T06:47:32.3316211Z   Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+2026-09-10T06:47:32.3568628Z Collecting packaging (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-10T06:47:32.3632050Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-09-10T06:47:32.3756448Z Collecting pluggy<2.0,>=0.12 (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-10T06:47:32.3819470Z   Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+2026-09-10T06:47:32.5868592Z Collecting coverage>=5.2.1 (from coverage[toml]>=5.2.1->pytest-cov==4.1.0->-r requirements.txt (line 2))
+2026-09-10T06:47:32.5935483Z   Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.6 kB)
+2026-09-10T06:47:32.6072517Z Collecting python-dateutil>=2.8.2 (from pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-10T06:47:32.6136061Z   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+2026-09-10T06:47:32.6513198Z Collecting pytz>=2020.1 (from pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-10T06:47:32.6581973Z   Downloading pytz-2026.3.post1-py2.py3-none-any.whl.metadata (22 kB)
+2026-09-10T06:47:32.6721212Z Collecting tzdata>=2022.1 (from pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-10T06:47:32.6784023Z   Downloading tzdata-2026.3-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-09-10T06:47:32.6929233Z Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas==2.0.3->-r requirements.txt (line 4))
+2026-09-10T06:47:32.6992636Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-09-10T06:47:32.7022389Z WARNING: The candidate selected for download or install is a yanked version: 'scipy' candidate (version 1.11.0 at https://files.pythonhosted.org/packages/27/10/985c0902929a424c8e0483f16ee54f92fc5e4fa07fbd83a36f3aa469b3fe/scipy-1.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from https://pypi.org/simple/scipy/) (requires-python:<3.13,>=3.9))
+2026-09-10T06:47:32.7088656Z Reason for being yanked: License Violation
+2026-09-10T06:47:32.7088866Z Downloading pytest-7.4.0-py3-none-any.whl (323 kB)
+2026-09-10T06:47:32.7293293Z Downloading pytest_cov-4.1.0-py3-none-any.whl (21 kB)
+2026-09-10T06:47:32.7378620Z Downloading numpy-1.23.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.1 MB)
+2026-09-10T06:47:32.8911357Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.1/17.1 MB 114.7 MB/s  0:00:00
+2026-09-10T06:47:32.8978498Z Downloading pandas-2.0.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
+2026-09-10T06:47:33.0106905Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.2/12.2 MB 109.2 MB/s  0:00:00
+2026-09-10T06:47:33.0189090Z Downloading scipy-1.11.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (36.2 MB)
+2026-09-10T06:47:33.3601259Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.2/36.2 MB 106.1 MB/s  0:00:00
+2026-09-10T06:47:33.3672382Z Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-09-10T06:47:33.5414150Z Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (255 kB)
+2026-09-10T06:47:33.5498871Z Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+2026-09-10T06:47:33.5582224Z Downloading pytz-2026.3.post1-py2.py3-none-any.whl (508 kB)
+2026-09-10T06:47:33.5669560Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-09-10T06:47:33.5747753Z Downloading tzdata-2026.3-py2.py3-none-any.whl (348 kB)
+2026-09-10T06:47:33.5834706Z Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-09-10T06:47:33.5912858Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-09-10T06:47:33.8826644Z Installing collected packages: pytz, tzdata, six, pluggy, packaging, numpy, iniconfig, coverage, scipy, python-dateutil, pytest, pytest-cov, pandas
+2026-09-10T06:47:39.1273398Z 
+2026-09-10T06:47:39.1281386Z Successfully installed coverage-7.16.0 iniconfig-2.3.0 numpy-1.23.5 packaging-26.3 pandas-2.0.3 pluggy-1.6.0 pytest-7.4.0 pytest-cov-4.1.0 python-dateutil-2.9.0.post0 pytz-2026.3.post1 scipy-1.11.0 six-1.17.0 tzdata-2026.3
+2026-09-10T06:47:39.1846218Z ##[group]Run pytest tests/ -v --cov=src --cov-report=term-missing
+2026-09-10T06:47:39.1846496Z [36;1mpytest tests/ -v --cov=src --cov-report=term-missing[0m
+2026-09-10T06:47:39.1879279Z shell: /usr/bin/bash -e {0}
+2026-09-10T06:47:39.1879423Z env:
+2026-09-10T06:47:39.1879525Z   DATABASE_URL: 
+2026-09-10T06:47:39.1879677Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T06:47:39.1879903Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-10T06:47:39.1880124Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T06:47:39.1880323Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T06:47:39.1880517Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-10T06:47:39.1880716Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-10T06:47:39.1880884Z ##[endgroup]
+2026-09-10T06:47:40.4174137Z ============================= test session starts ==============================
+2026-09-10T06:47:40.4174713Z platform linux -- Python 3.11.16, pytest-7.4.0, pluggy-1.6.0 -- /opt/hostedtoolcache/Python/3.11.16/x64/bin/python
+2026-09-10T06:47:40.4175142Z cachedir: .pytest_cache
+2026-09-10T06:47:40.4175451Z rootdir: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T06:47:40.4175755Z plugins: cov-4.1.0
+2026-09-10T06:47:41.2093858Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages/coverage/control.py:967: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.16.0/messages.html#warning-no-data-collected
+2026-09-10T06:47:41.2094454Z   self._warn("No data was collected.", slug="no-data-collected")
+2026-09-10T06:47:41.2504758Z collecting ... collected 5 items / 39 errors
+2026-09-10T06:47:41.2504935Z 
+2026-09-10T06:47:41.2505052Z ==================================== ERRORS ====================================
+2026-09-10T06:47:41.2505581Z ______________________ ERROR collecting tests/test_api.py ______________________
+2026-09-10T06:47:41.2506233Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_api.py'.
+2026-09-10T06:47:41.2506759Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2507048Z Traceback:
+2026-09-10T06:47:41.2507366Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2507670Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2507858Z tests/test_api.py:2: in <module>
+2026-09-10T06:47:41.2507999Z     from src.api import create_item
+2026-09-10T06:47:41.2508155Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2508356Z _____________________ ERROR collecting tests/test_async.py _____________________
+2026-09-10T06:47:41.2508678Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_async.py'.
+2026-09-10T06:47:41.2508991Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2509166Z Traceback:
+2026-09-10T06:47:41.2509359Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2509624Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2509805Z tests/test_async.py:2: in <module>
+2026-09-10T06:47:41.2509949Z     from src.fetcher import fetch_data
+2026-09-10T06:47:41.2510102Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2510300Z _____________________ ERROR collecting tests/test_auth.py ______________________
+2026-09-10T06:47:41.2510794Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_auth.py'.
+2026-09-10T06:47:41.2511098Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2511269Z Traceback:
+2026-09-10T06:47:41.2511681Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2512044Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2512226Z tests/test_auth.py:1: in <module>
+2026-09-10T06:47:41.2512369Z     from src.auth import login
+2026-09-10T06:47:41.2512619Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2512814Z _____________________ ERROR collecting tests/test_cache.py _____________________
+2026-09-10T06:47:41.2513127Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_cache.py'.
+2026-09-10T06:47:41.2513430Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2513599Z Traceback:
+2026-09-10T06:47:41.2513786Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2514047Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2514226Z tests/test_cache.py:1: in <module>
+2026-09-10T06:47:41.2514364Z     from src.cache import TTLCache
+2026-09-10T06:47:41.2514508Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2514703Z __________________ ERROR collecting tests/test_calculator.py ___________________
+2026-09-10T06:47:41.2515032Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_calculator.py'.
+2026-09-10T06:47:41.2515347Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2515517Z Traceback:
+2026-09-10T06:47:41.2515705Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2516087Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2516265Z tests/test_calculator.py:2: in <module>
+2026-09-10T06:47:41.2516429Z     from src.calculator import add, divide, factorial
+2026-09-10T06:47:41.2516600Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2516802Z __________________ ERROR collecting tests/test_concurrent.py ___________________
+2026-09-10T06:47:41.2517127Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_concurrent.py'.
+2026-09-10T06:47:41.2517447Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2517615Z Traceback:
+2026-09-10T06:47:41.2517803Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2518064Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2518242Z tests/test_concurrent.py:1: in <module>
+2026-09-10T06:47:41.2518394Z     from src.counter import Counter, run_workers
+2026-09-10T06:47:41.2518555Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2518749Z ____________________ ERROR collecting tests/test_config.py _____________________
+2026-09-10T06:47:41.2519066Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_config.py'.
+2026-09-10T06:47:41.2519378Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2519547Z Traceback:
+2026-09-10T06:47:41.2519739Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2520003Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2520178Z tests/test_config.py:1: in <module>
+2026-09-10T06:47:41.2520326Z     from src.config import load_config
+2026-09-10T06:47:41.2520536Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2520727Z ______________________ ERROR collecting tests/test_db.py _______________________
+2026-09-10T06:47:41.2521036Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_db.py'.
+2026-09-10T06:47:41.2521337Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2521507Z Traceback:
+2026-09-10T06:47:41.2521802Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2522062Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2522235Z tests/test_db.py:1: in <module>
+2026-09-10T06:47:41.2522443Z     from src.db import Database
+2026-09-10T06:47:41.2522581Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2522773Z _____________________ ERROR collecting tests/test_dedup.py _____________________
+2026-09-10T06:47:41.2523090Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_dedup.py'.
+2026-09-10T06:47:41.2523396Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2523566Z Traceback:
+2026-09-10T06:47:41.2523768Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2524025Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2524205Z tests/test_dedup.py:1: in <module>
+2026-09-10T06:47:41.2524362Z     from src.dedup import deduplicate_preserves_first
+2026-09-10T06:47:41.2524535Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2524734Z ____________________ ERROR collecting tests/test_export.py _____________________
+2026-09-10T06:47:41.2525050Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_export.py'.
+2026-09-10T06:47:41.2525359Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2525530Z Traceback:
+2026-09-10T06:47:41.2525719Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2526113Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2526290Z tests/test_export.py:1: in <module>
+2026-09-10T06:47:41.2526430Z     from src.exporter import write_csv
+2026-09-10T06:47:41.2526579Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2526783Z _______________ ERROR collecting tests/test_image_processing.py ________________
+2026-09-10T06:47:41.2527121Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_image_processing.py'.
+2026-09-10T06:47:41.2527448Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2527618Z Traceback:
+2026-09-10T06:47:41.2527807Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2528068Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2528254Z tests/test_image_processing.py:1: in <module>
+2026-09-10T06:47:41.2528412Z     from src.image_cache import ImageCache
+2026-09-10T06:47:41.2528568Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2528764Z __________________ ERROR collecting tests/test_integration.py __________________
+2026-09-10T06:47:41.2529091Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_integration.py'.
+2026-09-10T06:47:41.2529407Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2529576Z Traceback:
+2026-09-10T06:47:41.2529768Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2530029Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2530207Z tests/test_integration.py:2: in <module>
+2026-09-10T06:47:41.2530366Z     from src.integration_db import get_connection
+2026-09-10T06:47:41.2530532Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2530725Z ____________________ ERROR collecting tests/test_legacy.py _____________________
+2026-09-10T06:47:41.2531039Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_legacy.py'.
+2026-09-10T06:47:41.2531345Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2531610Z Traceback:
+2026-09-10T06:47:41.2531801Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2532059Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2532309Z tests/test_legacy.py:2: in <module>
+2026-09-10T06:47:41.2532449Z     from src.legacy import normalize
+2026-09-10T06:47:41.2532597Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2532789Z ____________________ ERROR collecting tests/test_logger.py _____________________
+2026-09-10T06:47:41.2533101Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_logger.py'.
+2026-09-10T06:47:41.2533409Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2533580Z Traceback:
+2026-09-10T06:47:41.2533768Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2534032Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2534212Z tests/test_logger.py:1: in <module>
+2026-09-10T06:47:41.2534347Z     from src.logger import log_entry
+2026-09-10T06:47:41.2534495Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2534692Z _____________________ ERROR collecting tests/test_math.py ______________________
+2026-09-10T06:47:41.2535000Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_math.py'.
+2026-09-10T06:47:41.2535322Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2535498Z Traceback:
+2026-09-10T06:47:41.2535687Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2536022Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2536198Z tests/test_math.py:2: in <module>
+2026-09-10T06:47:41.2536338Z     from src.calculator import power
+2026-09-10T06:47:41.2536532Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2536725Z ____________________ ERROR collecting tests/test_metrics.py ____________________
+2026-09-10T06:47:41.2537042Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_metrics.py'.
+2026-09-10T06:47:41.2537356Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2537525Z Traceback:
+2026-09-10T06:47:41.2537714Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2537971Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2538144Z tests/test_metrics.py:1: in <module>
+2026-09-10T06:47:41.2538312Z     from src.metrics import increment_counter, reset, make_key
+2026-09-10T06:47:41.2538494Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2538687Z _____________________ ERROR collecting tests/test_mock.py ______________________
+2026-09-10T06:47:41.2538996Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_mock.py'.
+2026-09-10T06:47:41.2539300Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2539471Z Traceback:
+2026-09-10T06:47:41.2539659Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2539917Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2540092Z tests/test_mock.py:2: in <module>
+2026-09-10T06:47:41.2540228Z     from src.mailer import notify_user
+2026-09-10T06:47:41.2540377Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2540570Z ____________________ ERROR collecting tests/test_models.py _____________________
+2026-09-10T06:47:41.2540884Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_models.py'.
+2026-09-10T06:47:41.2541282Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2541452Z Traceback:
+2026-09-10T06:47:41.2541640Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2541978Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2542154Z tests/test_models.py:1: in <module>
+2026-09-10T06:47:41.2542288Z     from src.models import User
+2026-09-10T06:47:41.2542428Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2542622Z ____________________ ERROR collecting tests/test_notify.py _____________________
+2026-09-10T06:47:41.2542939Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_notify.py'.
+2026-09-10T06:47:41.2543245Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2543416Z Traceback:
+2026-09-10T06:47:41.2543605Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2543870Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2544044Z tests/test_notify.py:2: in <module>
+2026-09-10T06:47:41.2544177Z     import app.notify
+2026-09-10T06:47:41.2544310Z E   ModuleNotFoundError: No module named 'app'
+2026-09-10T06:47:41.2544506Z ____________________ ERROR collecting tests/test_orders.py _____________________
+2026-09-10T06:47:41.2544819Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_orders.py'.
+2026-09-10T06:47:41.2545123Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2545293Z Traceback:
+2026-09-10T06:47:41.2545481Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2545740Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2545978Z tests/test_orders.py:2: in <module>
+2026-09-10T06:47:41.2546114Z     from src.orders import create_order
+2026-09-10T06:47:41.2546268Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2546463Z ____________________ ERROR collecting tests/test_parser.py _____________________
+2026-09-10T06:47:41.2546779Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_parser.py'.
+2026-09-10T06:47:41.2547085Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2547255Z Traceback:
+2026-09-10T06:47:41.2547444Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2547702Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2547878Z tests/test_parser.py:2: in <module>
+2026-09-10T06:47:41.2548016Z     from src.parser import parse
+2026-09-10T06:47:41.2548167Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2548369Z ____________________ ERROR collecting tests/test_payment.py ____________________
+2026-09-10T06:47:41.2548691Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_payment.py'.
+2026-09-10T06:47:41.2549001Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2549176Z Traceback:
+2026-09-10T06:47:41.2549366Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2549628Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2549805Z tests/test_payment.py:1: in <module>
+2026-09-10T06:47:41.2549962Z     from app.billing.payment import process_payment
+2026-09-10T06:47:41.2550133Z E   ModuleNotFoundError: No module named 'app'
+2026-09-10T06:47:41.2550326Z _____________________ ERROR collecting tests/test_queue.py _____________________
+2026-09-10T06:47:41.2550638Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_queue.py'.
+2026-09-10T06:47:41.2551037Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2551208Z Traceback:
+2026-09-10T06:47:41.2551396Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2551732Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2551909Z tests/test_queue.py:1: in <module>
+2026-09-10T06:47:41.2552051Z     from src.pipeline import run_pipeline
+2026-09-10T06:47:41.2552207Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2552405Z __________________ ERROR collecting tests/test_recommender.py __________________
+2026-09-10T06:47:41.2552735Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_recommender.py'.
+2026-09-10T06:47:41.2553058Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2553231Z Traceback:
+2026-09-10T06:47:41.2553425Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2553683Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2553863Z tests/test_recommender.py:1: in <module>
+2026-09-10T06:47:41.2554016Z     from src.recommender import recommend
+2026-09-10T06:47:41.2554169Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2554367Z ___________________ ERROR collecting tests/test_registry.py ____________________
+2026-09-10T06:47:41.2554693Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_registry.py'.
+2026-09-10T06:47:41.2555005Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2555178Z Traceback:
+2026-09-10T06:47:41.2555368Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2555628Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2555806Z tests/test_registry.py:1: in <module>
+2026-09-10T06:47:41.2556020Z     from src.registry import get_registry
+2026-09-10T06:47:41.2556174Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2556368Z ____________________ ERROR collecting tests/test_report.py _____________________
+2026-09-10T06:47:41.2556688Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_report.py'.
+2026-09-10T06:47:41.2556994Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2557166Z Traceback:
+2026-09-10T06:47:41.2557354Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2557615Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2557789Z tests/test_report.py:1: in <module>
+2026-09-10T06:47:41.2557929Z     from src.summary import render_summary
+2026-09-10T06:47:41.2558084Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2558282Z ____________________ ERROR collecting tests/test_reports.py ____________________
+2026-09-10T06:47:41.2558597Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_reports.py'.
+2026-09-10T06:47:41.2558913Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2559086Z Traceback:
+2026-09-10T06:47:41.2559274Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2559531Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2559706Z tests/test_reports.py:2: in <module>
+2026-09-10T06:47:41.2559858Z     from src.reports import Engine, ReportWriter
+2026-09-10T06:47:41.2560022Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2560217Z ____________________ ERROR collecting tests/test_sampler.py ____________________
+2026-09-10T06:47:41.2560665Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_sampler.py'.
+2026-09-10T06:47:41.2560974Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2561144Z Traceback:
+2026-09-10T06:47:41.2561333Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2561669Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2561845Z tests/test_sampler.py:2: in <module>
+2026-09-10T06:47:41.2561988Z     from src.sampler import sample_value
+2026-09-10T06:47:41.2562144Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2562340Z ___________________ ERROR collecting tests/test_scheduler.py ___________________
+2026-09-10T06:47:41.2562662Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_scheduler.py'.
+2026-09-10T06:47:41.2562975Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2563147Z Traceback:
+2026-09-10T06:47:41.2563340Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2563600Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2563781Z tests/test_scheduler.py:2: in <module>
+2026-09-10T06:47:41.2563929Z     from src.scheduler import format_local
+2026-09-10T06:47:41.2564085Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2564279Z __________________ ERROR collecting tests/test_serializer.py ___________________
+2026-09-10T06:47:41.2564602Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_serializer.py'.
+2026-09-10T06:47:41.2564915Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2565086Z Traceback:
+2026-09-10T06:47:41.2565276Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2565536Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2565718Z tests/test_serializer.py:2: in <module>
+2026-09-10T06:47:41.2565995Z     from src.serializer import serialize_date
+2026-09-10T06:47:41.2566158Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2566356Z ____________________ ERROR collecting tests/test_service.py ____________________
+2026-09-10T06:47:41.2566674Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_service.py'.
+2026-09-10T06:47:41.2566980Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2567151Z Traceback:
+2026-09-10T06:47:41.2567340Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2567600Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2567777Z tests/test_service.py:1: in <module>
+2026-09-10T06:47:41.2567919Z     from src.services import UserService
+2026-09-10T06:47:41.2568077Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2568272Z ___________________ ERROR collecting tests/test_settings.py ____________________
+2026-09-10T06:47:41.2568592Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_settings.py'.
+2026-09-10T06:47:41.2568905Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2569075Z Traceback:
+2026-09-10T06:47:41.2569265Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2569527Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2569704Z tests/test_settings.py:2: in <module>
+2026-09-10T06:47:41.2569846Z     from src.settings import CONFIG
+2026-09-10T06:47:41.2569991Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2570187Z _____________________ ERROR collecting tests/test_stats.py _____________________
+2026-09-10T06:47:41.2570593Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_stats.py'.
+2026-09-10T06:47:41.2570897Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2571148Z Traceback:
+2026-09-10T06:47:41.2571338Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2571604Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2571780Z tests/test_stats.py:2: in <module>
+2026-09-10T06:47:41.2571917Z     from src.stats import variance
+2026-09-10T06:47:41.2572063Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2572257Z ____________________ ERROR collecting tests/test_upload.py _____________________
+2026-09-10T06:47:41.2572572Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_upload.py'.
+2026-09-10T06:47:41.2572879Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2573053Z Traceback:
+2026-09-10T06:47:41.2573245Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2573504Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2573687Z tests/test_upload.py:1: in <module>
+2026-09-10T06:47:41.2573826Z     from src.upload import UploadClient
+2026-09-10T06:47:41.2573977Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2574171Z _____________________ ERROR collecting tests/test_utils.py _____________________
+2026-09-10T06:47:41.2574486Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_utils.py'.
+2026-09-10T06:47:41.2574792Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2574965Z Traceback:
+2026-09-10T06:47:41.2575158Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2575422Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2575597Z tests/test_utils.py:1: in <module>
+2026-09-10T06:47:41.2575734Z     from src.utils import to_upper
+2026-09-10T06:47:41.2575946Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2576148Z __________________ ERROR collecting tests/test_validation.py ___________________
+2026-09-10T06:47:41.2576471Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_validation.py'.
+2026-09-10T06:47:41.2576783Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2576956Z Traceback:
+2026-09-10T06:47:41.2577145Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2577404Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2577580Z tests/test_validation.py:2: in <module>
+2026-09-10T06:47:41.2577748Z     from src.validation import validate, ValidationError
+2026-09-10T06:47:41.2577926Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2578122Z ___________________ ERROR collecting tests/test_validator.py ___________________
+2026-09-10T06:47:41.2578444Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_validator.py'.
+2026-09-10T06:47:41.2578756Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2578926Z Traceback:
+2026-09-10T06:47:41.2579116Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2579374Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2579551Z tests/test_validator.py:1: in <module>
+2026-09-10T06:47:41.2579702Z     from src.validator import validate_email
+2026-09-10T06:47:41.2579859Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2580078Z ____________________ ERROR collecting tests/test_weather.py ____________________
+2026-09-10T06:47:41.2580487Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_weather.py'.
+2026-09-10T06:47:41.2580800Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2581047Z Traceback:
+2026-09-10T06:47:41.2581238Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2581501Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2581678Z tests/test_weather.py:1: in <module>
+2026-09-10T06:47:41.2581820Z     from src.weather import get_forecast
+2026-09-10T06:47:41.2581975Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2582170Z ____________________ ERROR collecting tests/test_worker.py _____________________
+2026-09-10T06:47:41.2582486Z ImportError while importing test module '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/tests/test_worker.py'.
+2026-09-10T06:47:41.2582797Z Hint: make sure your test modules/packages have valid Python names.
+2026-09-10T06:47:41.2582968Z Traceback:
+2026-09-10T06:47:41.2583160Z /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+2026-09-10T06:47:41.2583425Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-09-10T06:47:41.2583601Z tests/test_worker.py:1: in <module>
+2026-09-10T06:47:41.2583741Z     from src.worker import process_queue
+2026-09-10T06:47:41.2583894Z E   ModuleNotFoundError: No module named 'src'
+2026-09-10T06:47:41.2584001Z 
+2026-09-10T06:47:41.2584097Z ---------- coverage: platform linux, python 3.11.16-final-0 ----------
+2026-09-10T06:47:41.2584322Z Name                    Stmts   Miss  Cover   Missing
+2026-09-10T06:47:41.2584489Z -----------------------------------------------------
+2026-09-10T06:47:41.2584650Z src/__init__.py             0      0   100%
+2026-09-10T06:47:41.2584804Z src/api.py                  2      2     0%   1-3
+2026-09-10T06:47:41.2584967Z src/auth.py                 9      9     0%   1-14
+2026-09-10T06:47:41.2585129Z src/billing_cycle.py        7      7     0%   1-12
+2026-09-10T06:47:41.2585291Z src/cache.py               15     15     0%   1-19
+2026-09-10T06:47:41.2585452Z src/calculator.py          14     14     0%   1-21
+2026-09-10T06:47:41.2585609Z src/config.py               2      2     0%   1-3
+2026-09-10T06:47:41.2585768Z src/counter.py             10     10     0%   1-16
+2026-09-10T06:47:41.2585988Z src/db.py                   6      6     0%   1-9
+2026-09-10T06:47:41.2586142Z src/dedup.py                3      3     0%   1-4
+2026-09-10T06:47:41.2586298Z src/exporter.py             7      7     0%   1-10
+2026-09-10T06:47:41.2586455Z src/fetcher.py              4      4     0%   1-7
+2026-09-10T06:47:41.2586609Z src/image_cache.py         10     10     0%   1-13
+2026-09-10T06:47:41.2586765Z src/importer.py             5      5     0%   1-8
+2026-09-10T06:47:41.2586921Z src/integration_db.py       6      6     0%   1-9
+2026-09-10T06:47:41.2587079Z src/legacy.py               2      2     0%   1-3
+2026-09-10T06:47:41.2587233Z src/loader.py               4      4     0%   1-7
+2026-09-10T06:47:41.2587385Z src/logger.py               4      4     0%   1-5
+2026-09-10T06:47:41.2587539Z src/mailer.py               2      2     0%   1-3
+2026-09-10T06:47:41.2587693Z src/metrics.py              8      8     0%   1-14
+2026-09-10T06:47:41.2587848Z src/models.py               3      3     0%   1-5
+2026-09-10T06:47:41.2588001Z src/orders.py               4      4     0%   1-9
+2026-09-10T06:47:41.2588152Z src/parser.py               4      4     0%   1-5
+2026-09-10T06:47:41.2588307Z src/pipeline.py             3      3     0%   1-4
+2026-09-10T06:47:41.2588464Z src/recommender.py          2      2     0%   1-4
+2026-09-10T06:47:41.2588622Z src/registry.py             5      5     0%   1-13
+2026-09-10T06:47:41.2588780Z src/reports.py             12     12     0%   1-16
+2026-09-10T06:47:41.2588935Z src/sampler.py              3      3     0%   1-6
+2026-09-10T06:47:41.2589183Z src/scheduler.py            3      3     0%   1-6
+2026-09-10T06:47:41.2589342Z src/serializer.py           2      2     0%   1-3
+2026-09-10T06:47:41.2589497Z src/services.py             5      5     0%   1-8
+2026-09-10T06:47:41.2589729Z src/settings.py             1      1     0%   1
+2026-09-10T06:47:41.2589884Z src/stats.py                3      3     0%   1-3
+2026-09-10T06:47:41.2590037Z src/summary.py              2      2     0%   1-2
+2026-09-10T06:47:41.2590191Z src/upload.py               6      6     0%   1-7
+2026-09-10T06:47:41.2590343Z src/utils.py                2      2     0%   1-3
+2026-09-10T06:47:41.2590497Z src/validation.py           6      6     0%   1-9
+2026-09-10T06:47:41.2590654Z src/validator.py            9      9     0%   1-12
+2026-09-10T06:47:41.2590810Z src/weather.py              5      5     0%   1-7
+2026-09-10T06:47:41.2590963Z src/worker.py               5      5     0%   1-6
+2026-09-10T06:47:41.2591122Z -----------------------------------------------------
+2026-09-10T06:47:41.2591282Z TOTAL                     205    205     0%
+2026-09-10T06:47:41.2591380Z 
+2026-09-10T06:47:41.2591459Z =========================== short test summary info ============================
+2026-09-10T06:47:41.2591637Z ERROR tests/test_api.py
+2026-09-10T06:47:41.2591762Z ERROR tests/test_async.py
+2026-09-10T06:47:41.2591888Z ERROR tests/test_auth.py
+2026-09-10T06:47:41.2592011Z ERROR tests/test_cache.py
+2026-09-10T06:47:41.2592137Z ERROR tests/test_calculator.py
+2026-09-10T06:47:41.2592268Z ERROR tests/test_concurrent.py
+2026-09-10T06:47:41.2592398Z ERROR tests/test_config.py
+2026-09-10T06:47:41.2592519Z ERROR tests/test_db.py
+2026-09-10T06:47:41.2592637Z ERROR tests/test_dedup.py
+2026-09-10T06:47:41.2592760Z ERROR tests/test_export.py
+2026-09-10T06:47:41.2592889Z ERROR tests/test_image_processing.py
+2026-09-10T06:47:41.2593034Z ERROR tests/test_integration.py
+2026-09-10T06:47:41.2593163Z ERROR tests/test_legacy.py
+2026-09-10T06:47:41.2593285Z ERROR tests/test_logger.py
+2026-09-10T06:47:41.2593409Z ERROR tests/test_math.py
+2026-09-10T06:47:41.2593530Z ERROR tests/test_metrics.py
+2026-09-10T06:47:41.2593654Z ERROR tests/test_mock.py
+2026-09-10T06:47:41.2593775Z ERROR tests/test_models.py
+2026-09-10T06:47:41.2593901Z ERROR tests/test_notify.py
+2026-09-10T06:47:41.2594021Z ERROR tests/test_orders.py
+2026-09-10T06:47:41.2594141Z ERROR tests/test_parser.py
+2026-09-10T06:47:41.2594267Z ERROR tests/test_payment.py
+2026-09-10T06:47:41.2594395Z ERROR tests/test_queue.py
+2026-09-10T06:47:41.2594519Z ERROR tests/test_recommender.py
+2026-09-10T06:47:41.2594650Z ERROR tests/test_registry.py
+2026-09-10T06:47:41.2594779Z ERROR tests/test_report.py
+2026-09-10T06:47:41.2594903Z ERROR tests/test_reports.py
+2026-09-10T06:47:41.2595027Z ERROR tests/test_sampler.py
+2026-09-10T06:47:41.2595153Z ERROR tests/test_scheduler.py
+2026-09-10T06:47:41.2595284Z ERROR tests/test_serializer.py
+2026-09-10T06:47:41.2595410Z ERROR tests/test_service.py
+2026-09-10T06:47:41.2595535Z ERROR tests/test_settings.py
+2026-09-10T06:47:41.2595667Z ERROR tests/test_stats.py
+2026-09-10T06:47:41.2595788Z ERROR tests/test_upload.py
+2026-09-10T06:47:41.2595973Z ERROR tests/test_utils.py
+2026-09-10T06:47:41.2596094Z ERROR tests/test_validation.py
+2026-09-10T06:47:41.2596228Z ERROR tests/test_validator.py
+2026-09-10T06:47:41.2596355Z ERROR tests/test_weather.py
+2026-09-10T06:47:41.2596478Z ERROR tests/test_worker.py
+2026-09-10T06:47:41.2596644Z !!!!!!!!!!!!!!!!!!! Interrupted: 39 errors during collection !!!!!!!!!!!!!!!!!!!
+2026-09-10T06:47:41.2596852Z ============================== 39 errors in 0.84s ==============================
+2026-09-10T06:47:41.2728479Z ##[error]Process completed with exit code 2.
+2026-09-10T06:47:41.2828036Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-10T06:47:41.2828649Z Post job cleanup.
+2026-09-10T06:47:41.3322377Z [command]/usr/bin/git version
+2026-09-10T06:47:41.3351569Z git version 2.55.0
+2026-09-10T06:47:41.3373581Z Temporarily overriding HOME='/home/runner/work/_temp/c5c88148-c580-478e-85f4-53c1fa5d9f2d' before making global git config changes
+2026-09-10T06:47:41.3374431Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-10T06:47:41.3377909Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-10T06:47:41.3404815Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-10T06:47:41.3429621Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-10T06:47:41.3614508Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-10T06:47:41.3637912Z http.https://github.com/.extraheader
+2026-09-10T06:47:41.3647195Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-10T06:47:41.3672104Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-10T06:47:41.3855987Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-10T06:47:41.3884240Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-10T06:47:41.4152381Z Cleaning up orphan processes
+2026-09-10T06:47:41.4323846Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

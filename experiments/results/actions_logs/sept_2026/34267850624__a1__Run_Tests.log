@@ -1,0 +1,342 @@
+2026-09-08T19:15:06.9138132Z Current runner version: '2.337.0'
+2026-09-08T19:15:06.9158874Z ##[group]Runner Image Provisioner
+2026-09-08T19:15:06.9159665Z Hosted Compute Agent
+2026-09-08T19:15:06.9160157Z Version: 20260828.587
+2026-09-08T19:15:06.9160672Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-08T19:15:06.9161310Z Build Date: 2026-08-28T16:44:25Z
+2026-09-08T19:15:06.9161922Z Worker ID: {c3051138-ec11-4e68-baf0-47f8423cee83}
+2026-09-08T19:15:06.9162533Z Azure Region: centralus
+2026-09-08T19:15:06.9163021Z ##[endgroup]
+2026-09-08T19:15:06.9164140Z ##[group]Operating System
+2026-09-08T19:15:06.9164847Z Ubuntu
+2026-09-08T19:15:06.9165324Z 24.04.4
+2026-09-08T19:15:06.9165769Z LTS
+2026-09-08T19:15:06.9166209Z ##[endgroup]
+2026-09-08T19:15:06.9166671Z ##[group]Runner Image
+2026-09-08T19:15:06.9167186Z Image: ubuntu-24.04
+2026-09-08T19:15:06.9167796Z Version: 20260831.293.1
+2026-09-08T19:15:06.9168908Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+2026-09-08T19:15:06.9170140Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+2026-09-08T19:15:06.9171274Z ##[endgroup]
+2026-09-08T19:15:06.9172273Z ##[group]GITHUB_TOKEN Permissions
+2026-09-08T19:15:06.9174205Z Contents: read
+2026-09-08T19:15:06.9174920Z Metadata: read
+2026-09-08T19:15:06.9175437Z Packages: read
+2026-09-08T19:15:06.9175931Z ##[endgroup]
+2026-09-08T19:15:06.9177675Z Secret source: Actions
+2026-09-08T19:15:06.9178556Z Prepare workflow directory
+2026-09-08T19:15:06.9623718Z Prepare all required actions
+2026-09-08T19:15:06.9667005Z Getting action download info
+2026-09-08T19:15:07.2512192Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-09-08T19:15:07.3793082Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-09-08T19:15:07.6832202Z Complete job name: Run Tests
+2026-09-08T19:15:07.7355550Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-08T19:15:07.7362264Z ##[group]Run actions/checkout@v4
+2026-09-08T19:15:07.7362952Z with:
+2026-09-08T19:15:07.7363423Z   repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-08T19:15:07.7366903Z   token: ***
+2026-09-08T19:15:07.7367344Z   ssh-strict: true
+2026-09-08T19:15:07.7367770Z   ssh-user: git
+2026-09-08T19:15:07.7368255Z   persist-credentials: true
+2026-09-08T19:15:07.7368737Z   clean: true
+2026-09-08T19:15:07.7369206Z   sparse-checkout-cone-mode: true
+2026-09-08T19:15:07.7369714Z   fetch-depth: 1
+2026-09-08T19:15:07.7370151Z   fetch-tags: false
+2026-09-08T19:15:07.7370601Z   show-progress: true
+2026-09-08T19:15:07.7371043Z   lfs: false
+2026-09-08T19:15:07.7371584Z   submodules: false
+2026-09-08T19:15:07.7372032Z   set-safe-directory: true
+2026-09-08T19:15:07.7372558Z   allow-unsafe-pr-checkout: false
+2026-09-08T19:15:07.7373190Z env:
+2026-09-08T19:15:07.7373755Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-08T19:15:07.7374431Z ##[endgroup]
+2026-09-08T19:15:07.8248413Z Syncing repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-08T19:15:07.8250621Z ##[group]Getting Git version info
+2026-09-08T19:15:07.8251773Z Working directory is '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-08T19:15:07.8253266Z [command]/usr/bin/git version
+2026-09-08T19:15:07.9416924Z git version 2.55.0
+2026-09-08T19:15:07.9434934Z ##[endgroup]
+2026-09-08T19:15:07.9448138Z Temporarily overriding HOME='/home/runner/work/_temp/d92e3c24-67b6-4d3c-b2c7-14e57712c523' before making global git config changes
+2026-09-08T19:15:07.9449902Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-08T19:15:07.9453711Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-08T19:15:07.9495786Z Deleting the contents of '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-08T19:15:07.9499126Z ##[group]Initializing the repository
+2026-09-08T19:15:07.9503602Z [command]/usr/bin/git init /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-08T19:15:07.9582323Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-09-08T19:15:07.9585478Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-09-08T19:15:07.9587414Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-09-08T19:15:07.9588961Z hint: call:
+2026-09-08T19:15:07.9589759Z hint:
+2026-09-08T19:15:07.9590675Z hint: 	git config --global init.defaultBranch <name>
+2026-09-08T19:15:07.9591717Z hint:
+2026-09-08T19:15:07.9592771Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-09-08T19:15:07.9594197Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-09-08T19:15:07.9595475Z hint:
+2026-09-08T19:15:07.9596184Z hint: 	git branch -m <name>
+2026-09-08T19:15:07.9596975Z hint:
+2026-09-08T19:15:07.9597928Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-09-08T19:15:07.9599690Z Initialized empty Git repository in /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/.git/
+2026-09-08T19:15:07.9602500Z [command]/usr/bin/git remote add origin https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-08T19:15:07.9639475Z ##[endgroup]
+2026-09-08T19:15:07.9640732Z ##[group]Disabling automatic garbage collection
+2026-09-08T19:15:07.9641845Z [command]/usr/bin/git config --local gc.auto 0
+2026-09-08T19:15:07.9666846Z ##[endgroup]
+2026-09-08T19:15:07.9668059Z ##[group]Setting up auth
+2026-09-08T19:15:07.9673287Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-08T19:15:07.9699976Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-08T19:15:07.9988949Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-08T19:15:08.0014146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-08T19:15:08.0177066Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-08T19:15:08.0201845Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-08T19:15:08.0367938Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-09-08T19:15:08.0395852Z ##[endgroup]
+2026-09-08T19:15:08.0396710Z ##[group]Fetching the repository
+2026-09-08T19:15:08.0403454Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a38cc05729978065443b0aeaa9df10a3de803bb3:refs/remotes/origin/fix/ai-dependency-dep_019-t1-211458
+2026-09-08T19:15:09.2560524Z From https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-08T19:15:09.2562183Z  * [new ref]         a38cc05729978065443b0aeaa9df10a3de803bb3 -> origin/fix/ai-dependency-dep_019-t1-211458
+2026-09-08T19:15:09.2573579Z ##[endgroup]
+2026-09-08T19:15:09.2575018Z ##[group]Determining the checkout info
+2026-09-08T19:15:09.2576251Z ##[endgroup]
+2026-09-08T19:15:09.2577076Z [command]/usr/bin/git sparse-checkout disable
+2026-09-08T19:15:09.2621294Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-09-08T19:15:09.2646029Z ##[group]Checking out the ref
+2026-09-08T19:15:09.2651135Z [command]/usr/bin/git checkout --progress --force -B fix/ai-dependency-dep_019-t1-211458 refs/remotes/origin/fix/ai-dependency-dep_019-t1-211458
+2026-09-08T19:15:09.3036458Z Switched to a new branch 'fix/ai-dependency-dep_019-t1-211458'
+2026-09-08T19:15:09.3039019Z branch 'fix/ai-dependency-dep_019-t1-211458' set up to track 'origin/fix/ai-dependency-dep_019-t1-211458'.
+2026-09-08T19:15:09.3047978Z ##[endgroup]
+2026-09-08T19:15:09.3074871Z [command]/usr/bin/git log -1 --format=%H
+2026-09-08T19:15:09.3093723Z a38cc05729978065443b0aeaa9df10a3de803bb3
+2026-09-08T19:15:09.3391565Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-08T19:15:09.3396235Z ##[group]Run actions/setup-python@v5
+2026-09-08T19:15:09.3397379Z with:
+2026-09-08T19:15:09.3398289Z   python-version: 3.11
+2026-09-08T19:15:09.3399360Z   check-latest: false
+2026-09-08T19:15:09.3406275Z   token: ***
+2026-09-08T19:15:09.3407261Z   update-environment: true
+2026-09-08T19:15:09.3408365Z   allow-prereleases: false
+2026-09-08T19:15:09.3409390Z   freethreaded: false
+2026-09-08T19:15:09.3410371Z env:
+2026-09-08T19:15:09.3411568Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-08T19:15:09.3412930Z ##[endgroup]
+2026-09-08T19:15:09.4563911Z ##[group]Installed versions
+2026-09-08T19:15:09.4635340Z (node:2036) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-08T19:15:09.4638290Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-08T19:15:09.4641325Z Successfully set up CPython (3.11.16)
+2026-09-08T19:15:09.4643477Z ##[endgroup]
+2026-09-08T19:15:09.4809379Z ##[group]Run python -m pip install --upgrade pip
+2026-09-08T19:15:09.4810806Z [36;1mpython -m pip install --upgrade pip[0m
+2026-09-08T19:15:09.4812018Z [36;1mpip install -r requirements.txt[0m
+2026-09-08T19:15:09.4848127Z shell: /usr/bin/bash -e {0}
+2026-09-08T19:15:09.4849229Z env:
+2026-09-08T19:15:09.4850551Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-08T19:15:09.4852086Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-08T19:15:09.4853615Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-08T19:15:09.4855373Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-08T19:15:09.4856798Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-08T19:15:09.4858147Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-08T19:15:09.4859550Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-08T19:15:09.4860782Z ##[endgroup]
+2026-09-08T19:15:10.1434338Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages (26.2.1)
+2026-09-08T19:15:10.6869970Z Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+2026-09-08T19:15:10.7687717Z   Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+2026-09-08T19:15:10.8837029Z Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+2026-09-08T19:15:10.8996074Z   Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+2026-09-08T19:15:11.0270170Z Collecting spacy==3.7.0 (from -r requirements.txt (line 4))
+2026-09-08T19:15:11.0448741Z   Downloading spacy-3.7.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+2026-09-08T19:15:11.2638377Z Collecting thinc==8.2.2 (from -r requirements.txt (line 5))
+2026-09-08T19:15:11.2818903Z   Downloading thinc-8.2.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (15 kB)
+2026-09-08T19:15:11.3042205Z Collecting spacy-legacy==3.0.11 (from -r requirements.txt (line 6))
+2026-09-08T19:15:11.3209359Z   Downloading spacy_legacy-3.0.11-py2.py3-none-any.whl.metadata (2.8 kB)
+2026-09-08T19:15:11.3602821Z Collecting cymem==2.0.2 (from -r requirements.txt (line 7))
+2026-09-08T19:15:11.3770135Z   Downloading cymem-2.0.2.tar.gz (47 kB)
+2026-09-08T19:15:11.3903690Z   Installing build dependencies: started
+2026-09-08T19:15:12.0786029Z   Installing build dependencies: finished with status 'done'
+2026-09-08T19:15:12.0790567Z   Getting requirements to build wheel: started
+2026-09-08T19:15:12.3624538Z   Getting requirements to build wheel: finished with status 'done'
+2026-09-08T19:15:12.3634724Z   Installing backend dependencies: started
+2026-09-08T19:15:13.0826792Z   Installing backend dependencies: finished with status 'done'
+2026-09-08T19:15:13.0829704Z   Preparing metadata (pyproject.toml): started
+2026-09-08T19:15:13.2442361Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-09-08T19:15:13.2615275Z Collecting iniconfig (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-08T19:15:13.2773542Z   Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+2026-09-08T19:15:13.2975758Z Collecting packaging (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-08T19:15:13.3131447Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-09-08T19:15:13.3611366Z Collecting pluggy<2.0,>=0.12 (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-08T19:15:13.3768739Z   Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+2026-09-08T19:15:13.7404294Z Collecting coverage>=5.2.1 (from coverage[toml]>=5.2.1->pytest-cov==4.1.0->-r requirements.txt (line 2))
+2026-09-08T19:15:13.7568984Z   Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.6 kB)
+2026-09-08T19:15:13.7787922Z Collecting spacy-loggers<2.0.0,>=1.0.0 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:13.7953153Z   Downloading spacy_loggers-1.0.5-py3-none-any.whl.metadata (23 kB)
+2026-09-08T19:15:13.8337056Z Collecting murmurhash<1.1.0,>=0.28.0 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:13.8508478Z   Downloading murmurhash-1.0.15-cp311-cp311-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl.metadata (2.3 kB)
+2026-09-08T19:15:13.8832150Z Collecting preshed<3.1.0,>=3.0.2 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:13.9003547Z   Downloading preshed-3.0.13-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+2026-09-08T19:15:13.9551445Z Collecting wasabi<1.2.0,>=0.9.1 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:13.9719708Z   Downloading wasabi-1.1.3-py3-none-any.whl.metadata (28 kB)
+2026-09-08T19:15:14.1405088Z Collecting srsly<3.0.0,>=2.4.3 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.1577520Z   Downloading srsly-2.5.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+2026-09-08T19:15:14.1763954Z Collecting catalogue<2.1.0,>=2.0.6 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.1920490Z   Downloading catalogue-2.0.10-py3-none-any.whl.metadata (14 kB)
+2026-09-08T19:15:14.2116113Z Collecting weasel<0.4.0,>=0.1.0 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.2275037Z   Downloading weasel-0.3.4-py3-none-any.whl.metadata (4.7 kB)
+2026-09-08T19:15:14.2488351Z Collecting typer<0.10.0,>=0.3.0 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.2657022Z   Downloading typer-0.9.4-py3-none-any.whl.metadata (14 kB)
+2026-09-08T19:15:14.4018319Z Collecting pathy>=0.10.0 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.4184420Z   Downloading pathy-0.14.2-py3-none-any.whl.metadata (15 kB)
+2026-09-08T19:15:14.4586767Z Collecting smart-open<7.0.0,>=5.2.1 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.4758676Z   Downloading smart_open-6.4.0-py3-none-any.whl.metadata (21 kB)
+2026-09-08T19:15:14.6026459Z Collecting tqdm<5.0.0,>=4.38.0 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.6183373Z   Downloading tqdm-4.70.0-py3-none-any.whl.metadata (57 kB)
+2026-09-08T19:15:14.6485711Z Collecting requests<3.0.0,>=2.13.0 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.6645396Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-09-08T19:15:14.7773787Z Collecting pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.7937219Z   Downloading pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+2026-09-08T19:15:14.8210774Z Collecting jinja2 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.8369316Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-09-08T19:15:14.8400232Z Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages (from spacy==3.7.0->-r requirements.txt (line 4)) (79.0.1)
+2026-09-08T19:15:14.8563449Z Collecting langcodes<4.0.0,>=3.2.0 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:14.8719642Z   Downloading langcodes-3.5.1-py3-none-any.whl.metadata (30 kB)
+2026-09-08T19:15:15.0309626Z Collecting numpy>=1.19.0 (from spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:15.0469526Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-09-08T19:15:15.0884026Z Collecting blis<0.8.0,>=0.7.8 (from thinc==8.2.2->-r requirements.txt (line 5))
+2026-09-08T19:15:15.1057819Z   Downloading blis-0.7.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.4 kB)
+2026-09-08T19:15:15.2088042Z Collecting confection<1.0.0,>=0.0.1 (from thinc==8.2.2->-r requirements.txt (line 5))
+2026-09-08T19:15:15.2254669Z   Downloading confection-0.1.5-py3-none-any.whl.metadata (19 kB)
+2026-09-08T19:15:15.3020467Z Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:15.3179962Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-09-08T19:15:15.9312000Z Collecting pydantic-core==2.46.5 (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:15.9472958Z   Downloading pydantic_core-2.46.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+2026-09-08T19:15:16.0668444Z Collecting typing-extensions>=4.14.1 (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.0828647Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-09-08T19:15:16.1005267Z Collecting typing-inspection>=0.4.2 (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.1162772Z   Downloading typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+2026-09-08T19:15:16.2045156Z Collecting charset_normalizer<4,>=2 (from requests<3.0.0,>=2.13.0->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.2220072Z   Downloading charset_normalizer-3.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (45 kB)
+2026-09-08T19:15:16.2705015Z Collecting idna<4,>=2.5 (from requests<3.0.0,>=2.13.0->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.2868815Z   Downloading idna-3.19-py3-none-any.whl.metadata (9.2 kB)
+2026-09-08T19:15:16.3165481Z Collecting urllib3<3,>=1.26 (from requests<3.0.0,>=2.13.0->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.3325278Z   Downloading urllib3-2.7.0-py3-none-any.whl.metadata (6.9 kB)
+2026-09-08T19:15:16.3545668Z Collecting certifi>=2023.5.7 (from requests<3.0.0,>=2.13.0->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.3701864Z   Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+2026-09-08T19:15:16.3940324Z Collecting click<9.0.0,>=7.1.1 (from typer<0.10.0,>=0.3.0->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.4098235Z   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+2026-09-08T19:15:16.5714898Z Collecting cloudpathlib<0.17.0,>=0.7.0 (from weasel<0.4.0,>=0.1.0->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.5880686Z   Downloading cloudpathlib-0.16.0-py3-none-any.whl.metadata (14 kB)
+2026-09-08T19:15:16.6139560Z Collecting pathlib-abc<0.6,>=0.5.2 (from pathy>=0.10.0->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.6328155Z   Downloading pathlib_abc-0.5.2-py3-none-any.whl.metadata (4.6 kB)
+2026-09-08T19:15:16.8081306Z Collecting MarkupSafe>=2.0 (from jinja2->spacy==3.7.0->-r requirements.txt (line 4))
+2026-09-08T19:15:16.8238990Z   Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-09-08T19:15:16.8482185Z Downloading pytest-7.4.0-py3-none-any.whl (323 kB)
+2026-09-08T19:15:16.9031066Z Downloading pytest_cov-4.1.0-py3-none-any.whl (21 kB)
+2026-09-08T19:15:16.9240174Z Downloading spacy-3.7.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.6 MB)
+2026-09-08T19:15:17.0632061Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 47.1 MB/s  0:00:00
+2026-09-08T19:15:17.0808026Z Downloading thinc-8.2.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (920 kB)
+2026-09-08T19:15:17.1423702Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 920.1/920.1 kB 11.3 MB/s  0:00:00
+2026-09-08T19:15:17.1589191Z Downloading spacy_legacy-3.0.11-py2.py3-none-any.whl (24 kB)
+2026-09-08T19:15:17.1792329Z Downloading blis-0.7.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.2 MB)
+2026-09-08T19:15:17.2784085Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 102.3 MB/s  0:00:00
+2026-09-08T19:15:17.2952086Z Downloading catalogue-2.0.10-py3-none-any.whl (17 kB)
+2026-09-08T19:15:17.3131762Z Downloading confection-0.1.5-py3-none-any.whl (35 kB)
+2026-09-08T19:15:17.3310636Z Downloading langcodes-3.5.1-py3-none-any.whl (183 kB)
+2026-09-08T19:15:17.4398876Z Downloading murmurhash-1.0.15-cp311-cp311-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (128 kB)
+2026-09-08T19:15:17.4584513Z Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-09-08T19:15:17.4780938Z Downloading preshed-3.0.13-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (823 kB)
+2026-09-08T19:15:17.4877117Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 823.1/823.1 kB 79.0 MB/s  0:00:00
+2026-09-08T19:15:17.5033415Z Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+2026-09-08T19:15:17.5277760Z Downloading pydantic_core-2.46.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+2026-09-08T19:15:17.5440052Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 127.3 MB/s  0:00:00
+2026-09-08T19:15:17.5602752Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-09-08T19:15:17.7332248Z Downloading charset_normalizer-3.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (262 kB)
+2026-09-08T19:15:17.7680862Z Downloading idna-3.19-py3-none-any.whl (68 kB)
+2026-09-08T19:15:17.7969469Z Downloading smart_open-6.4.0-py3-none-any.whl (57 kB)
+2026-09-08T19:15:17.8165068Z Downloading spacy_loggers-1.0.5-py3-none-any.whl (22 kB)
+2026-09-08T19:15:17.8428830Z Downloading srsly-2.5.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.1 MB)
+2026-09-08T19:15:17.9380480Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 9.5 MB/s  0:00:00
+2026-09-08T19:15:17.9541927Z Downloading tqdm-4.70.0-py3-none-any.whl (80 kB)
+2026-09-08T19:15:17.9772567Z Downloading typer-0.9.4-py3-none-any.whl (45 kB)
+2026-09-08T19:15:17.9947659Z Downloading click-8.5.0-py3-none-any.whl (125 kB)
+2026-09-08T19:15:18.0126874Z Downloading urllib3-2.7.0-py3-none-any.whl (131 kB)
+2026-09-08T19:15:18.0308116Z Downloading wasabi-1.1.3-py3-none-any.whl (27 kB)
+2026-09-08T19:15:18.0495835Z Downloading weasel-0.3.4-py3-none-any.whl (50 kB)
+2026-09-08T19:15:18.2501117Z Downloading cloudpathlib-0.16.0-py3-none-any.whl (45 kB)
+2026-09-08T19:15:18.2683478Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-09-08T19:15:18.2863780Z Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+2026-09-08T19:15:18.3104386Z Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (255 kB)
+2026-09-08T19:15:18.3291002Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-09-08T19:15:18.5867104Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 65.2 MB/s  0:00:00
+2026-09-08T19:15:18.6028016Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-09-08T19:15:18.6214973Z Downloading pathy-0.14.2-py3-none-any.whl (50 kB)
+2026-09-08T19:15:18.6855324Z Downloading pathlib_abc-0.5.2-py3-none-any.whl (19 kB)
+2026-09-08T19:15:18.7029926Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-09-08T19:15:18.7310592Z Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+2026-09-08T19:15:18.7485442Z Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-09-08T19:15:18.7668796Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-09-08T19:15:18.8096606Z Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-09-08T19:15:18.9196135Z Building wheels for collected packages: cymem
+2026-09-08T19:15:18.9202904Z   Building wheel for cymem (pyproject.toml): started
+2026-09-08T19:15:19.3545990Z   Building wheel for cymem (pyproject.toml): finished with status 'error'
+2026-09-08T19:15:19.3582118Z   error: subprocess-exited-with-error
+2026-09-08T19:15:19.3583227Z   
+2026-09-08T19:15:19.3584060Z   × Building wheel for cymem (pyproject.toml) did not run successfully.
+2026-09-08T19:15:19.3584976Z   │ exit code: 1
+2026-09-08T19:15:19.3585468Z   ╰─> [33 lines of output]
+2026-09-08T19:15:19.3586528Z       /tmp/pip-build-env-h2hn98sj/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+2026-09-08T19:15:19.3587571Z       !!
+2026-09-08T19:15:19.3587910Z       
+2026-09-08T19:15:19.3588636Z               ********************************************************************************
+2026-09-08T19:15:19.3589399Z               Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-09-08T19:15:19.3590057Z       
+2026-09-08T19:15:19.3590662Z               License :: OSI Approved :: MIT License
+2026-09-08T19:15:19.3591166Z       
+2026-09-08T19:15:19.3591914Z               See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-09-08T19:15:19.3592716Z               ********************************************************************************
+2026-09-08T19:15:19.3593210Z       
+2026-09-08T19:15:19.3593588Z       !!
+2026-09-08T19:15:19.3593965Z         self._finalize_license_expression()
+2026-09-08T19:15:19.3594461Z       running bdist_wheel
+2026-09-08T19:15:19.3595047Z       running build
+2026-09-08T19:15:19.3595411Z       running build_py
+2026-09-08T19:15:19.3595906Z       creating build/lib.linux-x86_64-cpython-311/cymem
+2026-09-08T19:15:19.3596620Z       copying cymem/__init__.py -> build/lib.linux-x86_64-cpython-311/cymem
+2026-09-08T19:15:19.3597393Z       copying cymem/about.py -> build/lib.linux-x86_64-cpython-311/cymem
+2026-09-08T19:15:19.3598099Z       creating build/lib.linux-x86_64-cpython-311/cymem/tests
+2026-09-08T19:15:19.3598812Z       copying cymem/tests/test_import.py -> build/lib.linux-x86_64-cpython-311/cymem/tests
+2026-09-08T19:15:19.3599563Z       copying cymem/cymem.pyx -> build/lib.linux-x86_64-cpython-311/cymem
+2026-09-08T19:15:19.3600198Z       copying cymem/cymem.pxd -> build/lib.linux-x86_64-cpython-311/cymem
+2026-09-08T19:15:19.3600755Z       copying cymem/__init__.pxd -> build/lib.linux-x86_64-cpython-311/cymem
+2026-09-08T19:15:19.3601339Z       running build_ext
+2026-09-08T19:15:19.3601679Z       building 'cymem.cymem' extension
+2026-09-08T19:15:19.3603214Z       g++ -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11 -c cymem/cymem.cpp -o build/temp.linux-x86_64-cpython-311/cymem/cymem.o -O3 -Wno-strict-prototypes -Wno-unused-function
+2026-09-08T19:15:19.3605672Z       cc1plus: warning: command-line option ‘-Wno-strict-prototypes’ is valid for C/ObjC but not for C++
+2026-09-08T19:15:19.3606532Z       cymem/cymem.cpp:181:12: fatal error: longintrepr.h: No such file or directory
+2026-09-08T19:15:19.3607321Z         181 |   #include "longintrepr.h"
+2026-09-08T19:15:19.3607757Z             |            ^~~~~~~~~~~~~~~
+2026-09-08T19:15:19.3608212Z       compilation terminated.
+2026-09-08T19:15:19.3609927Z       error: Command '['g++', '-Wsign-compare', '-DNDEBUG', '-g', '-fwrapv', '-O3', '-Wall', '-fPIC', '-I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11', '-I/opt/hostedtoolcache/Python/3.11.16/x64/include/python3.11', '-c', 'cymem/cymem.cpp', '-o', 'build/temp.linux-x86_64-cpython-311/cymem/cymem.o', '-O3', '-Wno-strict-prototypes', '-Wno-unused-function']' returned non-zero exit status 1.
+2026-09-08T19:15:19.3611573Z       [end of output]
+2026-09-08T19:15:19.3611942Z   
+2026-09-08T19:15:19.3612406Z   note: This error originates from a subprocess, and is likely not a problem with pip.
+2026-09-08T19:15:19.3613082Z   ERROR: Failed building wheel for cymem
+2026-09-08T19:15:19.3613493Z error: failed-wheel-build-for-install
+2026-09-08T19:15:19.3613775Z 
+2026-09-08T19:15:19.3614167Z × Failed to build installable wheels for some pyproject.toml based projects
+2026-09-08T19:15:19.3614906Z ╰─> cymem
+2026-09-08T19:15:19.3615230Z Failed to build cymem
+2026-09-08T19:15:19.4723043Z ##[error]Process completed with exit code 1.
+2026-09-08T19:15:19.4892337Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-08T19:15:19.4893552Z Post job cleanup.
+2026-09-08T19:15:19.5788558Z [command]/usr/bin/git version
+2026-09-08T19:15:19.5827238Z git version 2.55.0
+2026-09-08T19:15:19.5865987Z Temporarily overriding HOME='/home/runner/work/_temp/83f85463-1b39-44ca-8720-cc209c5b223a' before making global git config changes
+2026-09-08T19:15:19.5867523Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-08T19:15:19.5868853Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-08T19:15:19.5889418Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-08T19:15:19.5923112Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-08T19:15:19.6102528Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-08T19:15:19.6830482Z http.https://github.com/.extraheader
+2026-09-08T19:15:19.6841714Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-08T19:15:19.6873536Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-08T19:15:19.7052840Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-08T19:15:19.7079262Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-08T19:15:19.7352395Z Cleaning up orphan processes
+2026-09-08T19:15:19.7554122Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

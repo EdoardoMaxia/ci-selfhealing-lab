@@ -1,0 +1,53 @@
+window 2026-11-19T00:00:00Z..2026-11-19T23:59:59Z: 774 runs
+window 2026-11-25T00:00:00Z..2026-11-26T23:59:59Z: 2410 runs
+selected 2495 runs (2495 with metadata from the listing, 0 to look up one by one)
+already done: 0; to download: 2495
+50/2495 runs  {'ok': 50, 'expired': 0, 'not_found': 0, 'error': 0}  ~1275 runs/h  API requests 88
+100/2495 runs  {'ok': 100, 'expired': 0, 'not_found': 0, 'error': 0}  ~1691 runs/h  API requests 138
+150/2495 runs  {'ok': 150, 'expired': 0, 'not_found': 0, 'error': 0}  ~1675 runs/h  API requests 188
+Traceback (most recent call last):
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/models.py", line 937, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1260, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1430, in read_chunked
+    self._update_chunk_length()
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1354, in _update_chunk_length
+    raise ProtocolError("Response ended prematurely") from None
+urllib3.exceptions.ProtocolError: Response ended prematurely
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 306, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 271, in main
+    r = gh.run_logs(run_id, attempt)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 187, in run_logs
+    return self.get(f"{API}/repos/{self.repo}/actions/runs/{run_id}/attempts/{attempt}/logs")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/experiments/fetch_actions_logs.py", line 141, in get
+    r = self.s.get(url, timeout=120, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 805, in send
+    history = [resp for resp in gen]
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 292, in resolve_redirects
+    resp = self.send(
+           ^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/sessions.py", line 827, in send
+    r.content
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/models.py", line 1042, in content
+    self._content = b"".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b""
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiteam/project/code/edoardo/ci-selfhealing-lab/.venv/lib/python3.12/site-packages/requests/models.py", line 939, in generate
+    raise ChunkedEncodingError(e)
+requests.exceptions.ChunkedEncodingError: Response ended prematurely

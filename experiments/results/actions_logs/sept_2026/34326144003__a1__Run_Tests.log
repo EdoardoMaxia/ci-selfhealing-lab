@@ -1,0 +1,413 @@
+2026-09-09T07:53:11.4183331Z Current runner version: '2.337.0'
+2026-09-09T07:53:11.4203633Z ##[group]Runner Image Provisioner
+2026-09-09T07:53:11.4204429Z Hosted Compute Agent
+2026-09-09T07:53:11.4205095Z Version: 20260828.587
+2026-09-09T07:53:11.4205689Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-09T07:53:11.4206295Z Build Date: 2026-08-28T16:44:25Z
+2026-09-09T07:53:11.4206845Z Worker ID: {96327338-b6e7-4d7e-912d-480a0f16efea}
+2026-09-09T07:53:11.4207497Z Azure Region: westus3
+2026-09-09T07:53:11.4207974Z ##[endgroup]
+2026-09-09T07:53:11.4209164Z ##[group]Operating System
+2026-09-09T07:53:11.4209729Z Ubuntu
+2026-09-09T07:53:11.4210164Z 24.04.4
+2026-09-09T07:53:11.4210658Z LTS
+2026-09-09T07:53:11.4211083Z ##[endgroup]
+2026-09-09T07:53:11.4211552Z ##[group]Runner Image
+2026-09-09T07:53:11.4212093Z Image: ubuntu-24.04
+2026-09-09T07:53:11.4212563Z Version: 20260831.293.1
+2026-09-09T07:53:11.4213626Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+2026-09-09T07:53:11.4215020Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+2026-09-09T07:53:11.4216148Z ##[endgroup]
+2026-09-09T07:53:11.4217118Z ##[group]GITHUB_TOKEN Permissions
+2026-09-09T07:53:11.4218861Z Contents: read
+2026-09-09T07:53:11.4219377Z Metadata: read
+2026-09-09T07:53:11.4219878Z Packages: read
+2026-09-09T07:53:11.4220352Z ##[endgroup]
+2026-09-09T07:53:11.4222016Z Secret source: Actions
+2026-09-09T07:53:11.4222957Z Prepare workflow directory
+2026-09-09T07:53:11.4627651Z Prepare all required actions
+2026-09-09T07:53:11.4666348Z Getting action download info
+2026-09-09T07:53:11.7500337Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-09-09T07:53:11.9237901Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-09-09T07:53:12.1331821Z Complete job name: Run Tests
+2026-09-09T07:53:12.1870596Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T07:53:12.1877580Z ##[group]Run actions/checkout@v4
+2026-09-09T07:53:12.1878386Z with:
+2026-09-09T07:53:12.1878775Z   repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T07:53:12.1881947Z   token: ***
+2026-09-09T07:53:12.1882301Z   ssh-strict: true
+2026-09-09T07:53:12.1882660Z   ssh-user: git
+2026-09-09T07:53:12.1883023Z   persist-credentials: true
+2026-09-09T07:53:12.1883412Z   clean: true
+2026-09-09T07:53:12.1883770Z   sparse-checkout-cone-mode: true
+2026-09-09T07:53:12.1884187Z   fetch-depth: 1
+2026-09-09T07:53:12.1884530Z   fetch-tags: false
+2026-09-09T07:53:12.1885015Z   show-progress: true
+2026-09-09T07:53:12.1885378Z   lfs: false
+2026-09-09T07:53:12.1885749Z   submodules: false
+2026-09-09T07:53:12.1886108Z   set-safe-directory: true
+2026-09-09T07:53:12.1886510Z   allow-unsafe-pr-checkout: false
+2026-09-09T07:53:12.1887124Z env:
+2026-09-09T07:53:12.1887582Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T07:53:12.1888133Z ##[endgroup]
+2026-09-09T07:53:12.2704487Z Syncing repository: EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T07:53:12.2706295Z ##[group]Getting Git version info
+2026-09-09T07:53:12.2706936Z Working directory is '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T07:53:12.2707804Z [command]/usr/bin/git version
+2026-09-09T07:53:12.2790790Z git version 2.55.0
+2026-09-09T07:53:12.2838632Z ##[endgroup]
+2026-09-09T07:53:12.2851818Z Temporarily overriding HOME='/home/runner/work/_temp/89cda1e1-df7c-48e6-98ec-571184168434' before making global git config changes
+2026-09-09T07:53:12.2853580Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T07:53:12.2858102Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T07:53:12.2903596Z Deleting the contents of '/home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab'
+2026-09-09T07:53:12.2908964Z ##[group]Initializing the repository
+2026-09-09T07:53:12.2913224Z [command]/usr/bin/git init /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T07:53:12.3795128Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-09-09T07:53:12.3796684Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-09-09T07:53:12.3797677Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-09-09T07:53:12.3798438Z hint: call:
+2026-09-09T07:53:12.3798926Z hint:
+2026-09-09T07:53:12.3799572Z hint: 	git config --global init.defaultBranch <name>
+2026-09-09T07:53:12.3800210Z hint:
+2026-09-09T07:53:12.3800809Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-09-09T07:53:12.3801522Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-09-09T07:53:12.3802102Z hint:
+2026-09-09T07:53:12.3802435Z hint: 	git branch -m <name>
+2026-09-09T07:53:12.3802811Z hint:
+2026-09-09T07:53:12.3803297Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-09-09T07:53:12.3804193Z Initialized empty Git repository in /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab/.git/
+2026-09-09T07:53:12.3806212Z [command]/usr/bin/git remote add origin https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T07:53:12.3847180Z ##[endgroup]
+2026-09-09T07:53:12.3847808Z ##[group]Disabling automatic garbage collection
+2026-09-09T07:53:12.3850018Z [command]/usr/bin/git config --local gc.auto 0
+2026-09-09T07:53:12.3876722Z ##[endgroup]
+2026-09-09T07:53:12.3877301Z ##[group]Setting up auth
+2026-09-09T07:53:12.3881753Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T07:53:12.3910169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T07:53:12.5412796Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T07:53:12.5444769Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T07:53:12.5634217Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T07:53:12.5665378Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T07:53:12.5856736Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-09-09T07:53:12.5889700Z ##[endgroup]
+2026-09-09T07:53:12.5890422Z ##[group]Fetching the repository
+2026-09-09T07:53:12.5897593Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7752107540b0bf6467f1947d4578b8169bbf14ce:refs/remotes/origin/fix/ai-dependency-dep_030-t1-095303
+2026-09-09T07:53:14.0600353Z From https://github.com/EdoardoMaxia/ci-selfhealing-lab
+2026-09-09T07:53:14.0601750Z  * [new ref]         7752107540b0bf6467f1947d4578b8169bbf14ce -> origin/fix/ai-dependency-dep_030-t1-095303
+2026-09-09T07:53:14.0604471Z ##[endgroup]
+2026-09-09T07:53:14.0605474Z ##[group]Determining the checkout info
+2026-09-09T07:53:14.0606410Z ##[endgroup]
+2026-09-09T07:53:14.0612896Z [command]/usr/bin/git sparse-checkout disable
+2026-09-09T07:53:14.0660127Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-09-09T07:53:14.0690400Z ##[group]Checking out the ref
+2026-09-09T07:53:14.0703506Z [command]/usr/bin/git checkout --progress --force -B fix/ai-dependency-dep_030-t1-095303 refs/remotes/origin/fix/ai-dependency-dep_030-t1-095303
+2026-09-09T07:53:14.1066448Z Switched to a new branch 'fix/ai-dependency-dep_030-t1-095303'
+2026-09-09T07:53:14.1068424Z branch 'fix/ai-dependency-dep_030-t1-095303' set up to track 'origin/fix/ai-dependency-dep_030-t1-095303'.
+2026-09-09T07:53:14.1075357Z ##[endgroup]
+2026-09-09T07:53:14.1114751Z [command]/usr/bin/git log -1 --format=%H
+2026-09-09T07:53:14.1137190Z 7752107540b0bf6467f1947d4578b8169bbf14ce
+2026-09-09T07:53:14.1424525Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T07:53:14.1428590Z ##[group]Run actions/setup-python@v5
+2026-09-09T07:53:14.1429511Z with:
+2026-09-09T07:53:14.1430266Z   python-version: 3.11
+2026-09-09T07:53:14.1431104Z   check-latest: false
+2026-09-09T07:53:14.1437518Z   token: ***
+2026-09-09T07:53:14.1438311Z   update-environment: true
+2026-09-09T07:53:14.1439218Z   allow-prereleases: false
+2026-09-09T07:53:14.1440079Z   freethreaded: false
+2026-09-09T07:53:14.1440852Z env:
+2026-09-09T07:53:14.1441831Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T07:53:14.1442999Z ##[endgroup]
+2026-09-09T07:53:14.2495860Z ##[group]Installed versions
+2026-09-09T07:53:14.2577880Z (node:2022) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-09-09T07:53:14.2580257Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-09-09T07:53:14.2581919Z Successfully set up CPython (3.11.16)
+2026-09-09T07:53:14.2583989Z ##[endgroup]
+2026-09-09T07:53:14.2725564Z ##[group]Run python -m pip install --upgrade pip
+2026-09-09T07:53:14.2726736Z [36;1mpython -m pip install --upgrade pip[0m
+2026-09-09T07:53:14.2727741Z [36;1mpip install -r requirements.txt[0m
+2026-09-09T07:53:14.2776460Z shell: /usr/bin/bash -e {0}
+2026-09-09T07:53:14.2777332Z env:
+2026-09-09T07:53:14.2778308Z   PYTHONPATH: /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T07:53:14.2779618Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T07:53:14.2780897Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib/pkgconfig
+2026-09-09T07:53:14.2782191Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T07:53:14.2783368Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T07:53:14.2784748Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.16/x64
+2026-09-09T07:53:14.2786883Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.16/x64/lib
+2026-09-09T07:53:14.2788701Z ##[endgroup]
+2026-09-09T07:53:14.8313930Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages (26.2.1)
+2026-09-09T07:53:15.2908478Z Collecting pytest==7.4.0 (from -r requirements.txt (line 1))
+2026-09-09T07:53:15.3425824Z   Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+2026-09-09T07:53:15.3564498Z Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 2))
+2026-09-09T07:53:15.3597012Z   Downloading pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+2026-09-09T07:53:15.4877771Z Collecting pillow==8.3.2 (from -r requirements.txt (line 4))
+2026-09-09T07:53:15.4921669Z   Downloading Pillow-8.3.2.tar.gz (48.8 MB)
+2026-09-09T07:53:18.3172856Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.8/48.8 MB 17.3 MB/s  0:00:02
+2026-09-09T07:53:19.0061042Z   Installing build dependencies: started
+2026-09-09T07:53:19.6664530Z   Installing build dependencies: finished with status 'done'
+2026-09-09T07:53:19.6668954Z   Getting requirements to build wheel: started
+2026-09-09T07:53:19.9907799Z   Getting requirements to build wheel: finished with status 'done'
+2026-09-09T07:53:19.9914513Z   Preparing metadata (pyproject.toml): started
+2026-09-09T07:53:20.1539523Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-09-09T07:53:20.1640232Z Collecting iniconfig (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T07:53:20.1680941Z   Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+2026-09-09T07:53:20.1813576Z Collecting packaging (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T07:53:20.1843882Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-09-09T07:53:20.1949133Z Collecting pluggy<2.0,>=0.12 (from pytest==7.4.0->-r requirements.txt (line 1))
+2026-09-09T07:53:20.1978781Z   Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+2026-09-09T07:53:20.4946918Z Collecting coverage>=5.2.1 (from coverage[toml]>=5.2.1->pytest-cov==4.1.0->-r requirements.txt (line 2))
+2026-09-09T07:53:20.4985705Z   Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.6 kB)
+2026-09-09T07:53:20.5070133Z Downloading pytest-7.4.0-py3-none-any.whl (323 kB)
+2026-09-09T07:53:20.5146429Z Downloading pytest_cov-4.1.0-py3-none-any.whl (21 kB)
+2026-09-09T07:53:20.7259911Z Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-09-09T07:53:20.7310632Z Downloading coverage-7.16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (255 kB)
+2026-09-09T07:53:20.7361914Z Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-09-09T07:53:20.7410365Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-09-09T07:53:20.7547316Z Building wheels for collected packages: pillow
+2026-09-09T07:53:20.7553506Z   Building wheel for pillow (pyproject.toml): started
+2026-09-09T07:53:21.0115134Z   Building wheel for pillow (pyproject.toml): finished with status 'error'
+2026-09-09T07:53:21.0181047Z   error: subprocess-exited-with-error
+2026-09-09T07:53:21.0181694Z   
+2026-09-09T07:53:21.0182846Z   × Building wheel for pillow (pyproject.toml) did not run successfully.
+2026-09-09T07:53:21.0183396Z   │ exit code: 1
+2026-09-09T07:53:21.0183724Z   ╰─> [212 lines of output]
+2026-09-09T07:53:21.0184552Z       /tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+2026-09-09T07:53:21.0185906Z       !!
+2026-09-09T07:53:21.0186361Z       
+2026-09-09T07:53:21.0186631Z Failed to build pillow
+2026-09-09T07:53:21.0187179Z               ********************************************************************************
+2026-09-09T07:53:21.0188024Z               Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-09-09T07:53:21.0188779Z       
+2026-09-09T07:53:21.0189420Z               License :: OSI Approved :: Historical Permission Notice and Disclaimer (HPND)
+2026-09-09T07:53:21.0190112Z       
+2026-09-09T07:53:21.0190822Z               See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-09-09T07:53:21.0191678Z               ********************************************************************************
+2026-09-09T07:53:21.0192252Z       
+2026-09-09T07:53:21.0192620Z       !!
+2026-09-09T07:53:21.0193073Z         self._finalize_license_expression()
+2026-09-09T07:53:21.0193645Z       running bdist_wheel
+2026-09-09T07:53:21.0194124Z       running build
+2026-09-09T07:53:21.0194533Z       running build_py
+2026-09-09T07:53:21.0195263Z       creating build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0196002Z       copying src/PIL/GifImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0196824Z       copying src/PIL/ImageMode.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0197628Z       copying src/PIL/ContainerIO.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0198452Z       copying src/PIL/_version.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0199286Z       copying src/PIL/ImagePalette.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0200168Z       copying src/PIL/PpmImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0201048Z       copying src/PIL/CurImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0202161Z       copying src/PIL/_tkinter_finder.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0203024Z       copying src/PIL/IcoImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0203884Z       copying src/PIL/PcfFontFile.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0204907Z       copying src/PIL/PsdImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0205790Z       copying src/PIL/__init__.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0206586Z       copying src/PIL/ImageDraw.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0207412Z       copying src/PIL/IptcImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0208259Z       copying src/PIL/ImageMath.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0209369Z       copying src/PIL/ExifTags.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0210569Z       copying src/PIL/ImageOps.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0211421Z       copying src/PIL/SpiderImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0212283Z       copying src/PIL/ImageFile.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0213219Z       copying src/PIL/FitsStubImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0214133Z       copying src/PIL/GribStubImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0215143Z       copying src/PIL/MicImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0216230Z       copying src/PIL/FpxImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0217108Z       copying src/PIL/PdfParser.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0217951Z       copying src/PIL/XbmImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0218716Z       copying src/PIL/ImageTk.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0219565Z       copying src/PIL/XVThumbImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0220379Z       copying src/PIL/PSDraw.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0221189Z       copying src/PIL/JpegImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0222050Z       copying src/PIL/ImageShow.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0222880Z       copying src/PIL/PaletteFile.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0223720Z       copying src/PIL/JpegPresets.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0224564Z       copying src/PIL/Image.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0225530Z       copying src/PIL/PdfImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0226385Z       copying src/PIL/ImageChops.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0227256Z       copying src/PIL/ImageEnhance.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0228075Z       copying src/PIL/_util.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0228873Z       copying src/PIL/PcdImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0229810Z       copying src/PIL/FtexImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0230676Z       copying src/PIL/MpegImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0231505Z       copying src/PIL/MpoImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0232390Z       copying src/PIL/WalImageFile.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0233297Z       copying src/PIL/GimpGradientFile.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0234127Z       copying src/PIL/ImageGrab.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0235057Z       copying src/PIL/SgiImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0236106Z       copying src/PIL/WmfImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0236941Z       copying src/PIL/PyAccess.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0237781Z       copying src/PIL/FliImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0238635Z       copying src/PIL/ImtImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0239478Z       copying src/PIL/features.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0240340Z       copying src/PIL/IcnsImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0241262Z       copying src/PIL/DcxImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0242101Z       copying src/PIL/TiffImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0242942Z       copying src/PIL/TgaImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0243830Z       copying src/PIL/Jpeg2KImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0244800Z       copying src/PIL/ImageQt.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0245647Z       copying src/PIL/ImageFilter.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0246488Z       copying src/PIL/ImageMorph.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0247299Z       copying src/PIL/GdImageFile.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0248131Z       copying src/PIL/BlpImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0249173Z       copying src/PIL/ImageCms.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0249970Z       copying src/PIL/BdfFontFile.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0250792Z       copying src/PIL/PcxImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0251644Z       copying src/PIL/WebPImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0252486Z       copying src/PIL/MspImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0253292Z       copying src/PIL/ImageStat.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0254105Z       copying src/PIL/FontFile.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0255072Z       copying src/PIL/TiffTags.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0255924Z       copying src/PIL/DdsImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0256790Z       copying src/PIL/PixarImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0257608Z       copying src/PIL/__main__.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0258362Z       copying src/PIL/ImageFont.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0259202Z       copying src/PIL/SunImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0260053Z       copying src/PIL/PalmImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0260866Z       copying src/PIL/ImageDraw2.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0261699Z       copying src/PIL/McIdasImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0262540Z       copying src/PIL/_binary.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0263362Z       copying src/PIL/GimpPaletteFile.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0264176Z       copying src/PIL/XpmImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0265218Z       copying src/PIL/Hdf5StubImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0266136Z       copying src/PIL/ImImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0267017Z       copying src/PIL/BmpImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0268262Z       copying src/PIL/BufrStubImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0269210Z       copying src/PIL/PngImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0270036Z       copying src/PIL/ImageTransform.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0270805Z       copying src/PIL/ImageWin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0271585Z       copying src/PIL/ImagePath.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0272417Z       copying src/PIL/EpsImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0273280Z       copying src/PIL/ImageSequence.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0274195Z       copying src/PIL/GbrImagePlugin.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0275218Z       copying src/PIL/TarIO.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0276048Z       copying src/PIL/ImageColor.py -> build/lib.linux-x86_64-cpython-311/PIL
+2026-09-09T07:53:21.0276753Z       running egg_info
+2026-09-09T07:53:21.0277283Z       writing src/Pillow.egg-info/PKG-INFO
+2026-09-09T07:53:21.0277916Z       writing dependency_links to src/Pillow.egg-info/dependency_links.txt
+2026-09-09T07:53:21.0278688Z       writing top-level names to src/Pillow.egg-info/top_level.txt
+2026-09-09T07:53:21.0279407Z       reading manifest file 'src/Pillow.egg-info/SOURCES.txt'
+2026-09-09T07:53:21.0280047Z       reading manifest template 'MANIFEST.in'
+2026-09-09T07:53:21.0280617Z       warning: no files found matching '*.c'
+2026-09-09T07:53:21.0281171Z       warning: no files found matching '*.h'
+2026-09-09T07:53:21.0281921Z       warning: no files found matching '*.sh'
+2026-09-09T07:53:21.0282613Z       warning: no previously-included files found matching '.appveyor.yml'
+2026-09-09T07:53:21.0283412Z       warning: no previously-included files found matching '.clang-format'
+2026-09-09T07:53:21.0284184Z       warning: no previously-included files found matching '.coveragerc'
+2026-09-09T07:53:21.0285251Z       warning: no previously-included files found matching '.editorconfig'
+2026-09-09T07:53:21.0285880Z       warning: no previously-included files found matching '.readthedocs.yml'
+2026-09-09T07:53:21.0286518Z       warning: no previously-included files found matching 'codecov.yml'
+2026-09-09T07:53:21.0287188Z       warning: no previously-included files matching '.git*' found anywhere in distribution
+2026-09-09T07:53:21.0287952Z       warning: no previously-included files matching '*.pyc' found anywhere in distribution
+2026-09-09T07:53:21.0288694Z       warning: no previously-included files matching '*.so' found anywhere in distribution
+2026-09-09T07:53:21.0289319Z       no previously-included directories found matching '.ci'
+2026-09-09T07:53:21.0289904Z       adding license file 'LICENSE'
+2026-09-09T07:53:21.0290320Z       writing manifest file 'src/Pillow.egg-info/SOURCES.txt'
+2026-09-09T07:53:21.0290733Z       running build_ext
+2026-09-09T07:53:21.0291013Z       
+2026-09-09T07:53:21.0291240Z       
+2026-09-09T07:53:21.0291559Z       The headers or library files could not be found for jpeg,
+2026-09-09T07:53:21.0292074Z       a required dependency when compiling Pillow from source.
+2026-09-09T07:53:21.0292479Z       
+2026-09-09T07:53:21.0292754Z       Please see the install instructions at:
+2026-09-09T07:53:21.0293257Z          https://pillow.readthedocs.io/en/latest/installation.html
+2026-09-09T07:53:21.0293698Z       
+2026-09-09T07:53:21.0293955Z       Traceback (most recent call last):
+2026-09-09T07:53:21.0298230Z         File "<string>", line 976, in <module>
+2026-09-09T07:53:21.0298830Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/__init__.py", line 117, in setup
+2026-09-09T07:53:21.0299354Z           return distutils.core.setup(**attrs)  # type: ignore[return-value]
+2026-09-09T07:53:21.0299665Z                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-09-09T07:53:21.0300150Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 168, in setup
+2026-09-09T07:53:21.0300753Z           return run_commands(dist)
+2026-09-09T07:53:21.0300959Z                  ^^^^^^^^^^^^^^^^^^
+2026-09-09T07:53:21.0301421Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/core.py", line 184, in run_commands
+2026-09-09T07:53:21.0301888Z           dist.run_commands()
+2026-09-09T07:53:21.0302347Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1028, in run_commands
+2026-09-09T07:53:21.0302827Z           self.run_command(cmd)
+2026-09-09T07:53:21.0303288Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+2026-09-09T07:53:21.0303718Z           super().run_command(command)
+2026-09-09T07:53:21.0304207Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+2026-09-09T07:53:21.0304891Z           cmd_obj.run()
+2026-09-09T07:53:21.0305558Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/command/bdist_wheel.py", line 385, in run
+2026-09-09T07:53:21.0306065Z           self.run_command("build")
+2026-09-09T07:53:21.0306551Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+2026-09-09T07:53:21.0307025Z           self.distribution.run_command(command)
+2026-09-09T07:53:21.0307601Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+2026-09-09T07:53:21.0308033Z           super().run_command(command)
+2026-09-09T07:53:21.0308503Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+2026-09-09T07:53:21.0308939Z           cmd_obj.run()
+2026-09-09T07:53:21.0309358Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/command/build.py", line 137, in run
+2026-09-09T07:53:21.0309809Z           self.run_command(cmd_name)
+2026-09-09T07:53:21.0310285Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+2026-09-09T07:53:21.0310762Z           self.distribution.run_command(command)
+2026-09-09T07:53:21.0311222Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/dist.py", line 1106, in run_command
+2026-09-09T07:53:21.0311645Z           super().run_command(command)
+2026-09-09T07:53:21.0312094Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+2026-09-09T07:53:21.0312524Z           cmd_obj.run()
+2026-09-09T07:53:21.0312929Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 95, in run
+2026-09-09T07:53:21.0313358Z           _build_ext.run(self)
+2026-09-09T07:53:21.0313810Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 382, in run
+2026-09-09T07:53:21.0314273Z           self.build_extensions()
+2026-09-09T07:53:21.0314530Z         File "<string>", line 788, in build_extensions
+2026-09-09T07:53:21.0314970Z       RequiredDependencyException: jpeg
+2026-09-09T07:53:21.0315184Z       
+2026-09-09T07:53:21.0315420Z       During handling of the above exception, another exception occurred:
+2026-09-09T07:53:21.0315703Z       
+2026-09-09T07:53:21.0315879Z       Traceback (most recent call last):
+2026-09-09T07:53:21.0316408Z         File "/opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 389, in <module>
+2026-09-09T07:53:21.0316900Z           main()
+2026-09-09T07:53:21.0317379Z         File "/opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 373, in main
+2026-09-09T07:53:21.0318062Z           json_out["return_val"] = hook(**hook_input["kwargs"])
+2026-09-09T07:53:21.0318329Z                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-09-09T07:53:21.0318870Z         File "/opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 280, in build_wheel
+2026-09-09T07:53:21.0319381Z           return _build_backend().build_wheel(
+2026-09-09T07:53:21.0319610Z                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-09-09T07:53:21.0320050Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/build_meta.py", line 441, in build_wheel
+2026-09-09T07:53:21.0320577Z           return _build(['bdist_wheel', '--dist-info-dir', str(metadata_directory)])
+2026-09-09T07:53:21.0320923Z                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-09-09T07:53:21.0321401Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/build_meta.py", line 429, in _build
+2026-09-09T07:53:21.0321833Z           return self._build_with_temp_dir(
+2026-09-09T07:53:21.0322052Z                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-09-09T07:53:21.0322515Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/build_meta.py", line 410, in _build_with_temp_dir
+2026-09-09T07:53:21.0322968Z           self.run_setup()
+2026-09-09T07:53:21.0323485Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/build_meta.py", line 520, in run_setup
+2026-09-09T07:53:21.0323966Z           super().run_setup(setup_script=setup_script)
+2026-09-09T07:53:21.0324429Z         File "/tmp/pip-build-env-hz6dplfo/overlay/lib/python3.11/site-packages/setuptools/build_meta.py", line 317, in run_setup
+2026-09-09T07:53:21.0325056Z           exec(code, locals())  # noqa: S102 # exec is intentional here
+2026-09-09T07:53:21.0325332Z           ^^^^^^^^^^^^^^^^^^^^
+2026-09-09T07:53:21.0325574Z         File "<string>", line 1035, in <module>
+2026-09-09T07:53:21.0325812Z       RequiredDependencyException:
+2026-09-09T07:53:21.0326010Z       
+2026-09-09T07:53:21.0326222Z       The headers or library files could not be found for jpeg,
+2026-09-09T07:53:21.0326536Z       a required dependency when compiling Pillow from source.
+2026-09-09T07:53:21.0326781Z       
+2026-09-09T07:53:21.0326954Z       Please see the install instructions at:
+2026-09-09T07:53:21.0327245Z          https://pillow.readthedocs.io/en/latest/installation.html
+2026-09-09T07:53:21.0327509Z       
+2026-09-09T07:53:21.0327653Z       
+2026-09-09T07:53:21.0327805Z       [end of output]
+2026-09-09T07:53:21.0327977Z   
+2026-09-09T07:53:21.0328237Z   note: This error originates from a subprocess, and is likely not a problem with pip.
+2026-09-09T07:53:21.0328579Z   ERROR: Failed building wheel for pillow
+2026-09-09T07:53:21.0328818Z error: failed-wheel-build-for-install
+2026-09-09T07:53:21.0328967Z 
+2026-09-09T07:53:21.0329293Z × Failed to build installable wheels for some pyproject.toml based projects
+2026-09-09T07:53:21.0329636Z ╰─> pillow
+2026-09-09T07:53:21.1099552Z ##[error]Process completed with exit code 1.
+2026-09-09T07:53:21.1225258Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+2026-09-09T07:53:21.1226193Z Post job cleanup.
+2026-09-09T07:53:21.1895138Z [command]/usr/bin/git version
+2026-09-09T07:53:21.1929483Z git version 2.55.0
+2026-09-09T07:53:21.1958612Z Temporarily overriding HOME='/home/runner/work/_temp/ed69026a-676d-4269-9330-ddee9714c9bd' before making global git config changes
+2026-09-09T07:53:21.1959613Z Adding repository directory to the temporary git global config as a safe directory
+2026-09-09T07:53:21.1964003Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-selfhealing-lab/ci-selfhealing-lab
+2026-09-09T07:53:21.1996915Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-09-09T07:53:21.2025731Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-09-09T07:53:21.2234348Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-09-09T07:53:21.2260347Z http.https://github.com/.extraheader
+2026-09-09T07:53:21.2270014Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-09T07:53:21.2302744Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-09T07:53:21.2576890Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-09T07:53:21.2620156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-09T07:53:21.2994545Z Cleaning up orphan processes
+2026-09-09T07:53:21.3256765Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
